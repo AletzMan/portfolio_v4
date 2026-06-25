@@ -1,3 +1,8 @@
+---
+import "@fontsource/iosevka";
+import "@fontsource-variable/space-grotesk/wght.css";
+---
+
 <!doctype html>
 <html lang="en">
 	<head>
@@ -6,18 +11,53 @@
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
+		<title>Portfolio Alejandro Garcia</title>
 	</head>
 	<body>
 		<slot />
 	</body>
 </html>
 
-<style>
+<style is:global>
+	:root {
+		/**/
+		--text_color: #dfdfdf;
+		--text_dim: #88949e;
+		--primary_accent: #adff2f;
+		--secondary_glow: #08d1ff;
+		--surface_base: #080a0c;
+		--surface_container: #131314;
+		--surface_bright: #3a3939;
+		--module_fill: #1c1b1c;
+		--border_primary: #45474b;
+		--border_secondary: #242726;
+
+		/**/
+		--font-text: "Iosevka", monospace;
+		--font-title: "Space Grotesk Variable", sans-serif;
+	}
+	*,
+	*::before,
+	*::after {
+		box-sizing: border-box;
+		margin: 0;
+		padding: 0;
+	}
+	h1,
+	h2,
+	h3,
+	h4,
+	h5,
+	h6 {
+		margin: 0; /* Esto elimina el margen del navegador en cualquier componente */
+		font-family: var(--font-title);
+		font-weight: 700;
+	}
 	html,
 	body {
-		margin: 0;
 		width: 100%;
 		height: 100%;
+		background-color: var(--surface_base);
+		font-family: var(--font-text);
 	}
 </style>
