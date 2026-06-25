@@ -1,0 +1,77 @@
+---
+import NavButton from "./NavButton.astro";
+
+const navigationMenu = [
+    {
+        id: "root",
+        text: "root",
+    },
+    {
+        id: "works",
+        text: "trabajos",
+    },
+    {
+        id: "projects",
+        text: "proyectos",
+    },
+    {
+        id: "syslog",
+        text: "experiencia",
+    },
+    {
+        id: "contact",
+        text: "contacto",
+    },
+];
+---
+
+<header>
+    <h1>PORTFOLIO_v4.0</h1>
+    <div class="tag"><div></div>SYSTEM READY</div>
+    <nav>
+        {
+            navigationMenu.map((link) => (
+                <NavButton text={link.text} id={link.id} />
+            ))
+        }
+    </nav>
+</header>
+
+<style>
+    header {
+        display: flex;
+        flex-direction: row;
+        gap: 0.5rem;
+        border-bottom: 1px solid var(--border_secondary);
+        background-color: #0e0e0fe6;
+        padding: 0.5rem 0.75rem;
+    }
+    h1 {
+        color: var(--primary_accent);
+        font-family: var(--font-title);
+        font-size: 1rem;
+    }
+    .tag {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 0.5rem;
+        width: max-content;
+        padding: 0.2rem 0.4rem;
+        font-size: 0.65rem;
+        color: var(--primary_accent);
+        background-color: rgb(from var(--primary_accent) r g b / 0.1);
+
+        > div {
+            width: 4px;
+            height: 4px;
+            background-color: var(--primary_accent);
+        }
+    }
+    nav {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin: 0 02rem;
+    }
+</style>

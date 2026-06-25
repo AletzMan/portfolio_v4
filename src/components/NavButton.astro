@@ -1,0 +1,21 @@
+---
+const { text, id } = Astro.props;
+---
+
+<a id={id}>
+    [ {text} ]
+</a>
+
+<style>
+    a {
+        color: var(--text_dim);
+        font-size: 0.75rem;
+        font-weight: 500;
+        cursor: pointer;
+        text-transform: uppercase;
+
+        &:hover {
+            color: var(--primary_accent);
+        }
+    }
+</style>
