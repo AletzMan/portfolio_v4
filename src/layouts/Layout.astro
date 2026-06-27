@@ -1,6 +1,8 @@
 ---
-import "@fontsource/iosevka";
 import "@fontsource-variable/space-grotesk/wght.css";
+import "@fontsource/iosevka/300.css";
+import "@fontsource/iosevka/500.css";
+import "@fontsource/iosevka/700.css";
 ---
 
 <!doctype html>
@@ -33,8 +35,13 @@ import "@fontsource-variable/space-grotesk/wght.css";
 		--border_secondary: #242726;
 
 		/**/
-		--font-text: "Iosevka", monospace;
-		--font-title: "Space Grotesk Variable", sans-serif;
+		--font-title:
+			"Space Grotesk Variable", system-ui, -apple-system,
+			BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+		--font-text:
+			"Iosevka", ui-monospace, SFMono-Regular, Consolas,
+			"Liberation Mono", monospace;
 	}
 	*,
 	*::before,
