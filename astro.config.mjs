@@ -1,11 +1,13 @@
 // @ts-check
-import { defineConfig, fontProviders } from 'astro/config'; 
+import { defineConfig, fontProviders } from 'astro/config';
 
 // https://astro.build/config
 export default defineConfig({
-    fonts: [{
-        provider: fontProviders.fontsource(),
-        name: "Iosevka",
-        cssVariable: "--font-text"
-    }]
+    i18n: {
+        defaultLocale: "es",
+        locales: ["es", "en"],
+        routing: {
+            prefixDefaultLocale: false,
+        },
+    },
 });

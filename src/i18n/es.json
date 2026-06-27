@@ -1,0 +1,524 @@
+{
+    "SEO_Description": "Explora mi portfolio de desarrollo de software, donde muestro proyectos destacados en JavaScript, TypeScript y C#. Contáctame para discutir tus necesidades de desarrollo de software.",
+    "navigationMenu": {
+        "home": {
+            "text": "Inicio",
+            "title": "Ir a la sección de Inicio"
+        },
+        "works": {
+            "text": "Trabajos",
+            "title": "Ir a la sección de Trabajos"
+        },
+        "projects": {
+            "text": "Proyectos",
+            "title": "Ir a la sección de Proyectos"
+        },
+        "experience": {
+            "text": "Experiencia",
+            "title": "Ir a la sección de Experiencia"
+        },
+        "contact": {
+            "text": "Contacto",
+            "title": "Ir a la sección de Contacto"
+        }
+    },
+    "socialMedia": {
+        "github": "Ir a los repositorio de mis proyectos",
+        "linkedin": "Ir a mi perfil de LinkedIn",
+        "email": {
+            "title": "Enviar o copiar mi correo electrónico",
+            "copy": {
+                "title": "Copiar correo",
+                "text": "Copiar"
+            },
+            "send": {
+                "title": "Enviar correo",
+                "text": "Enviar"
+            }
+        },
+        "resume": {
+            "title": "Descargar mi curriculum",
+            "text": "Descargar CV"
+        }
+    },
+    "homeSection": {
+        "position": "Desarrollador de Software",
+        "description": [
+            "Experiencia en soluciones tecnológicas, desde aplicaciones multiplataforma hasta automatización de procesos. Siempre busco crear proyectos innovadores y eficientes.",
+            "¡Explora mi trabajo y conectemos!"
+        ]
+    },
+    "worksSection": {
+        "title": "Trabajos",
+        "works": [
+            {
+                "name": "Gestión de Inventarios y Compras",
+                "description": [
+                    "Aplicación web que permitió una modernización de los procesos empresariales al reemplazar el uso de Excel.",
+                    "Cuenta con gestión de inventarios, con un sistema de requisiciones y órdenes de compra con roles y autorizaciones personalizables, lo que permite una fácil autorización y visualización desde cualquier lugar.",
+                    "Mejorando significativamente la eficiencia y la transparencia en los procesos de adquisición de la empresa."
+                ],
+                "type": "web",
+                "image": "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_3.webp",
+                "slides": [
+                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_1.webp",
+                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_2.webp",
+                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_3.webp",
+                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_4.webp",
+                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_5.webp",
+                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_6.webp",
+                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_7.webp",
+                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_8.webp",
+                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_9.webp",
+                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_10.webp",
+                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_11.webp",
+                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_12.webp",
+                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_13.webp",
+                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_14.webp",
+                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_15.webp",
+                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_16.webp",
+                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_17.webp",
+                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_18.webp",
+                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_19.webp",
+                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_20.webp",
+                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_21.webp",
+                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_22.webp",
+                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_23.webp",
+                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_24.webp",
+                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_25.webp",
+                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_26.webp"
+                ],
+                "technologies": [
+                    "next",
+                    "typescript",
+                    "sass",
+                    "mysql"
+                ],
+                "technologies_names": [
+                    "Next",
+                    "TypeScript",
+                    "SASS",
+                    "MySQL"
+                ],
+                "demo": {
+                    "text": "Demo",
+                    "title": "Accede a la demo del proyecto",
+                    "link": ""
+                },
+                "code": {
+                    "text": "Codigo",
+                    "title": "",
+                    "link": ""
+                }
+            },
+            {
+                "name": "Secuenciador de pruebas",
+                "description": [
+                    "Es una herramienta utilizada en el campo de la ingeniería electrónica para automatizar y gestionar el proceso de prueba de circuitos y dispositivos electrónicos. Su principal función es ejecutar una serie de pruebas predeterminadas de manera secuencial y sistemática, asegurando que cada componente del dispositivo funcione correctamente bajo diferentes condiciones.",
+                    "Es esencial para asegurar la fiabilidad, calidad y rendimiento de los productos electrónicos, haciendo que el proceso de prueba sea más eficiente y efectivo."
+                ],
+                "type": "desktop",
+                "image": "/screen-projects/FrameTestSequencer.webp",
+                "slides": [
+                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sequencer/image_1.webp",
+                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sequencer/image_2.webp",
+                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sequencer/image_3.webp",
+                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sequencer/image_4.webp",
+                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sequencer/image_5.webp",
+                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sequencer/image_6.webp",
+                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sequencer/image_7.webp",
+                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sequencer/image_8.webp",
+                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sequencer/image_9.webp",
+                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sequencer/image_10.webp",
+                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sequencer/image_11.webp",
+                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sequencer/image_12.webp",
+                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sequencer/image_13.webp",
+                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sequencer/image_14.webp",
+                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sequencer/image_15.webp",
+                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sequencer/image_16.webp",
+                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sequencer/image_17.webp",
+                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sequencer/image_18.webp",
+                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sequencer/image_19.webp"
+                ],
+                "technologies": [
+                    "csharp",
+                    "netcore",
+                    "sql",
+                    "mysql"
+                ],
+                "technologies_names": [
+                    "C#",
+                    ".NET Framewwork WMF",
+                    "SQL",
+                    "MySQL"
+                ],
+                "demo": {
+                    "text": "Demo",
+                    "title": "Accede a la demo del proyecto",
+                    "link": ""
+                },
+                "code": {
+                    "text": "Codigo",
+                    "title": "",
+                    "link": ""
+                }
+            }
+        ],
+        "buttonClose": "Cerrar"
+    },
+    "projectsSection": {
+        "title": "Proyectos",
+        "projects": [
+            {
+                "name": "Code Challenge",
+                "description": [
+                    "Es una aplicación interactiva diseñada para mejorar tus habilidades de programación a través de cuestionarios y retos de algoritmos.",
+                    "Es ideal para preparar entrevistas técnicas, desafiar tus conocimientos y aprender nuevas tecnologías.",
+                    "Este proyecto ganó la Hackathon de Midudev con Vercel. Utilicé el SDK AI de Vercel para crear una experiencia innovadora, y este logro me inspira a seguir mejorando el proyecto."
+                ],
+                "type": "web",
+                "image": "/screen-projects/FrameCodeChallenge.webp",
+                "slides": [
+                    ""
+                ],
+                "technologies": [
+                    "next",
+                    "typescript",
+                    "openai",
+                    "sass"
+                ],
+                "technologies_names": [
+                    "Next",
+                    "TypeScript",
+                    "Open AI",
+                    "SASS"
+                ],
+                "demo": {
+                    "text": "Demo",
+                    "title": "Accede a la demo del proyecto",
+                    "link": "https://code-challenge-and-quiz.vercel.app/"
+                },
+                "code": {
+                    "text": "Codigo",
+                    "title": "Acceso al código del proyecto",
+                    "link": "https://github.com/AletzMan/code_challenge_and_quiz"
+                }
+            },
+            {
+                "name": "Technolife Shop e-commerce",
+                "description": [
+                    "Plataforma dedicada a la venta de productos electrónicos.",
+                    "Ofrece una experiencia de compra intuitiva y funcional, que incluye funcionalidades como búsqueda y filtrado de productos, carrito de compras, lista de favoritos, inicio de sesión de usuarios, registro y recuperacion de contraseña, subscripcion a boletin y una pasarela de pago segura."
+                ],
+                "type": "web",
+                "image": "/screen-projects/FrameEcommerce.webp",
+                "slides": [
+                    ""
+                ],
+                "technologies": [
+                    "next",
+                    "react",
+                    "typescript",
+                    "sass",
+                    "sql",
+                    "postgresql"
+                ],
+                "technologies_names": [
+                    "Next",
+                    "React",
+                    "TypeScript",
+                    "SASS",
+                    "SQL",
+                    "PostgreSQL"
+                ],
+                "demo": {
+                    "text": "Demo",
+                    "title": "Accede a la demo del proyecto",
+                    "link": "https://technolife-ecommerce.vercel.app/"
+                },
+                "code": {
+                    "text": "Codigo",
+                    "title": "Acceso al código del proyecto",
+                    "link": "https://github.com/AletzMan/technolife_ecommerce"
+                }
+            },
+            {
+                "name": "Dashboard e-commerce",
+                "description": [
+                    "Herramienta integral diseñada para proporcionar a los usuarios información valiosa y capacidades de gestión para su plataforma de comercio electrónico. Con una interfaz fácil de usar y características potentes, el panel de control permite a los usuarios monitorear métricas clave, gestionar inventario, rastrear pedidos y analizar el rendimiento de ventas."
+                ],
+                "type": "web",
+                "image": "/screen-projects/FrameDashboard.webp",
+                "slides": [
+                    ""
+                ],
+                "technologies": [
+                    "next",
+                    "typescript",
+                    "sass",
+                    "sql",
+                    "postgresql"
+                ],
+                "technologies_names": [
+                    "Next",
+                    "TypeScript",
+                    "SASS",
+                    "SQL",
+                    "PostgreSQL"
+                ],
+                "demo": {
+                    "text": "Demo",
+                    "title": "Accede a la demo del proyecto",
+                    "link": "https://dashboard-ecommerce-seven.vercel.app/dashboard/overview"
+                },
+                "code": {
+                    "text": "Codigo",
+                    "title": "Acceso al código del proyecto",
+                    "link": "https://github.com/AletzMan/dashboard_ecommerce"
+                }
+            },
+            {
+                "name": "API e-commerce",
+                "description": [
+                    "API de comercio electrónico que proporciona todas las herramientas necesarias para gestionar eficazmente una tienda en línea.",
+                    "Desde la gestión de usuarios hasta el procesamiento de pagos.",
+                    "Con funciones para gestionar usuarios, productos, pedidos, comunicacion con clientes, newsletter y promociones."
+                ],
+                "type": "backend",
+                "image": "/screen-projects/FrameApi.webp",
+                "slides": [
+                    ""
+                ],
+                "technologies": [
+                    "node",
+                    "typescript",
+                    "express",
+                    "postgresql"
+                ],
+                "technologies_names": [
+                    "NodeJS",
+                    "TypeScript",
+                    "Express",
+                    "PostgreSQL"
+                ],
+                "demo": {
+                    "text": "Docs",
+                    "title": "Acceso a la documentación de la API",
+                    "link": "https://technolife-api.vercel.app/api-docs"
+                },
+                "code": {
+                    "text": "Code",
+                    "title": "Acceso al código del proyecto",
+                    "link": "https://github.com/AletzMan/technolife_api"
+                }
+            },
+            {
+                "name": "TV Movie Hub",
+                "description": [
+                    "Es tu compañero ideal para explorar el mundo del cine y la televisión.",
+                    "Descubre sinopsis detalladas, tráilers exclusivos, calificaciones de la crítica y del público, y todo lo que necesitas saber sobre tus películas y series favoritas.",
+                    "Crea listas personalizadas, agrega a favoritos y recibe recomendaciones personalizadas basadas en tus gustos."
+                ],
+                "type": "web",
+                "image": "/screen-projects/FrameTVMovieHub.webp",
+                "slides": [
+                    ""
+                ],
+                "technologies": [
+                    "next",
+                    "typescript"
+                ],
+                "technologies_names": [
+                    "Next",
+                    "TypeScript"
+                ],
+                "demo": {
+                    "text": "Demo",
+                    "title": "Accede a la demo del proyecto",
+                    "link": "https://tvmoviehub.vercel.app/"
+                },
+                "code": {
+                    "text": "Code",
+                    "title": "Acceso al código del proyecto",
+                    "link": "https://github.com/AletzMan/tvmoviehub"
+                }
+            }
+        ],
+        "buttonClose": "Cerrar"
+    },
+    "experienceSection": [
+        {
+            "id": 0,
+            "age_start": 2021,
+            "age_end": 2024,
+            "name": "Desarrollador de Software",
+            "company": "Freelance",
+            "text": "En mi carrera como desarrollador independiente, he relizado proyectos para agilizar los procesos de empresas, viendo sus necesidades y desarrollado el sofware a la medida.",
+            "position": "LEFT",
+            "technologies": [
+                "javascript",
+                "typescript",
+                "react",
+                "next",
+                "csharp",
+                "netcore",
+                "html",
+                "css",
+                "sql",
+                "mysql",
+                "node",
+                "express"
+            ],
+            "name_technologies": [
+                "JavaScript",
+                "TypeScript",
+                "React",
+                "Next",
+                "CSharp",
+                "NetCore",
+                "HTML",
+                "CSS",
+                "SQL",
+                "MySQL",
+                "Node",
+                "Express"
+            ],
+            "softskills": [
+                "Resolución de problemas",
+                "Creatividad",
+                "Pensamiento analítico",
+                "Aprendizaje autodidacta",
+                "Aprendizaje Continuo",
+                "Gestión del Tiempo",
+                "Negociación"
+            ]
+        },
+        {
+            "id": 2,
+            "age_start": 2018,
+            "age_end": 2021,
+            "name": "Ingeniero de desarrollo FT-Automatización",
+            "company": "Vectralis",
+            "text": "Desarrollé y participé en la integración de equipos funcionales y automatización para pruebas eléctricas. Mi enfoque se centró en colaborar en la implementación y optimización de sistemas de prueba que aseguraron la funcionalidad y el rendimiento de productos electrónicos. Participé en proyectos clave donde mi labor contribuyó a la creación de soluciones técnicas que permitieron pruebas precisas y confiables en la industria eléctrica y automotriz.",
+            "position": "RIGHT",
+            "technologies": [
+                "labview",
+                "teststand",
+                "cvi",
+                "c",
+                "csharp",
+                "netcore",
+                "mysql",
+                "altium",
+                "eplan"
+            ],
+            "name_technologies": [
+                "LabVIEW",
+                "Teststand",
+                "CVI",
+                "C",
+                "CSharp",
+                "NetCore",
+                "MySQL",
+                "Altium",
+                "EPLAN"
+            ],
+            "softskills": [
+                "Resolución de problemas",
+                "Trabajo en Equipo",
+                "Aprendizaje autodidacta",
+                "Pensamiento analítico",
+                "Adaptabilidad",
+                "Aprendizaje Continuo"
+            ]
+        },
+        {
+            "id": 3,
+            "age_start": 2016,
+            "age_end": 2018,
+            "name": "Ingeniero de desarrollo FT (Pruebas Funcionales)",
+            "company": "Vectralis",
+            "text": "Mi responsabilidad principal consistía en asegurar el correcto funcionamiento de los aspectos eléctricos y electrónicos de los equipos funcionales. Esto involucraba el diseño detallado de esquemas eléctricos y la resolución de problemas, así como la creación de PCBs (Placas de Circuito Impreso).",
+            "position": "LEFT",
+            "technologies": [
+                "altium",
+                "eplan",
+                "electronic",
+                "schematic"
+            ],
+            "name_technologies": [
+                "Altium",
+                "EPLAN",
+                "Electrónica",
+                "Lectura de Esquemas Electrónicos y Eléctricos"
+            ],
+            "softskills": [
+                "Resolución de problemas",
+                "Aprendizaje Continuo",
+                "Trabajo en Equipo"
+            ]
+        },
+        {
+            "id": 4,
+            "age_start": 2013,
+            "age_end": 2016,
+            "name": "Técnico de FT (Pruebas Funcionales)",
+            "company": "Vectralis",
+            "text": "Encargado del  ruteado y cableado de componentes eléctricos y electrónicos, incluyendo el cableado de tableros de control. Asi como ensamble mecánico de equipos de prueba y automatización.",
+            "position": "RIGHT",
+            "technologies": [
+                "electronic",
+                "schematic",
+                "assembly"
+            ],
+            "name_technologies": [
+                "Electrónica",
+                "Ensamble Mecánico",
+                "Cableado y Conexión Eléctrica",
+                "Uso de Herramientas Mecánicas",
+                "Soldadura estaño"
+            ],
+            "softskills": [
+                "Trabajo en Equipo",
+                "Resolución de problemas",
+                "Aprendizaje Continuo"
+            ]
+        }
+    ],
+    "contactSection": {
+        "title": "Contáctame",
+        "message": [
+            "Si estás interesado en trabajar juntos o simplemente deseas obtener más información, no dudes en contactarme.",
+            "¡Espero tu mensaje!"
+        ],
+        "form": {
+            "name": {
+                "label": "Nombre",
+                "error": "Por favor, escribe tu nombre"
+            },
+            "email": {
+                "label": "Correo",
+                "error": "Formato de correo no válido"
+            },
+            "message": {
+                "label": "Mensaje",
+                "error": "Por favor, escribe un mensaje"
+            },
+            "response": {
+                "success": [
+                    "¡Gracias por tu mensaje!",
+                    "Tu correo ha sido enviado correctamente.",
+                    "Te responderé lo antes posible."
+                ],
+                "error": [
+                    "Lo siento, ha ocurrido un error al enviar tu mensaje. Por favor, inténtalo de nuevo más tarde."
+                ]
+            },
+            "button": {
+                "text": "Enviar",
+                "title": "Enviar formulario"
+            }
+        },
+        "copyMessage": "Copiado al portapapeles"
+    }
+}
