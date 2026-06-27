@@ -1,55 +1,48 @@
 ---
+import LanguageButton from "./LanguageButton.astro";
 import NavButton from "./NavButton.astro";
-
-const navigationMenu = [
-    {
-        id: "root",
-        text: "root",
-    },
-    {
-        id: "works",
-        text: "trabajos",
-    },
-    {
-        id: "projects",
-        text: "proyectos",
-    },
-    {
-        id: "syslog",
-        text: "experiencia",
-    },
-    {
-        id: "contact",
-        text: "contacto",
-    },
-];
+import { getI18n } from "../i18n/index";
+const { currentLocale } = Astro;
+const i18n = getI18n({ currentLocale });
 ---
 
 <header>
-    <h1>PORTFOLIO_v4.0</h1>
-    <div class="tag"><div></div>SYSTEM READY</div>
+    <div class="container">
+        <h1>PORTFOLIO_v4.0</h1>
+        <div class="tag"><div></div>SYSTEM READY</div>
+    </div>
     <nav>
         {
-            navigationMenu.map((link) => (
-                <NavButton text={link.text} id={link.id} />
+            Object.values(i18n.navigationMenu).map((link) => (
+                <NavButton text={link.text} id={link.text} title={link.title} />
             ))
         }
     </nav>
+    <LanguageButton />
 </header>
 
 <style>
     header {
-        display: flex;
-        flex-direction: row;
+        display: grid;
+        grid-template-columns:
+            auto
+            1fr;
+
+        align-items: center;
         gap: 0.5rem;
+        height: 3rem;
+        padding: 0.5rem;
         border-bottom: 1px solid var(--border_secondary);
         background-color: #0e0e0fe6;
-        padding: 0.5rem 0.75rem;
+    }
+    .container {
+        display: flex;
     }
     h1 {
         color: var(--primary_accent);
-        font-family: var(--font-title);
         font-size: 1rem;
+        width: 150px;
+        flex-shrink: 0;
     }
     .tag {
         display: flex;
@@ -58,9 +51,10 @@ const navigationMenu = [
         gap: 0.5rem;
         width: max-content;
         padding: 0.2rem 0.4rem;
-        font-size: 0.65rem;
+        font-size: 0.6rem;
         color: var(--primary_accent);
         background-color: rgb(from var(--primary_accent) r g b / 0.1);
+        border: 1px solid rgb(from var(--primary_accent) r g b / 0.1);
 
         > div {
             width: 4px;
@@ -71,7 +65,8 @@ const navigationMenu = [
     nav {
         display: flex;
         align-items: center;
-        gap: 0.5rem;
-        margin: 0 02rem;
+        justify-content: center;
+        gap: 1rem;
+        margin: 0 2rem;
     }
 </style>
