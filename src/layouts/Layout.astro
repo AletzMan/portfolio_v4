@@ -28,7 +28,7 @@ import "@fontsource/iosevka/700.css";
 		--primary_accent: #adff2f;
 		--secondary_glow: #08d1ff;
 		--surface_base: #080a0c;
-		--surface_container: #131314;
+		--surface_container: #0d0e0f;
 		--surface_bright: #3a3939;
 		--module_fill: #1c1b1c;
 		--border_primary: #45474b;
@@ -43,6 +43,7 @@ import "@fontsource/iosevka/700.css";
 			"Iosevka", ui-monospace, SFMono-Regular, Consolas,
 			"Liberation Mono", monospace;
 	}
+
 	*,
 	*::before,
 	*::after {
@@ -50,6 +51,7 @@ import "@fontsource/iosevka/700.css";
 		margin: 0;
 		padding: 0;
 	}
+
 	h1,
 	h2,
 	h3,
@@ -60,11 +62,76 @@ import "@fontsource/iosevka/700.css";
 		font-family: var(--font-title);
 		font-weight: 700;
 	}
-	html,
+
 	body {
 		width: 100%;
-		height: 100%;
-		background-color: var(--surface_base);
+		height: 100svh;
+		overflow: hidden;
 		font-family: var(--font-text);
+		background-color: var(--surface_base);
+		background-image:
+			repeating-linear-gradient(
+				to right,
+				transparent 0,
+				transparent 1.6666666666666667px,
+				var(--surface_base) 1.6666666666666667px,
+				var(--surface_base) 5px,
+				transparent 5px,
+				transparent 6.666666666666667px
+			),
+			repeating-linear-gradient(
+				to bottom,
+				transparent 0,
+				transparent 1.6666666666666667px,
+				var(--surface_base) 1.6666666666666667px,
+				var(--surface_base) 5px,
+				transparent 5px,
+				transparent 6.666666666666667px
+			),
+			linear-gradient(
+				to bottom,
+				var(--surface_container) 0.6px,
+				transparent 0.6px
+			),
+			linear-gradient(
+				to right,
+				var(--surface_container) 0.6px,
+				transparent 0.6px
+			);
+		background-size:
+			100% 100%,
+			100% 100%,
+			20px 20px,
+			20px 20px;
+		background-position:
+			0 0,
+			0 0,
+			0 -0.2px,
+			-0.2px 0;
+	}
+
+	span,
+	p {
+		font-size: 14px;
+	}
+
+	.crt-overlay {
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+
+		background: repeating-linear-gradient(
+			to bottom,
+			rgb(255 255 255 / 0.03) 0px,
+			rgb(255 255 255 / 0.03) 1px,
+			transparent 2px,
+			transparent 4px
+		);
+	}
+
+	.scrollbar {
+		scrollbar-width: thin;
+		scrollbar-color: rgb(from var(--text_dim) r g b / 0.2)
+			var(--surface_container);
 	}
 </style>
