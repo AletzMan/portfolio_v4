@@ -14,6 +14,9 @@ importers:
       '@fontsource/iosevka':
         specifier: ^5.2.5
         version: 5.2.5
+      '@lucide/astro':
+        specifier: ^1.21.0
+        version: 1.21.0(astro@7.0.0(@emnapi/core@1.10.0)(@emnapi/runtime@1.11.1))
       astro:
         specifier: ^7.0.0
         version: 7.0.0(@emnapi/core@1.10.0)(@emnapi/runtime@1.11.1)
@@ -470,6 +473,11 @@ packages:
 
   '@jridgewell/sourcemap-codec@1.5.5':
     resolution: {integrity: sha512-cYQ9310grqxueWbl+WuIUIaiUaDcj7WOq5fVhEljNVgRfOUhY9fy2zTvfoqWsnebh8Sl70VScFbICvJnLKB0Og==}
+
+  '@lucide/astro@1.21.0':
+    resolution: {integrity: sha512-RSz8xUah+eApcVKuQJXuLzcaYwK++tTLHa34peSln3h8n/RblaohSmsHdOj1JUQT/KutfbXw19u2x5g0zMTT0w==}
+    peerDependencies:
+      astro: ^4 || ^5 || ^6
 
   '@napi-rs/wasm-runtime@1.1.5':
     resolution: {integrity: sha512-AWPoBRJ9tsnVhor4sjO7rkni+7p+2IAEFj6cx06UgP10jkQHqay/36uRV/bFkgrh18D9vb4cr8Q0Pthskgzy+Q==}
@@ -1730,6 +1738,10 @@ snapshots:
     optional: true
 
   '@jridgewell/sourcemap-codec@1.5.5': {}
+
+  '@lucide/astro@1.21.0(astro@7.0.0(@emnapi/core@1.10.0)(@emnapi/runtime@1.11.1))':
+    dependencies:
+      astro: 7.0.0(@emnapi/core@1.10.0)(@emnapi/runtime@1.11.1)
 
   '@napi-rs/wasm-runtime@1.1.5(@emnapi/core@1.10.0)(@emnapi/runtime@1.10.0)':
     dependencies:
