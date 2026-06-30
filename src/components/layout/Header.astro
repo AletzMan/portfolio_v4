@@ -1,0 +1,80 @@
+---
+import LanguageButton from "@Components/ui/LanguageButton.astro";
+import NavButton from "@Components/ui/NavButton.astro";
+import { getI18n } from "../../i18n/index";
+const { currentLocale } = Astro;
+const i18n = getI18n({ currentLocale });
+---
+
+<header>
+    <div class="container">
+        <h1>PORTFOLIO_v4.0</h1>
+        <div class="tag"><div></div>SYSTEM READY</div>
+    </div>
+    <nav>
+        {
+            Object.values(i18n.navigationMenu).map((link) => (
+                <NavButton text={link.text} id={link.text} title={link.title} />
+            ))
+        }
+    </nav>
+    <LanguageButton />
+</header>
+
+<style>
+    header {
+        position: fixed;
+        top: 0;
+        display: grid;
+        grid-template-columns:
+            auto
+            1fr
+            4rem;
+
+        align-items: center;
+        gap: 0.5rem;
+        height: 3rem;
+        width: 100svw;
+        padding: 0.5rem;
+        border-bottom: 1px solid var(--border_secondary);
+        background-color: #0e0e0fe6;
+    }
+    .container {
+        display: flex;
+    }
+    h1 {
+        color: var(--primary_accent);
+        font-size: 1rem;
+        width: 150px;
+        flex-shrink: 0;
+    }
+    .tag {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 0.5rem;
+        width: max-content;
+        padding: 0.2rem 0.4rem;
+        font-size: 0.6rem;
+        color: var(--primary_accent);
+        background-color: rgb(from var(--primary_accent) r g b / 0.1);
+        border: 1px solid rgb(from var(--primary_accent) r g b / 0.1);
+
+        > div {
+            width: 4px;
+            height: 4px;
+            background-color: var(--primary_accent);
+        }
+    }
+    nav {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
+        margin: 0 2rem;
+
+        @media (width < 768px) {
+            display: none;
+        }
+    }
+</style>

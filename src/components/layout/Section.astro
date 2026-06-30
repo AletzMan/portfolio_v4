@@ -1,0 +1,20 @@
+---
+interface Props {
+    title: string;
+}
+const { title } = Astro.props;
+---
+
+<section>
+    <header>
+        <span>INIT_SEQ: 0x01_TRB</span>
+        <h2>[{title}]</h2>
+    </header>
+    <slot />
+</section>
+
+<style>
+    section {
+        min-height: 1768px;
+    }
+</style>

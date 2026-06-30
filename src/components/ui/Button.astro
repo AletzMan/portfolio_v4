@@ -1,0 +1,112 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"button"> {
+    variant: "solid" | "ghost" | "outline" | "basic";
+}
+const { variant, ...attrs } = Astro.props;
+---
+
+<button class={variant} {...attrs}>
+    <slot />
+</button>
+
+<style>
+    button {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        border-radius: 0.1rem;
+        font-size: 0.8rem;
+        font-family: var(--font-text);
+        text-transform: uppercase;
+        font-weight: 700;
+        padding: 0.3rem 1.2rem;
+        cursor: pointer;
+        border: none;
+        clip-path: polygon(0% 0.5em, 0.5em 0%, 100% 0%, 100% 100%, 0% 100%);
+        transition: all 0.2s ease-in-out;
+
+        &::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+
+            background: linear-gradient(
+                115deg,
+                transparent 35%,
+                rgb(255 255 255 /0.25) 50%,
+                transparent 65%
+            );
+
+            transform: translateX(-150%);
+            transition: transform 0.45s;
+        }
+
+        &:hover::after {
+            transform: translateX(150%);
+        }
+    }
+
+    .solid {
+        background-color: var(--primary_accent);
+        color: var(--surface_base);
+
+        &:hover {
+            background: #8ed61e;
+        }
+    }
+
+    .basic {
+        background-color: var(--text_dim);
+        color: var(--surface_base);
+
+        &:hover {
+            background: var(--text_color);
+        }
+    }
+
+    .ghost {
+        position: relative;
+        color: var(--primary_accent);
+        background-color: rgb(from var(--primary_accent) r g b / 0.15);
+        border: 1px solid var(--primary_accent);
+
+        &::before {
+            content: "";
+            position: absolute;
+            top: -2px;
+            left: -1.1px;
+            transform: rotate(45deg);
+            width: 1.5px;
+            height: 15px;
+            background-color: var(--primary_accent);
+        }
+
+        &:hover {
+            background: rgb(from var(--primary_accent) r g b / 0.25);
+        }
+    }
+
+    .outline {
+        position: relative;
+        color: var(--text_color);
+        background-color: rgb(from var(--text_color) r g b / 0.1);
+        border: 1px solid var(--text_dim);
+
+        &::before {
+            content: "";
+            position: absolute;
+            top: -2px;
+            left: -1.1px;
+            transform: rotate(45deg);
+            width: 1.5px;
+            height: 15px;
+            background-color: var(--text_dim);
+        }
+
+        &:hover {
+            background-color: rgb(from var(--text_color) r g b / 0.25);
+        }
+    }
+</style>
