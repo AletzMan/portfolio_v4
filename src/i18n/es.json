@@ -118,7 +118,7 @@
                     "Es esencial para asegurar la fiabilidad, calidad y rendimiento de los productos electrónicos, haciendo que el proceso de prueba sea más eficiente y efectivo."
                 ],
                 "type": "desktop",
-                "image": "/screen-projects/FrameTestSequencer.webp",
+                "image": "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sequencer/image_1.webp",
                 "slides": [
                     "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sequencer/image_1.webp",
                     "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sequencer/image_2.webp",
@@ -148,7 +148,7 @@
                 ],
                 "technologies_names": [
                     "C#",
-                    ".NET Framewwork WMF",
+                    ".NET Framework WMF",
                     "SQL",
                     "MySQL"
                 ],
