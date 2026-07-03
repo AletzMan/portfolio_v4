@@ -1,7 +1,8 @@
 {
   "compilerOptions": {
     "paths": {
-      "@Components/*": ["./src/components/*"]
+      "@Components/*": ["./src/components/*"],
+      "@i18n/*": ["./src/i18n/*"]
     }
   },
   "extends": "astro/tsconfigs/strict",
