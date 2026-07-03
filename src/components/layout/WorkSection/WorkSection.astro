@@ -1,0 +1,27 @@
+---
+import Section from "../Section.astro";
+import { BriefcaseBusiness } from "@lucide/astro";
+import WorkCard from "./WorkCard.astro";
+import { getI18n } from "@i18n/index";
+const { currentLocale } = Astro;
+const i18n = getI18n({ currentLocale });
+---
+
+<Section title={{ text: "SEC_01_TRABAJOS", icon: BriefcaseBusiness }}>
+    <div class="works">
+        {
+            i18n.worksSection.works.map((work, index) => (
+                <WorkCard number={index} work={work} />
+            ))
+        }
+    </div>
+</Section>
+
+<style>
+    .works {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        padding: 1rem;
+        gap: 1rem;
+    }
+</style>
