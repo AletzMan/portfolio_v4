@@ -59,6 +59,7 @@
                     "Mejorando significativamente la eficiencia y la transparencia en los procesos de adquisición de la empresa."
                 ],
                 "type": "web",
+                "status": "DEPLOYED",
                 "image": "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_3.webp",
                 "slides": [
                     "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_1.webp",
@@ -118,6 +119,7 @@
                     "Es esencial para asegurar la fiabilidad, calidad y rendimiento de los productos electrónicos, haciendo que el proceso de prueba sea más eficiente y efectivo."
                 ],
                 "type": "desktop",
+                "status": "OPERATIONAL",
                 "image": "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sequencer/image_1.webp",
                 "slides": [
                     "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sequencer/image_1.webp",
@@ -177,6 +179,7 @@
                     "Este proyecto ganó la Hackathon de Midudev con Vercel. Utilicé el SDK AI de Vercel para crear una experiencia innovadora, y este logro me inspira a seguir mejorando el proyecto."
                 ],
                 "type": "web",
+                "status": "DEPLOYED",
                 "image": "/screen-projects/FrameCodeChallenge.webp",
                 "slides": [
                     ""
@@ -211,6 +214,7 @@
                     "Ofrece una experiencia de compra intuitiva y funcional, que incluye funcionalidades como búsqueda y filtrado de productos, carrito de compras, lista de favoritos, inicio de sesión de usuarios, registro y recuperacion de contraseña, subscripcion a boletin y una pasarela de pago segura."
                 ],
                 "type": "web",
+                "status": "DEPLOYED",
                 "image": "/screen-projects/FrameEcommerce.webp",
                 "slides": [
                     ""
@@ -248,6 +252,7 @@
                     "Herramienta integral diseñada para proporcionar a los usuarios información valiosa y capacidades de gestión para su plataforma de comercio electrónico. Con una interfaz fácil de usar y características potentes, el panel de control permite a los usuarios monitorear métricas clave, gestionar inventario, rastrear pedidos y analizar el rendimiento de ventas."
                 ],
                 "type": "web",
+                "status": "DEPLOYED",
                 "image": "/screen-projects/FrameDashboard.webp",
                 "slides": [
                     ""
@@ -285,6 +290,7 @@
                     "Con funciones para gestionar usuarios, productos, pedidos, comunicacion con clientes, newsletter y promociones."
                 ],
                 "type": "backend",
+                "status": "DEPLOYED",
                 "image": "/screen-projects/FrameApi.webp",
                 "slides": [
                     ""
@@ -320,6 +326,7 @@
                     "Crea listas personalizadas, agrega a favoritos y recibe recomendaciones personalizadas basadas en tus gustos."
                 ],
                 "type": "web",
+                "status": "DEPLOYED",
                 "image": "/screen-projects/FrameTVMovieHub.webp",
                 "slides": [
                     ""

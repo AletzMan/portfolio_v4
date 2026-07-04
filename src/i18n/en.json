@@ -58,7 +58,8 @@
                     "It features inventory management, with a system of requisitions and purchase orders with customizable roles and authorizations, allowing for easy authorization and viewing from anywhere.",
                     "Significantly improving efficiency and transparency in the company's procurement processes."
                 ],
-                "type": "web",
+                "type": "web", 
+                "status": "DEPLOYED",
                 "image": "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_3.webp",
                 "slides": [
                     "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_1.webp",
@@ -118,6 +119,7 @@
                     "Is essential for ensuring the reliability, quality, and performance of electronic products, making the testing process more efficient and effective."
                 ],
                 "type": "desktop",
+                "status": "OPERATIONAL",
                 "image": "/screen-projects/FrameTestSequencer.webp",
                 "slides": [
                     "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sequencer/image_1.webp",
@@ -177,6 +179,7 @@
                     "This project won the Midudev Hackathon with Vercel. I used Vercel's AI SDK to create an innovative experience, and this achievement inspires me to keep improving the project."
                 ],
                 "type": "web",
+                "status": "DEPLOYED",
                 "image": "/screen-projects/FrameCodeChallenge.webp",
                 "slides": [],
                 "technologies": [
@@ -210,6 +213,7 @@
                     "It offers an intuitive and functional shopping experience, which includes features such as product search and filtering, shopping cart, favorites list, user login, registration and password recovery, newsletter subscription and a secure payment gateway."
                 ],
                 "type": "web",
+                "status": "DEPLOYED",
                 "image": "/screen-projects/FrameEcommerce.webp",
                 "slides": [],
                 "technologies": [
@@ -244,6 +248,7 @@
                     "With a user-friendly interface and powerful features, the dashboard enables users to monitor key metrics, manage inventory, track orders, and analyze sales performance."
                 ],
                 "type": "web",
+                "status": "DEPLOYED",
                 "image": "/screen-projects/FrameDashboard.webp",
                 "slides": [],
                 "technologies": [
@@ -279,6 +284,7 @@
                     "With functions to manage users, products, orders, customers communication, newsletter and promotions."
                 ],
                 "type": "backend",
+                "status": "DEPLOYED",
                 "image": "/screen-projects/FrameApi.webp",
                 "slides": [],
                 "technologies": [
@@ -312,6 +318,7 @@
                     "Create custom lists, add to favorites, and get personalized recommendations based on your tastes."
                 ],
                 "type": "web",
+                "status": "DEPLOYED",
                 "image": "/screen-projects/FrameTVMovieHub.webp",
                 "slides": [
                     ""
