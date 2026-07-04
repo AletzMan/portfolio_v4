@@ -8,7 +8,9 @@ const { variant, ...attrs } = Astro.props;
 ---
 
 <button class={variant} {...attrs}>
-    <slot />
+    <div>
+        <slot />
+    </div>
 </button>
 
 <style>
@@ -21,11 +23,28 @@ const { variant, ...attrs } = Astro.props;
         font-family: var(--font-text);
         text-transform: uppercase;
         font-weight: 700;
-        padding: 0.3rem 1.2rem;
+        padding: 1px;
         cursor: pointer;
         border: none;
         clip-path: polygon(0% 0.5em, 0.5em 0%, 100% 0%, 100% 100%, 0% 100%);
         transition: all 0.2s ease-in-out;
+
+        svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        div {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.65rem;
+            font-weight: 700;
+            padding: 0.4rem 1.2rem;
+            width: 100%;
+            height: 100%;
+            clip-path: polygon(0% 0.5em, 0.5em 0%, 100% 0%, 100% 100%, 0% 100%);
+        }
 
         &::after {
             content: "";
@@ -35,7 +54,7 @@ const { variant, ...attrs } = Astro.props;
             background: linear-gradient(
                 115deg,
                 transparent 35%,
-                rgb(255 255 255 /0.25) 50%,
+                rgb(255 255 255 /0.15) 50%,
                 transparent 65%
             );
 
@@ -69,44 +88,28 @@ const { variant, ...attrs } = Astro.props;
     .ghost {
         position: relative;
         color: var(--primary_accent);
-        background-color: rgb(from var(--primary_accent) r g b / 0.15);
-        border: 1px solid var(--primary_accent);
+        background-color: rgb(from var(--primary_accent) r g b / 0.45);
 
-        &::before {
-            content: "";
-            position: absolute;
-            top: -2px;
-            left: -1.1px;
-            transform: rotate(45deg);
-            width: 1.5px;
-            height: 15px;
-            background-color: var(--primary_accent);
+        div {
+            background-color: var(--surface_primary);
         }
 
         &:hover {
-            background: rgb(from var(--primary_accent) r g b / 0.25);
+            filter: brightness(140%);
         }
     }
 
     .outline {
         position: relative;
         color: var(--text_color);
-        background-color: rgb(from var(--text_color) r g b / 0.1);
-        border: 1px solid var(--text_dim);
+        background-color: rgb(from var(--text_color) r g b / 0.4);
 
-        &::before {
-            content: "";
-            position: absolute;
-            top: -2px;
-            left: -1.1px;
-            transform: rotate(45deg);
-            width: 1.5px;
-            height: 15px;
-            background-color: var(--text_dim);
+        div {
+            background-color: var(--surface_secondary);
         }
 
         &:hover {
-            background-color: rgb(from var(--text_color) r g b / 0.25);
+            filter: brightness(140%);
         }
     }
 </style>
