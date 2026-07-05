@@ -3,18 +3,31 @@ import type { HTMLAttributes } from "astro/types";
 
 interface Props extends HTMLAttributes<"button"> {
     variant: "solid" | "ghost" | "outline" | "basic";
+    component: "button" | "link";
+    href?: string;
 }
-const { variant, ...attrs } = Astro.props;
+const { variant, component, href, ...attrs } = Astro.props;
 ---
 
-<button class={variant} {...attrs}>
-    <div>
-        <slot />
-    </div>
-</button>
+{
+    component === "button" ? (
+        <button class={variant} {...attrs}>
+            <div>
+                <slot />
+            </div>
+        </button>
+    ) : (
+        <a class={variant} {...attrs}>
+            <div>
+                <slot />
+            </div>
+        </a>
+    )
+}
 
 <style>
-    button {
+    button,
+    a {
         display: flex;
         align-items: center;
         gap: 0.5rem;
