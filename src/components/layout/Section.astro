@@ -6,14 +6,14 @@ interface Props {
         text: string;
         icon: typeof IconType;
     };
+    sectionNumber: number;
 }
-const { title } = Astro.props;
+const { title, sectionNumber } = Astro.props;
 ---
 
 <section>
     <header>
         <div class="description">
-            <span class="name">INIT_SEQ: 0x01_TRB</span>
             <span class="status">[STATUS: ONLINE]</span>
         </div>
         <div class="title">
@@ -23,7 +23,11 @@ const { title } = Astro.props;
             </div>
             <div class="detail">
                 <div class="line"></div>
-                <span class="count">MOD_COUNT: 01</span>
+                <span class="count"
+                    >MOD_COUNT: {
+                        sectionNumber.toString().padStart(2, "0")
+                    }</span
+                >
             </div>
         </div>
     </header>
@@ -32,27 +36,23 @@ const { title } = Astro.props;
 
 <style>
     section {
-        min-height: 1768px;
         max-width: 1150px;
         margin: 0 auto;
         margin-top: 3rem;
+        margin-bottom: 9rem;
     }
 
     header {
-        height: 4rem;
+        height: 5.5rem;
         border-bottom: 2px solid rgb(from var(--border_secondary) r g b / 0.7);
+        margin-bottom: 3rem;
     }
 
     .description {
         display: flex;
-        justify-content: space-between;
+        justify-content: flex-end;
         padding: 0 0.5rem;
         width: 100%;
-
-        .name {
-            font-size: 0.7rem;
-            color: rgb(from var(--text_dim) r g b / 0.7);
-        }
 
         .status {
             font-size: 0.7rem;
@@ -74,8 +74,8 @@ const { title } = Astro.props;
                 display: flex;
                 align-items: center;
                 justify-content: center;
-                width: 2rem;
-                height: 2rem;
+                width: 3rem;
+                height: 3rem;
                 border-radius: 2px;
                 border: 1px solid rgb(from var(--primary_accent) r g b / 0.3);
                 background-color: rgb(from var(--primary_accent) r g b / 0.1);
@@ -87,12 +87,18 @@ const { title } = Astro.props;
                 align-items: center;
                 gap: 0.4rem;
                 color: var(--text_dim);
-                font-size: 1.5rem;
+                font-size: 2.5rem;
+                text-transform: uppercase;
             }
 
             i {
                 padding-bottom: 0.3rem;
                 font-style: normal;
+            }
+
+            svg {
+                width: 2.25rem;
+                height: 2.25rem;
             }
         }
         .detail {
