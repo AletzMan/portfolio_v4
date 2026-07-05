@@ -7,7 +7,10 @@ const { currentLocale } = Astro;
 const i18n = getI18n({ currentLocale });
 ---
 
-<Section title={{ text: "SEC_01_TRABAJOS", icon: BriefcaseBusiness }}>
+<Section
+    title={{ text: i18n.worksSection.title, icon: BriefcaseBusiness }}
+    sectionNumber={1}
+>
     <div class="works">
         {
             i18n.worksSection.works.map((work, index) => (
