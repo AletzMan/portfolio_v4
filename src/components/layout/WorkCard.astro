@@ -53,48 +53,49 @@ const seqId = String(number + 1).padStart(2, "0");
                 />
             </div>
         </div>
-
-        <div class="description">
-            <div class="title-wrapper">
-                <h1>{work.name}</h1>
+        <div class="content">
+            <div class="description">
+                <div class="title-wrapper">
+                    <h1>{work.name}</h1>
+                </div>
+                {work.description.map((des) => <p>{des}</p>)}
             </div>
-            {work.description.map((des) => <p>{des}</p>)}
         </div>
-
-        <div class="technologies">
-            {
-                work.technologies_names.map((technology) => (
-                    <div class="technology">
-                        <span class="name">{technology}</span>
-                    </div>
-                ))
-            }
-        </div>
-
         <footer>
-            <Button
-                component="link"
-                variant="ghost"
-                href={work.demo.link}
-                title={work.demo.title}
-            >
-                <Play size={16} />
-                <span>{work.demo.text}</span>
-            </Button>
+            <div class="technologies">
+                {
+                    work.technologies_names.map((technology) => (
+                        <div class="technology">
+                            <span class="name">{technology}</span>
+                        </div>
+                    ))
+                }
+            </div>
+            <div class="buttons">
+                <Button
+                    component="link"
+                    variant="solid"
+                    href={work.demo.link}
+                    title={work.demo.title}
+                >
+                    <Play size={16} />
+                    <span>{work.demo.text}</span>
+                </Button>
 
-            {
-                work.code && (
-                    <Button
-                        component="link"
-                        variant="outline"
-                        href={work.code.link}
-                        title={work.code.title}
-                    >
-                        <Code size={16} />
-                        <span>{work.code.text}</span>
-                    </Button>
-                )
-            }
+                {
+                    work.code && (
+                        <Button
+                            component="link"
+                            variant="basic"
+                            href={work.code.link}
+                            title={work.code.title}
+                        >
+                            <Code size={16} />
+                            <span>{work.code.text}</span>
+                        </Button>
+                    )
+                }
+            </div>
         </footer>
     </div>
 </article>
@@ -119,13 +120,11 @@ const seqId = String(number + 1).padStart(2, "0");
             inset 0 0 0 1px rgb(from var(--border_primary) r g b / 0.25),
             0 10px 25px rgb(0 0 0 / 0.35);
 
-        /* Flex grow para que todas las cards tengan la misma altura si están en un grid */
         height: 100%;
 
         .card {
             display: flex;
             flex-direction: column;
-            padding: 1rem;
             background-color: var(--surface_container);
             clip-path: polygon(
                 0% 1rem,
@@ -141,7 +140,7 @@ const seqId = String(number + 1).padStart(2, "0");
         &:hover {
             img {
                 filter: grayscale(0);
-                transform: scale(1.05);
+                transform: scale(1.1);
             }
 
             .first .light {
@@ -162,13 +161,9 @@ const seqId = String(number + 1).padStart(2, "0");
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding: 0.25rem 0.5rem;
-        height: 2.5rem;
-        background: linear-gradient(
-            90deg,
-            rgb(from var(--module_fill) r g b / 1),
-            transparent
-        );
+        padding: 0.35rem 0.75rem;
+        height: 2.75rem;
+        background: var(--module_fill);
         border-bottom: 2px solid var(--border_secondary);
         width: 100%;
         transition: all 0.3s ease;
@@ -207,7 +202,10 @@ const seqId = String(number + 1).padStart(2, "0");
             font-family: var(--font-text);
             font-weight: 700;
             background-color: var(--surface_base);
-            color: var(--text_dim);
+            border: 1px solid rgb(from var(--surface_bright) r g b / 0.34);
+            box-shadow: 0 0 1px 1px
+                rgb(from var(--surface_container) r g b / 0.5);
+            color: rgb(from var(--primary_accent) r g b / 0.8);
         }
 
         .type {
@@ -218,6 +216,8 @@ const seqId = String(number + 1).padStart(2, "0");
             text-transform: uppercase;
             background-color: rgb(from var(--secondary_glow) r g b / 0.1);
             color: var(--secondary_glow);
+            box-shadow: 0 0 1px 1px
+                rgb(from var(--surface_container) r g b / 0.3);
             border-left: 2px solid var(--secondary_glow);
         }
     }
@@ -226,7 +226,7 @@ const seqId = String(number + 1).padStart(2, "0");
         position: relative;
         padding: 0.75rem;
         width: 100%;
-        height: 160px;
+        height: 180px;
         overflow: hidden;
         background-color: var(--surface_base);
         border-bottom: 1px solid var(--border_secondary);
@@ -256,23 +256,30 @@ const seqId = String(number + 1).padStart(2, "0");
             overflow: hidden;
             position: relative;
             z-index: 2;
+            border: 1px solid var(--border_primary);
+            border-radius: 0.1rem;
         }
 
         img {
             width: 100%;
             height: 100%;
-            object-fit: cover; /* Evita que la imagen se deforme */
+            object-fit: cover;
+            object-position: top;
             filter: grayscale(1);
             transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
         }
+    }
+
+    .content {
+        padding: 0.75rem;
+        flex-grow: 1;
     }
 
     .description {
         display: flex;
         flex-direction: column;
         gap: 0.5rem;
-        padding: 1rem 0.5rem;
-        flex-grow: 1; /* Permite que la tarjeta crezca en lugar de tener una altura fija */
+        padding: 0.75rem 0.5rem;
 
         .title-wrapper {
             display: flex;
@@ -305,6 +312,7 @@ const seqId = String(number + 1).padStart(2, "0");
         flex-wrap: wrap;
         gap: 0.4rem;
         padding: 0.85rem 0.5rem;
+        margin-top: 0.75rem;
         border-bottom: 1px dashed var(--border_secondary);
         border-top: 1px dashed var(--border_secondary);
 
@@ -352,14 +360,19 @@ const seqId = String(number + 1).padStart(2, "0");
 
     footer {
         display: flex;
-        justify-content: space-between;
+        flex-direction: column;
         gap: 1rem;
-        padding: 0 0.5rem;
-        margin-top: 1rem;
+        margin: 1rem 0;
 
-        /* Aseguramos que los botones se distribuyan de forma equitativa */
-        & > * {
-            flex: 1;
+        .buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 0 1rem;
+
+            & > * {
+                flex: 1;
+            }
         }
     }
 </style>
