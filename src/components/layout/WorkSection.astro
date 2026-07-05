@@ -1,5 +1,5 @@
 ---
-import Section from "../Section.astro";
+import Section from "./Section.astro";
 import { BriefcaseBusiness } from "@lucide/astro";
 import WorkCard from "./WorkCard.astro";
 import { getI18n } from "@i18n/index";
@@ -20,7 +20,7 @@ const i18n = getI18n({ currentLocale });
 <style>
     .works {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
         padding: 1rem;
         gap: 1rem;
     }
