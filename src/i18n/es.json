@@ -353,15 +353,18 @@
         ],
         "buttonClose": "Cerrar"
     },
-    "experienceSection": [
+    "experienceSection": { 
+        "title": "Experiencia",
+        "works": [
         {
             "id": 0,
             "age_start": 2021,
             "age_end": 2024,
             "name": "Desarrollador de Software",
             "company": "Freelance",
+            "status": "Actual",
             "text": "En mi carrera como desarrollador independiente, he relizado proyectos para agilizar los procesos de empresas, viendo sus necesidades y desarrollado el sofware a la medida.",
-            "position": "LEFT",
+            "position": "last",
             "technologies": [
                 "javascript",
                 "typescript",
@@ -406,8 +409,9 @@
             "age_end": 2021,
             "name": "Ingeniero de desarrollo FT-Automatización",
             "company": "Vectralis",
+            "status": "Anterior",
             "text": "Desarrollé y participé en la integración de equipos funcionales y automatización para pruebas eléctricas. Mi enfoque se centró en colaborar en la implementación y optimización de sistemas de prueba que aseguraron la funcionalidad y el rendimiento de productos electrónicos. Participé en proyectos clave donde mi labor contribuyó a la creación de soluciones técnicas que permitieron pruebas precisas y confiables en la industria eléctrica y automotriz.",
-            "position": "RIGHT",
+            "position": "past",
             "technologies": [
                 "labview",
                 "teststand",
@@ -445,8 +449,9 @@
             "age_end": 2018,
             "name": "Ingeniero de desarrollo FT (Pruebas Funcionales)",
             "company": "Vectralis",
+            "status": "Anterior",
             "text": "Mi responsabilidad principal consistía en asegurar el correcto funcionamiento de los aspectos eléctricos y electrónicos de los equipos funcionales. Esto involucraba el diseño detallado de esquemas eléctricos y la resolución de problemas, así como la creación de PCBs (Placas de Circuito Impreso).",
-            "position": "LEFT",
+            "position": "past",
             "technologies": [
                 "altium",
                 "eplan",
@@ -471,8 +476,9 @@
             "age_end": 2016,
             "name": "Técnico de FT (Pruebas Funcionales)",
             "company": "Vectralis",
+            "status": "Anterior",
             "text": "Encargado del  ruteado y cableado de componentes eléctricos y electrónicos, incluyendo el cableado de tableros de control. Asi como ensamble mecánico de equipos de prueba y automatización.",
-            "position": "RIGHT",
+            "position": "past",
             "technologies": [
                 "electronic",
                 "schematic",
@@ -491,7 +497,7 @@
                 "Aprendizaje Continuo"
             ]
         }
-    ],
+    ]},
     "contactSection": {
         "title": "Contáctame",
         "message": [

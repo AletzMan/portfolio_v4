@@ -345,15 +345,19 @@
         ],
         "buttonClose": "Close"
     },
-    "experienceSection": [
+    "experienceSection":{
+        "title": "Experience",
+        "works": 
+     [        
         {
             "id": 0,
             "age_start": 2021,
             "age_end": 2024,
             "name": "Software Developer",
             "company": "Freelance",
+            "status": "Current",
             "text": "In my career as an independent developer, I have carried out projects to streamline the processes of companies, understanding their needs and developing customized software",
-            "position": "LEFT",
+            "position": "last",
             "technologies": [
                 "javascript",
                 "typescript",
@@ -398,8 +402,9 @@
             "age_end": 2021,
             "name": "Automation Development and Functional Test Engineer",
             "company": "Vectralis",
+            "status": "Previous",
             "text": "I developed and participated in the integration of functional teams and automation for electrical testing. My focus was on collaborating in the implementation and optimization of test systems that ensured the functionality and performance of electronic products. I participated in key projects where my work contributed to the creation of technical solutions that enabled accurate and reliable testing in the electrical and automotive industries.",
-            "position": "RIGHT",
+            "position": "past",
             "technologies": [
                 "labview",
                 "teststand",
@@ -437,8 +442,9 @@
             "age_end": 2018,
             "name": "Functional Testing Development Engineer",
             "company": "Vectralis",
+            "status": "Previous",
             "text": "My main responsibility was to ensure the proper functioning of the electrical and electronic aspects of functional equipment. This involved detailed design of electrical schematics and troubleshooting, as well as the creation of PCBs (Printed Circuit Boards).",
-            "position": "LEFT",
+            "position": "past",
             "technologies": [
                 "altium",
                 "eplan",
@@ -463,8 +469,9 @@
             "age_end": 2016,
             "name": "Functional Testing Technician",
             "company": "Vectralis",
+            "status": "Previous",
             "text": "Responsible for the routing and wiring of electrical and electronic components, including the wiring of control panels. Also, mechanical assembly of test and automation equipment.",
-            "position": "RIGHT",
+            "position": "past",
             "technologies": [
                 "electronic",
                 "schematic",
@@ -483,7 +490,7 @@
                 "Continuous Learning"
             ]
         }
-    ],
+    ]},
     "contactSection": {
         "title": "Get in touch",
         "message": [
