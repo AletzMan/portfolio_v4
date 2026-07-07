@@ -14,7 +14,7 @@ const i18n = getI18n({ currentLocale });
     <div class="works">
         {
             i18n.worksSection.works.map((work, index) => (
-                <WorkCard number={index} work={work} />
+                <WorkCard number={index} work={work} variant="work" />
             ))
         }
     </div>

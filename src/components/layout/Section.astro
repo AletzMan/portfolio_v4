@@ -12,118 +12,122 @@ const { title, sectionNumber } = Astro.props;
 ---
 
 <section>
-    <header>
-        <div class="description">
-            <span class="status">[STATUS: ONLINE]</span>
+    <header class="section-header">
+        <!-- Indicador de Nodo -->
+        <div class="node-id">
+            MOD_{sectionNumber.toString().padStart(2, "0")}
         </div>
-        <div class="title">
-            <div class="name">
-                <span>{title.icon && <title.icon />}</span>
-                <h2><i>[</i>{title.text}<i>]</i></h2>
+
+        <!-- Bloque de Título Industrial -->
+        <div class="title-block">
+            <div class="icon-frame">
+                {title.icon && <title.icon />}
             </div>
-            <div class="detail">
-                <div class="line"></div>
-                <span class="count"
-                    >MOD_COUNT: {
-                        sectionNumber.toString().padStart(2, "0")
-                    }</span
-                >
-            </div>
+            <h2>{title.text}</h2>
+        </div>
+
+        <!-- Línea de bus continua (TX/RX style) -->
+        <div class="bus-line">
+            <span class="status-tag">ONLINE</span>
+            <div class="line-dot"></div>
         </div>
     </header>
-    <slot />
+
+    <div class="content">
+        <div class="content-anchor"></div>
+        <slot />
+    </div>
 </section>
 
 <style>
     section {
         max-width: 1150px;
         margin: 0 auto;
-        margin-top: 3rem;
-        margin-bottom: 9rem;
+        padding: 4rem 0;
     }
 
-    header {
-        height: 5.5rem;
-        border-bottom: 2px solid rgb(from var(--border_secondary) r g b / 0.7);
+    .section-header {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
         margin-bottom: 3rem;
+        position: relative;
     }
 
-    .description {
-        display: flex;
-        justify-content: flex-end;
-        padding: 0 0.5rem;
-        width: 100%;
-
-        .status {
-            font-size: 0.7rem;
-            color: rgb(from var(--primary_accent) r g b / 0.6);
-        }
+    /* El ID del nodo como prefijo técnico */
+    .node-id {
+        font-family: monospace;
+        font-size: 0.7rem;
+        color: var(--text_dim);
+        border: 1px solid var(--border_secondary);
+        padding: 0.2rem 0.5rem;
     }
 
-    .title {
+    /* Título que se siente parte del bus */
+    .title-block {
         display: flex;
+        align-items: center;
         gap: 1rem;
-        padding: 0.25rem 0.5rem;
-        .name {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 1rem;
+    }
 
-            span {
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                width: 3rem;
-                height: 3rem;
-                border-radius: 2px;
-                border: 1px solid rgb(from var(--primary_accent) r g b / 0.3);
-                background-color: rgb(from var(--primary_accent) r g b / 0.1);
-                color: var(--primary_accent);
-            }
+    .icon-frame {
+        width: 2.5rem;
+        height: 2.5rem;
+        border: 1px solid var(--primary_accent);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--primary_accent);
+    }
 
-            h2 {
-                display: flex;
-                align-items: center;
-                gap: 0.4rem;
-                color: var(--text_dim);
-                font-size: 2.5rem;
-                text-transform: uppercase;
-            }
+    h2 {
+        font-size: 1.8rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        color: var(--text_color);
+        margin: 0;
+    }
 
-            i {
-                padding-bottom: 0.3rem;
-                font-style: normal;
-            }
+    /* Bus que conecta todo horizontalmente */
+    .bus-line {
+        flex: 1;
+        height: 1px;
+        background: rgb(from var(--primary_accent) r g b / 0.3);
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        position: relative;
+        gap: 1rem;
+    }
 
-            svg {
-                width: 2.25rem;
-                height: 2.25rem;
-            }
-        }
-        .detail {
-            display: grid;
-            grid-template-columns: 1fr 5rem;
-            align-items: center;
-            width: 100%;
+    .status-tag {
+        font-family: monospace;
+        font-size: 0.5rem;
+        color: var(--primary_accent);
+        background: var(--surface_base);
+        padding: 0 0.5rem;
+    }
 
-            .line {
-                width: 100%;
-                height: 3px;
-                background: linear-gradient(
-                    90deg,
-                    rgb(from var(--primary_accent) r g b / 0.1),
-                    transparent
-                );
-            }
+    .line-dot {
+        width: 6px;
+        height: 6px;
+        background: var(--primary_accent);
+    }
 
-            .count {
-                border: none;
-                background-color: transparent;
-                color: rgb(from var(--text_dim) r g b / 0.4);
-                font-size: 0.75rem;
-                width: max-content;
-            }
-        }
+    /* Contenido con anclaje de flujo */
+    .content {
+        border-left: 1px solid rgb(from var(--border_secondary) r g b / 0.3);
+        padding-left: 2.5rem;
+        position: relative;
+    }
+
+    .content-anchor {
+        position: absolute;
+        left: -4px;
+        top: 0;
+        width: 8px;
+        height: 8px;
+        background: var(--primary_accent);
+        clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
     }
 </style>

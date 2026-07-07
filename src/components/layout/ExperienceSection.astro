@@ -1,0 +1,33 @@
+---
+import Section from "./Section.astro";
+import { History } from "@lucide/astro";
+import { getI18n } from "@i18n/index";
+import ExperienceCard from "./ExperienceCard.astro";
+const { currentLocale } = Astro;
+const i18n = getI18n({ currentLocale });
+---
+
+<Section
+    title={{ text: i18n.experienceSection.title, icon: History }}
+    sectionNumber={3}
+>
+    <div class="projects">
+        {
+            i18n.experienceSection.works.map((work, index) => (
+                <ExperienceCard
+                    number={index}
+                    work={work}
+                    total={i18n.experienceSection.works.length}
+                />
+            ))
+        }
+    </div>
+</Section>
+
+<style>
+    .projects {
+        display: flex;
+        flex-direction: column;
+        padding: 2rem;
+    }
+</style>
