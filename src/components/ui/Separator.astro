@@ -1,0 +1,178 @@
+<div class="separator-bridge">
+    <div class="bus-line left">
+        <span class="cable-label">BUS_01_TX</span>
+    </div>
+
+    <div class="terminal-container">
+        <div class="connector-pin connector-pin-left"></div>
+        <div class="terminal-base">
+            <div class="terminal-block">
+                <div class="monitor">
+                    <div class="node-id">0x4F02</div>
+                    <div class="sync-wave">
+                        <div class="pulse"></div>
+                        <div class="pulse"></div>
+                        <div class="pulse"></div>
+                    </div>
+                    <span class="status">NODE_LINK</span>
+                </div>
+            </div>
+        </div>
+        <div class="connector-pin connector-pin-right"></div>
+    </div>
+
+    <div class="bus-line right">
+        <span class="cable-label">BUS_01_RX</span>
+    </div>
+</div>
+
+<style>
+    .separator-bridge {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        margin: 10rem 0;
+        gap: 0.35rem;
+        opacity: 0.75;
+    }
+
+    /* Bus de datos */
+    .bus-line {
+        position: relative;
+        flex: 1;
+        height: 2px;
+        background: var(--border_secondary);
+        position: relative;
+        display: flex;
+        align-items: center;
+
+        &.left {
+            justify-content: flex-end;
+        }
+        &.right {
+            justify-content: flex-start;
+        }
+    }
+
+    .cable-label {
+        position: absolute;
+        top: 5px;
+        font-family: monospace;
+        font-size: 0.5rem;
+        color: var(--text_dim);
+        padding: 0 1rem;
+        text-transform: uppercase;
+    }
+
+    .terminal-container {
+        position: relative;
+    }
+
+    .terminal-base {
+        padding: 1px;
+        height: 26px;
+        background: rgb(from var(--primary_accent) r g b / 0.6);
+        clip-path: polygon(
+            4px 0%,
+            calc(100% - 4px) 0%,
+            100% 4px,
+            100% calc(100% - 4px),
+            calc(100% - 4px) 100%,
+            4px 100%,
+            0% calc(100% - 4px),
+            0% 4px
+        );
+    }
+
+    /* Nodo central técnico */
+    .terminal-block {
+        position: relative;
+        display: flex;
+        align-items: center;
+        background: var(--surface_container);
+        padding: 0 0.5rem;
+        height: 100%;
+        width: 100%;
+        clip-path: polygon(
+            4px 0%,
+            calc(100% - 4px) 0%,
+            100% 4px,
+            100% calc(100% - 4px),
+            calc(100% - 4px) 100%,
+            4px 100%,
+            0% calc(100% - 4px),
+            0% 4px
+        );
+    }
+
+    /* Terminales de conexión (Pines de bus) */
+    .connector-pin {
+        position: absolute;
+        width: 6px;
+        height: 16px;
+        background: rgb(from var(--primary_accent) r g b / 0.6);
+        margin: 0 4px;
+        z-index: 20;
+        clip-path: polygon(0 0, 100% 20%, 100% 80%, 0 100%);
+
+        &.connector-pin-left {
+            top: calc(50% - 8px);
+            left: -9px;
+            transform: rotate(180deg);
+        }
+
+        &.connector-pin-right {
+            top: calc(50% - 8px);
+            right: -9px;
+        }
+    }
+
+    /* Display de monitoreo */
+    .monitor {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 0 0.8rem;
+        font-family: monospace;
+
+        .node-id {
+            font-size: 0.6rem;
+            color: var(--text_color);
+        }
+        .status {
+            font-size: 0.5rem;
+            color: var(--primary_accent);
+            letter-spacing: 1px;
+        }
+    }
+
+    .sync-wave {
+        display: flex;
+        gap: 2px;
+    }
+
+    .pulse {
+        width: 3px;
+        height: 8px;
+        background: var(--primary_accent);
+        animation: data-flow 0.8s infinite alternate;
+    }
+
+    .pulse:nth-child(2) {
+        animation-delay: 0.2s;
+    }
+    .pulse:nth-child(3) {
+        animation-delay: 0.4s;
+    }
+
+    @keyframes data-flow {
+        from {
+            transform: scaleY(0.3);
+            opacity: 0.3;
+        }
+        to {
+            transform: scaleY(1);
+            opacity: 1;
+        }
+    }
+</style>
