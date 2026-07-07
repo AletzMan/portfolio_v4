@@ -11,6 +11,9 @@ importers:
       '@fontsource-variable/space-grotesk':
         specifier: ^5.2.10
         version: 5.2.10
+      '@fontsource/barlow':
+        specifier: ^5.2.8
+        version: 5.2.8
       '@fontsource/iosevka':
         specifier: ^5.2.5
         version: 5.2.5
@@ -330,6 +333,9 @@ packages:
 
   '@fontsource-variable/space-grotesk@5.2.10':
     resolution: {integrity: sha512-yJQO/o35/hAP3CFnpdFTwQku2yzJOae2HIpBmqkOVoxhhXJaQP3g+b6Jrz7u+eI7A5ZdCIf88uMWpBJdFiGr5w==}
+
+  '@fontsource/barlow@5.2.8':
+    resolution: {integrity: sha512-iuFOnY4OI2cd1STrJ3NdJNzWjhcwv6JarmqfdoZzAmz9g0jTVjES86MNbuBxqVR3ydbTEjo4opEl24GXScRM7w==}
 
   '@fontsource/iosevka@5.2.5':
     resolution: {integrity: sha512-Zv/UHJodDug1LcnWv2u2+GPp3oWP3U6Xp16cJOsqqZQNsCu8sA/ttT331N0NypxBZ+7c8szlSRlYDcy9liZ8pw==}
@@ -1637,6 +1643,8 @@ snapshots:
     optional: true
 
   '@fontsource-variable/space-grotesk@5.2.10': {}
+
+  '@fontsource/barlow@5.2.8': {}
 
   '@fontsource/iosevka@5.2.5': {}
 
