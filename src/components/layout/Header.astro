@@ -7,10 +7,16 @@ const i18n = getI18n({ currentLocale });
 ---
 
 <header>
-    <div class="container">
+    <div class="rack-mount"></div>
+
+    <div class="header-content">
         <h1>PORTFOLIO_v4.0</h1>
-        <div class="tag"><div></div>SYSTEM READY</div>
+        <div class="tag">
+            <div class="blink"></div>
+            SYSTEM_ACTIVE
+        </div>
     </div>
+
     <nav>
         {
             Object.values(i18n.navigationMenu).map((link) => (
@@ -18,7 +24,12 @@ const i18n = getI18n({ currentLocale });
             ))
         }
     </nav>
-    <LanguageButton />
+
+    <div class="right-controls">
+        <LanguageButton />
+    </div>
+
+    <div class="rack-mount right"></div>
 </header>
 
 <style>
@@ -26,57 +37,90 @@ const i18n = getI18n({ currentLocale });
         position: fixed;
         top: 0;
         display: grid;
-        grid-template-columns:
-            auto
-            1fr
-            4rem;
-
+        grid-template-columns: 2rem 1fr auto auto 2rem; /* Grid de 5 columnas para control total */
         align-items: center;
         gap: 0.5rem;
-        height: 3rem;
-        width: 100svw;
-        padding: 0.5rem;
+        height: 3.5rem;
+        width: 100vw;
+        padding: 0 1rem;
         border-bottom: 1px solid var(--border_secondary);
-        background-color: #131314aa;
+        background: rgb(from var(--surface_base) r g b / 0.8);
+        backdrop-filter: blur(10px);
         z-index: 100;
-        backdrop-filter: blur(5px);
     }
-    .container {
-        display: flex;
-    }
-    h1 {
-        color: var(--primary_accent);
-        font-size: 1rem;
-        width: 150px;
-        flex-shrink: 0;
-    }
-    .tag {
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        gap: 0.5rem;
-        width: max-content;
-        padding: 0.2rem 0.4rem;
-        font-size: 0.6rem;
-        color: var(--primary_accent);
-        background-color: rgb(from var(--primary_accent) r g b / 0.1);
-        border: 1px solid rgb(from var(--primary_accent) r g b / 0.1);
 
-        > div {
-            width: 4px;
-            height: 4px;
-            background-color: var(--primary_accent);
+    /* Anclajes de Rack (Los "tornillos" laterales) */
+    .rack-mount {
+        width: 10px;
+        height: 10px;
+        border: 1px solid var(--border_secondary);
+        background: var(--surface_container);
+        border-radius: 50%;
+        box-shadow: inset 0 0 4px var(--border_secondary);
+
+        &.right {
+            justify-self: end;
         }
     }
-    nav {
+
+    .header-content {
         display: flex;
         align-items: center;
-        justify-content: center;
-        gap: 1rem;
-        margin: 0 2rem;
+        gap: 1.5rem;
+        border-right: 1px solid var(--border_secondary);
+        padding-right: 1.5rem;
+    }
 
-        @media (width < 768px) {
+    h1 {
+        color: var(--text_color);
+        font-family: monospace;
+        font-size: 0.8rem;
+        letter-spacing: 2px;
+    }
+
+    .tag {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-family: monospace;
+        font-size: 0.6rem;
+        color: var(--primary_accent);
+    }
+
+    .blink {
+        width: 6px;
+        height: 6px;
+        background: var(--primary_accent);
+        box-shadow: 0 0 6px var(--primary_accent);
+        animation: pulse-led 1.5s infinite;
+    }
+
+    nav {
+        display: flex;
+        gap: 2rem;
+        margin: 0 2rem;
+        font-family: monospace;
+        text-transform: uppercase;
+        font-size: 0.75rem;
+    }
+
+    @media (width < 1020px) {
+        nav {
             display: none;
+        }
+
+        header {
+            grid-template-columns: 2rem 1fr auto 2rem;
+        }
+    }
+
+    @keyframes pulse-led {
+        0%,
+        100% {
+            opacity: 1;
+        }
+        50% {
+            opacity: 0.3;
         }
     }
 </style>
