@@ -1,6 +1,6 @@
 ---
 import Button from "@Components/ui/Button.astro";
-import { Download, ChevronsDown } from "@lucide/astro";
+import { Download } from "@lucide/astro";
 import { getI18n } from "../../i18n/index";
 import Linkedin from "@Components/icons/Linkedin.astro";
 import Github from "@Components/icons/Github.astro";
@@ -22,246 +22,626 @@ const technologies = [
 ];
 ---
 
-<section>
-    <article>
-        <div class="crt-overlay"></div>
-        <span>#001_INIT</span>
-        <picture>
-            <img src="public/profile-photo.webp" />
-            <span>USR_01</span>
-            <div class="crt-overlay"></div>
-        </picture>
-        <div class="bio">
-            <div>
-                <span>> WHOAMI</span>
-                <h1>Alejandro Garcia</h1>
-                <h2>{i18n.homeSection.position}</h2>
-            </div>
-            <div>
-                {
-                    i18n.homeSection.description.map((paragraph) => (
-                        <p>{paragraph}</p>
-                    ))
-                }
-            </div>
-            <footer>
-                <Button variant="basic" component="link">
-                    <Github width={22} height={22} />
-                    github.exe
-                </Button>
-                <Button variant="basic" component="link">
-                    <Linkedin width={18} height={18} />
-                    linkedin.dat"
-                </Button>
-                <Button variant="ghost" component="link">
-                    <Download size={18} />
-                    resume.bin
-                </Button>
-            </footer>
+<section class="system-root">
+    <div class="main-trunk left">
+        <div class="trunk-origin-node">
+            <div class="trunk-connector"></div>
         </div>
-    </article>
-    <Marquee speed="25s">
-        {
-            technologies.map((technology) => (
-                <div class="tech">
-                    <span>{`0x${technology.id}`}</span>
-                    {technology.name}
-                    <span class="separator">|</span>
+    </div>
+
+    <div class="main-trunk right">
+        <div class="trunk-origin-node">
+            <div class="trunk-connector"></div>
+        </div>
+    </div>
+
+    <div class="container">
+        <header class="module-header">
+            <div class="module-info">
+                <span class="slot-tag">SLOT_00</span>
+            </div>
+
+            <div class="plc-diagnostics">
+                <div class="led-group">
+                    <span class="led-label">PWR</span>
+                    <div class="led pwr-on"></div>
                 </div>
-            ))
-        }
-    </Marquee>
-    <div class="next-section">
-        <div class="scroll-tag">
-            EXPLORE
-            <ChevronsDown />
-        </div>
+                <div class="led-group">
+                    <span class="led-label">RUN</span>
+                    <div class="led run-ready"></div>
+                </div>
+                <div class="led-group">
+                    <span class="led-label">TX</span>
+                    <div class="led tx-activity"></div>
+                </div>
+                <div class="led-group">
+                    <span class="led-label">RX</span>
+                    <div class="led rx-activity"></div>
+                </div>
+            </div>
+        </header>
+
+        <article class="hero-module">
+            <div class="hero-content">
+                <div class="avatar-module">
+                    <div class="angle top"></div>
+                    <picture>
+                        <img src="/profile-photo.webp" alt="Profile" />
+                        <div class="scanline"></div>
+                    </picture>
+                    <span class="user-tag">USR_01</span>
+                    <div class="angle bottom"></div>
+                </div>
+
+                <div class="bio">
+                    <div class="header-group">
+                        <span class="prompt">root@alejandro:~# whoami</span>
+                        <h1>Alejandro Garcia</h1>
+                        <h2>{i18n.homeSection.position}</h2>
+                    </div>
+
+                    <div class="description-group">
+                        {
+                            i18n.homeSection.description.map((paragraph) => (
+                                <p>{paragraph}</p>
+                            ))
+                        }
+                    </div>
+
+                    <footer>
+                        <Button variant="basic" component="link">
+                            <Github width={18} height={18} />
+                            github
+                        </Button>
+                        <Button variant="basic" component="link">
+                            <Linkedin width={18} height={18} />
+                            linkedin
+                        </Button>
+                        <Button variant="ghost" component="link">
+                            <Download size={18} />
+                            resume
+                        </Button>
+                    </footer>
+                </div>
+            </div>
+        </article>
+    </div>
+
+    <div class="marquee-wrapper">
+        <Marquee speed="25s">
+            {
+                technologies.map((technology) => (
+                    <div class="tech">
+                        <span class="hex-id">{`0x${technology.id}`}</span>
+                        <span class="tech-name">{technology.name}</span>
+                        <span class="separator">|</span>
+                    </div>
+                ))
+            }
+        </Marquee>
+    </div>
+
+    <div class="rack-activity-display">
+        <div class="led-node"></div>
+        <div class="led-node"></div>
+        <div class="led-node"></div>
+        <div class="led-node"></div>
     </div>
 </section>
 
 <style>
-    section {
-        display: flex;
-        flex-direction: column;
-        gap: 1.5rem;
-        margin: 0 auto;
-        margin-top: 2rem;
-        height: calc(100svh - 1.5rem);
-        padding: 3rem 2rem;
-        max-width: 1150px;
-    }
-
-    article {
-        position: relative;
+    .module-info {
         display: flex;
         align-items: center;
-        gap: 2rem;
-        padding: 3rem;
-        width: 100%;
-        height: 75%;
-        clip-path: polygon(
-            0% var(--corner),
-            var(--corner) 0%,
-            100% 0%,
-            100% 100%,
-            0% 100%
-        );
-        --corner: 1.25em;
-        background-color: var(--surface_container);
+        gap: 1rem;
+    }
 
-        & > span {
-            position: absolute;
-            right: 1rem;
-            top: 1rem;
-            opacity: 0.4;
+    .system-root {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        margin: 0 auto 4rem auto;
+        padding: 7rem 3rem 1rem 3rem;
+        max-width: 1150px;
+        min-height: calc(100svh - 3.5rem);
+
+        @media (width < 768px) {
+            padding: 4rem 1rem 1rem 1rem;
         }
+    }
+
+    .container {
+        border: 1px solid var(--border_secondary);
+        background-color: var(--surface_base);
+        overflow: hidden;
+        z-index: 2;
+    }
+
+    .main-trunk {
+        position: absolute;
+        top: 8rem;
+        width: 1px;
+        height: calc(100svh - 6.75rem);
+        background: rgb(from var(--border_secondary) r g b / 0.5);
+        z-index: 0;
+
+        @media (width < 768px) {
+            top: -1.4rem;
+        }
+
+        .trunk-origin-node {
+            position: absolute;
+            top: 0;
+            width: 9px;
+            height: 9px;
+            border-radius: 1px;
+        }
+
+        &::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            width: 3px;
+            height: 15px;
+        }
+
+        &.left {
+            left: 1rem;
+            @media (width < 768px) {
+                left: 0.5rem;
+            }
+
+            .trunk-origin-node {
+                left: -4px;
+                background: rgb(from var(--primary_accent) r g b / 0.3);
+                border: 1px solid var(--primary_accent);
+                box-shadow: 0 0 8px var(--primary_accent);
+
+                .trunk-connector {
+                    left: 9px;
+
+                    &::before {
+                        left: -1px;
+                        animation: dataFlowRight 4s linear infinite;
+                        background: rgb(from var(--primary_accent) r g b / 0.4);
+                        box-shadow: 0 0 10px var(--primary_accent);
+                    }
+                }
+            }
+
+            &::before {
+                left: -1px;
+                animation: dataFlowDown 4s linear infinite;
+                background: rgb(from var(--primary_accent) r g b / 0.4);
+                box-shadow: 0 0 10px var(--primary_accent);
+            }
+        }
+
+        &.right {
+            right: 1rem;
+            @media (width < 768px) {
+                right: 0.5rem;
+            }
+
+            .trunk-origin-node {
+                right: -4px;
+                background: rgb(from var(--secondary_glow) r g b / 0.3);
+                border: 1px solid var(--secondary_glow);
+                box-shadow: 0 0 8px var(--secondary_glow);
+
+                .trunk-connector {
+                    right: 9px;
+
+                    &::before {
+                        left: -1px;
+                        animation: dataFlowRight 4s linear infinite;
+                        background: rgb(from var(--secondary_glow) r g b / 0.4);
+                        box-shadow: 0 0 10px var(--secondary_glow);
+                    }
+                }
+            }
+
+            &::before {
+                right: -1px;
+                animation: dataFlowUp 4s linear infinite;
+                background: rgb(from var(--secondary_glow) r g b / 0.4);
+                box-shadow: 0 0 10px var(--secondary_glow);
+            }
+        }
+    }
+
+    .trunk-connector {
+        position: absolute;
+        top: 0.2rem;
+        width: 20rem;
+        height: 1px;
+        background: var(--border_secondary);
+        z-index: 0;
+
+        &::before {
+            content: "";
+            position: absolute;
+            top: -1px;
+            width: 15px;
+            height: 3px;
+        }
+    }
+
+    .rack-activity-display {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin: 4rem auto 0rem auto;
+        align-items: center;
+        width: fit-content;
+        @media (width < 768px) {
+            margin: 1rem auto 0rem auto;
+        }
+    }
+
+    .rack-activity-display .led-node {
+        width: 5px;
+        height: 5px;
+        background-color: var(--surface_bright);
+        border-radius: 1px;
+        transition:
+            background-color 0.2s,
+            box-shadow 0.2s;
+    }
+
+    .rack-activity-display .led-node:nth-child(1) {
+        animation: ledCascade 2s infinite 0s;
+    }
+    .rack-activity-display .led-node:nth-child(2) {
+        animation: ledCascade 2s infinite 0.2s;
+    }
+    .rack-activity-display .led-node:nth-child(3) {
+        animation: ledCascade 2s infinite 0.4s;
+    }
+    .rack-activity-display .led-node:nth-child(4) {
+        animation: ledCascade 2s infinite 0.6s;
+    }
+
+    @keyframes ledCascade {
+        0%,
+        100% {
+            background-color: var(--surface_bright);
+            box-shadow: none;
+        }
+        20% {
+            background-color: var(--primary_accent);
+            box-shadow: 0 0 8px var(--primary_accent);
+        }
+    }
+
+    .hero-module {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        padding: 1rem;
+        background-color: var(--surface_container);
+        background-image: radial-gradient(
+            rgb(from var(--border_secondary) r g b / 0.4) 1px,
+            transparent 1px
+        );
+        background-size: 6px 6px;
+    }
+
+    .module-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.5rem 1.2rem;
+        background-color: var(--surface_container);
+        background-image: radial-gradient(
+            rgb(from var(--border_secondary) r g b / 0.4) 1px,
+            transparent 1px
+        );
+        background-size: 6px 6px;
+        border-bottom: 1px solid var(--border_secondary);
+    }
+
+    .slot-tag {
+        font-family: monospace;
+        font-size: 0.65rem;
+        background: rgb(from var(--primary_accent) r g b / 0.15);
+        color: var(--primary_accent);
+        padding: 1px 5px;
+        border: 1px solid rgb(from var(--primary_accent) r g b / 0.3);
+        border-radius: 2px;
+        font-weight: bold;
+    }
+
+    .plc-diagnostics {
+        display: flex;
+        gap: 0.8rem;
+        background: rgba(0, 0, 0, 0.2);
+        padding: 0.25rem 0.6rem;
+        border-radius: 3px;
+        border: 1px solid var(--border_secondary);
+    }
+
+    .led-group {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+    }
+    .led-label {
+        font-family: monospace;
+        font-size: 0.55rem;
+        color: var(--text_dim);
+        font-weight: bold;
+        letter-spacing: 0.5px;
+    }
+    .plc-diagnostics .led {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background-color: #222;
+        transition: background-color 0.1s;
+    }
+    .plc-diagnostics .led.pwr-on {
+        background-color: #00ff66;
+        box-shadow: 0 0 6px #00ff66;
+    }
+    .plc-diagnostics .led.run-ready {
+        background-color: var(--primary_accent);
+        animation: plcPulse 2.5s infinite ease-in-out;
+    }
+    .plc-diagnostics .led.tx-activity {
+        background-color: var(--primary_accent);
+        animation: txFlicker 0.8s infinite linear;
+    }
+    .plc-diagnostics .led.rx-activity {
+        background-color: var(--secondary_glow);
+        animation: rxFlicker 1.1s infinite linear;
+    }
+
+    @keyframes plcPulse {
+        0%,
+        100% {
+            opacity: 0.4;
+            box-shadow: none;
+        }
+        50% {
+            opacity: 1;
+            box-shadow: 0 0 8px var(--primary_accent);
+        }
+    }
+    @keyframes txFlicker {
+        0%,
+        100% {
+            opacity: 0.2;
+            box-shadow: none;
+        }
+        15% {
+            opacity: 1;
+            box-shadow: 0 0 6px var(--primary_accent);
+        }
+        30% {
+            opacity: 0.3;
+        }
+        45% {
+            opacity: 0.9;
+            box-shadow: 0 0 4px var(--primary_accent);
+        }
+        60% {
+            opacity: 0.1;
+        }
+        85% {
+            opacity: 1;
+            box-shadow: 0 0 6px var(--primary_accent);
+        }
+    }
+    @keyframes rxFlicker {
+        0%,
+        100% {
+            opacity: 0.1;
+            box-shadow: none;
+        }
+        20% {
+            opacity: 1;
+            box-shadow: 0 0 6px var(--secondary_glow);
+        }
+        40% {
+            opacity: 0.3;
+        }
+        55% {
+            opacity: 0.8;
+            box-shadow: 0 0 4px var(--secondary_glow);
+        }
+        75% {
+            opacity: 0.2;
+        }
+        90% {
+            opacity: 1;
+            box-shadow: 0 0 6px var(--secondary_glow);
+        }
+    }
+
+    .hero-content {
+        display: flex;
+        align-items: center;
+        gap: 3rem;
+        padding: 5rem 3rem;
+        background-color: var(--surface_base);
+        border: 1px solid var(--border_secondary);
+        border-radius: 0.25rem;
 
         @media (width < 768px) {
             flex-direction: column;
+            padding: 2rem 1.5rem;
+            gap: 1.5rem;
         }
     }
 
-    picture {
+    .avatar-module {
         position: relative;
-        width: 200px;
-        height: 200px;
-        padding: 0.35rem;
-        border: 1px solid var(--border_primary);
+        padding: 4px;
+        background: var(--surface_base);
+        border: 1px solid var(--border_secondary);
+        flex-shrink: 0;
+    }
 
-        span {
-            position: absolute;
-            right: -0.5rem;
-            bottom: -0.5rem;
-            padding: 0.15rem 0.3rem;
-            font-weight: 700;
-            opacity: 1;
-            color: var(--primary_accent);
-            border: 1px solid var(--primary_accent);
-            backdrop-filter: blur(5px);
-            background-color: rgb(from var(--primary_accent) r g b / 0.04);
-        }
+    .avatar-module .angle {
+        position: absolute;
+        width: 8px;
+        height: 8px;
+        z-index: 2;
+    }
+    .avatar-module .angle.top {
+        top: -1px;
+        right: -1px;
+        border-top: 1px solid var(--primary_accent);
+        border-right: 1px solid var(--primary_accent);
+    }
+    .avatar-module .angle.bottom {
+        bottom: -1px;
+        left: -1px;
+        border-bottom: 1px solid var(--primary_accent);
+        border-left: 1px solid var(--primary_accent);
+    }
 
-        img {
-            width: 100%;
-            height: 100%;
-            filter: grayscale(1);
-        }
+    picture {
+        display: block;
+        position: relative;
+        width: 180px;
+        height: 180px;
+        overflow: hidden;
+    }
+    picture img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: grayscale(1) contrast(1.1);
+        transition: filter 0.3s;
+    }
+    .avatar-module:hover img {
+        filter: grayscale(0) contrast(1);
+    }
+
+    .scanline {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background: rgb(from var(--primary_accent) r g b / 0.3);
+        box-shadow: 0 0 10px var(--primary_accent);
+        opacity: 0.5;
+        animation: scan 4s linear infinite;
+        pointer-events: none;
+    }
+
+    .user-tag {
+        position: absolute;
+        right: -0.5rem;
+        bottom: -0.5rem;
+        padding: 0.15rem 0.5rem;
+        font-family: monospace;
+        font-size: 0.65rem;
+        font-weight: bold;
+        color: var(--surface_base);
+        background: var(--primary_accent);
+        z-index: 10;
     }
 
     .bio {
         display: flex;
         flex-direction: column;
-        gap: 2rem;
-
-        h1 {
-            font-size: 3rem;
-            color: var(--text_color);
-            text-transform: uppercase;
-        }
-
-        h2 {
-            color: var(--primary_accent);
-        }
-
-        p {
-            padding: 0.5rem 1rem;
-            max-width: 70ch;
-            color: var(--text_dim);
-            border-left: 2px solid var(--border_secondary);
-        }
+        gap: 1.2rem;
+        flex: 1;
+    }
+    .prompt {
+        font-family: monospace;
+        color: var(--text_dim);
+        font-size: 0.8rem;
+        margin-bottom: 0.2rem;
+    }
+    .prompt::after {
+        content: "_";
+        animation: blink 1s step-end infinite;
+        color: var(--primary_accent);
     }
 
-    span {
+    h1 {
+        font-size: clamp(2rem, 4vw, 3.2rem);
+        line-height: 1.1;
+        color: var(--text_color);
+        text-transform: uppercase;
+        margin: 0;
+    }
+    h2 {
+        font-size: clamp(1.1rem, 2vw, 1.8rem);
+        font-family: monospace;
+        color: var(--primary_accent);
+        margin: 0;
+        margin-top: 0.5rem;
+        padding-left: 1rem;
+        border-left: 2px solid var(--primary_accent);
+    }
+
+    p {
+        max-width: 65ch;
         color: var(--text_dim);
-        opacity: 0.6;
-        font-size: 0.75rem;
+        font-size: 0.95rem;
+        line-height: 1.6;
+        margin: 0 0 0.5rem 0;
     }
 
     footer {
         display: flex;
+        flex-wrap: wrap;
         gap: 1rem;
-        padding: 0.25rem;
+        margin-top: 0.5rem;
+    }
+
+    .marquee-wrapper {
+        position: relative;
+        margin-top: 3rem;
+        padding: 0.8rem 0;
+        border-top: 1px dashed var(--border_secondary);
+        border-bottom: 1px dashed var(--border_secondary);
+        background: rgb(from var(--surface_base) r g b / 0.5);
     }
 
     .tech {
         display: flex;
-        gap: 0.5rem;
-        width: 100%;
-        position: relative;
-        font-size: 0.75rem;
-        color: var(--primary_accent);
-        opacity: 1;
-
-        span {
-            color: var(--text_dim);
-        }
-
-        .separator {
-            margin-left: 1.5rem;
-        }
-    }
-
-    .next-section {
-        display: flex;
         align-items: center;
-        justify-content: center;
-        width: 100%;
-        margin: 3rem 0 0 0;
+        gap: 0.75rem;
+        font-family: monospace;
     }
-
-    .scroll-tag {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 0.25rem;
-        width: 8rem;
-        padding: 0.25rem 0.8rem;
-        font-size: 0.7rem;
-        font-weight: 700;
-        letter-spacing: 0.15em;
-        text-transform: uppercase;
-        color: var(--primary_accent);
-        background: rgb(from var(--primary_accent) r g b / 0.08);
-        border-top: 2px solid var(--primary_accent);
+    .hex-id {
+        font-size: 0.65rem;
+        color: var(--text_dim);
         opacity: 0.7;
-
-        clip-path: polygon(
-            0 0,
-            100% 0,
-            100% 0.6rem,
-            100% calc(100% - 0.6rem),
-            calc(100% - 0.6rem) 100%,
-            0.6rem 100%,
-            0 calc(100% - 0.6rem),
-            0 0
-        );
-
-        &::after {
-            content: "";
-            flex: 1;
-
-            height: 1px;
-
-            background: linear-gradient(
-                to right,
-                var(--primary_accent),
-                transparent
-            );
-        }
-
-        & svg {
-            animation: bounce 1.5s infinite;
-        }
+    }
+    .tech-name {
+        color: var(--primary_accent);
+        font-size: 0.75rem;
+    }
+    .separator {
+        color: var(--border_secondary);
+        margin-left: 1.5rem;
     }
 
-    @keyframes bounce {
+    @keyframes scan {
+        0% {
+            top: -10%;
+        }
+        100% {
+            top: 110%;
+        }
+    }
+    @keyframes blink {
         0%,
         100% {
-            transform: translateY(0);
+            opacity: 1;
         }
-
         50% {
-            transform: translateY(4px);
+            opacity: 0;
         }
     }
 </style>

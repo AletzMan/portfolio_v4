@@ -14,99 +14,122 @@ interface Props {
         technologies: string[];
         name_technologies: string[];
         softskills: string[];
+        viewSkills: string;
+        hideSkills: string;
     };
 }
 
 const { number, total, work } = Astro.props;
-const empId = `EMP_${(total - number).toString().padStart(2, "0")}`;
+const empId = `EMP_0x${(total - number).toString().padStart(2, "0")}`;
 ---
 
 <article class={`experience-node ${work.position}`} data-number={empId}>
-    <div class="card-chassis">
-        <header class="module-connector">
-            <div class="connector-pin"></div>
-            <h3 class="company-name">{work.company}</h3>
-            <div class="connector-line"></div>
+    <div class="union"></div>
+    <div class={`hardware-module ${work.position}`}>
+        <div class="angle top"></div>
+        <div class="container">
+            <div class="content">
+                <header class="module-connector">
+                    <div class="connector-pin"></div>
+                    <span class="id-tag">{empId}</span>
+                    <div class="connector-line"></div>
+                    <div class="status-indicator">
+                        <div class={`led ${work.position}`}></div>
+                        <span>{work.status}</span>
+                    </div>
+                </header>
 
-            <div class="date-readout">
-                <span>{work.age_start}</span>
-                <span class="separator">//</span>
-                <span>{work.age_end}</span>
-            </div>
-        </header>
-
-        <div class="module-body">
-            <div class="role-header">
-                <h2 class={`role-title ${work.position}`}>{work.name}</h2>
-                <div class="status-indicator">
-                    <span class={`square square_${work.position}`}></span>
-                    <span class={`text text_${work.position}`}
-                        >[ STATUS: {work.status} ]</span
-                    >
-                </div>
-            </div>
-
-            <div class="description-block">
-                <p class="paragraph">{work.text}</p>
-            </div>
-
-            <input
-                type="checkbox"
-                id={`toggle-${work.id}`}
-                class="toggle-input"
-            />
-
-            <div class="drawer-content">
-                <div class="drawer-inner">
-                    <span class="drawer-label">TECH_STACK //</span>
-                    <div class="tags">
-                        {
-                            work.name_technologies.map((tech) => (
-                                <span class="tag">{tech}</span>
-                            ))
-                        }
+                <div class="module-body">
+                    <div class="viewport">
+                        <div class="spec-header">
+                            <span class="class-label">{work.company}</span>
+                            <h3 class="project-name">{work.name}</h3>
+                            <div class="date-tag">
+                                [{work.age_start} — {work.age_end}]
+                            </div>
+                        </div>
                     </div>
 
-                    <span class="drawer-label" style="margin-top: 0.5rem;"
-                        >SOFT_SKILLS //</span
-                    >
-                    <div class="tags">
-                        {
-                            work.softskills.map((skill) => (
-                                <span class="tag">{skill}</span>
-                            ))
-                        }
+                    <div class="data-readout">
+                        <div class="description-block">
+                            <p>{work.text}</p>
+                        </div>
                     </div>
+
+                    <input
+                        type="checkbox"
+                        id={`toggle-${work.id}`}
+                        class="toggle-input"
+                    />
+
+                    <div class="drawer-content">
+                        <div class="drawer-inner readout-terminal">
+                            <div class="spec-group">
+                                <span class="spec-label">> TECH_STACK...</span>
+                                <div class="tags">
+                                    {
+                                        work.name_technologies.map((tech) => (
+                                            <span class="tech-tag">{tech}</span>
+                                        ))
+                                    }
+                                </div>
+                            </div>
+
+                            <div class="spec-group">
+                                <span class="spec-label">> SOFT_SKILLS...</span>
+                                <div class="tags">
+                                    {
+                                        work.softskills.map((skill) => (
+                                            <span class="tech-tag">
+                                                {skill}
+                                            </span>
+                                        ))
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <label for={`toggle-${work.id}`} class="drawer-trigger">
+                        <span
+                            class="trigger-text"
+                            attr-view={work.viewSkills}
+                            attr-hide={work.hideSkills}></span>
+                        <div class="line"></div>
+                        <span class="trigger-icon">+</span>
+                    </label>
                 </div>
             </div>
-
-            <label for={`toggle-${work.id}`} class="drawer-trigger">
-                <span>VIEW_SYSTEM_SPECS</span>
-                <div class="line"></div>
-            </label>
         </div>
+        <div class="angle bottom"></div>
     </div>
 </article>
 
 <style>
-    /* --- ESTRUCTURA Y LÍNEA DE TIEMPO --- */
     .experience-node {
         position: relative;
         width: 100%;
         padding-left: 3.5rem;
         padding-bottom: 2.5rem;
-        border-left: 1px solid var(--border_secondary);
+        border-left: 1px dashed var(--border_primary);
+
+        .union {
+            position: absolute;
+            left: 4px;
+            top: 0;
+            border-top: 1px dashed rgb(from var(--border_primary) r g b / 0.95);
+            width: 3.8rem;
+        }
 
         &::before {
             content: "";
             position: absolute;
             left: -5px;
-            top: 25px;
+            top: -4px;
             width: 9px;
             height: 9px;
             background-color: var(--surface_container);
-            border: 1px solid var(--text_dim);
-            transform: rotate(45deg);
+            border: 1px solid var(--border_primary);
             transition: all 0.3s ease;
         }
 
@@ -123,54 +146,133 @@ const empId = `EMP_${(total - number).toString().padStart(2, "0")}`;
             letter-spacing: 1px;
             opacity: 0.7;
         }
+
+        &.last {
+            .union {
+                border-color: rgb(from var(--primary_accent) r g b / 0.7);
+            }
+
+            border-left-color: rgb(from var(--primary_accent) r g b / 0.7);
+            &::before {
+                border-color: var(--primary_accent);
+                background-color: rgb(from var(--primary_accent) r g b / 0.8);
+                box-shadow: 0 0 8px var(--primary_accent);
+            }
+            &::after {
+                color: var(--primary_accent);
+                opacity: 1;
+            }
+        }
     }
 
-    /* --- ESTILOS DE ESTADO (LAST/PAST) --- */
-    .experience-node.last {
-        border-left-color: rgb(from var(--primary_accent) r g b / 0.5);
-        &::before {
-            border-color: var(--primary_accent);
-            background-color: rgb(from var(--primary_accent) r g b / 0.2);
-            animation: nodePulse 2s infinite alternate;
-        }
-        &::after {
-            color: var(--primary_accent);
-            opacity: 1;
-        }
-    }
-
-    /* --- CHASIS DE LA TARJETA --- */
-    .card-chassis {
+    .hardware-module {
+        position: relative;
         display: flex;
         flex-direction: column;
-        background-color: var(--surface_container);
-        border: 1px solid var(--border_secondary);
+        height: 100%;
+        padding: 1px;
+        background-color: var(--border_secondary);
         clip-path: polygon(
-            8px 0%,
-            100% 0%,
-            100% calc(100% - 8px),
-            calc(100% - 8px) 100%,
-            0% 100%,
-            0% 8px
+            0% 0%,
+            calc(100% - 8px) 0%,
+            100% 8px,
+            100% 100%,
+            8px 100%,
+            0% calc(100% - 8px)
         );
         transition:
             border-color 0.3s ease,
             box-shadow 0.3s ease;
-        height: 100%;
 
         &:hover {
             border-color: rgb(from var(--text_dim) r g b / 0.5);
             box-shadow: 0 4px 15px rgb(0 0 0 / 0.1);
         }
+
+        &.last {
+            border-color: rgb(from var(--primary_accent) r g b / 0.5);
+            &:hover {
+                border-color: var(--primary_accent);
+                box-shadow: 0 4px 20px
+                    rgb(from var(--primary_accent) r g b / 0.15);
+            }
+
+            .id-tag {
+                background: var(--primary_accent);
+                color: var(--surface_container);
+            }
+            .led {
+                background: var(--primary_accent);
+                box-shadow: 0 0 8px var(--primary_accent);
+            }
+            .class-label {
+                color: var(--primary_accent);
+            }
+            .project-name {
+                color: var(--text_color);
+            }
+        }
+
+        &.last {
+            .angle.top,
+            .angle.bottom {
+                border-color: rgb(from var(--primary_accent) r g b / 0.5);
+            }
+        }
     }
 
-    /* --- HEADER Y DATOS --- */
+    .angle {
+        position: absolute;
+        width: 12px;
+        height: 12px;
+        z-index: 2;
+    }
+    .angle.top {
+        top: 0;
+        left: 0;
+        border-top: 1px solid rgb(from var(--text_dim) r g b / 0.7);
+        border-left: 1px solid rgb(from var(--text_dim) r g b / 0.7);
+    }
+    .angle.bottom {
+        bottom: 0;
+        right: 0;
+        border-bottom: 1px solid rgb(from var(--text_dim) r g b / 0.7);
+        border-right: 1px solid rgb(from var(--text_dim) r g b / 0.7);
+    }
+
+    .container {
+        background-color: var(--surface_base);
+        padding: 4px;
+        clip-path: polygon(
+            0% 0%,
+            calc(100% - 8px) 0%,
+            100% 8px,
+            100% 100%,
+            8px 100%,
+            0% calc(100% - 8px)
+        );
+    }
+    .content {
+        background-color: var(--surface_container);
+        clip-path: polygon(
+            0% 0%,
+            calc(100% - 8px) 0%,
+            100% 8px,
+            100% 100%,
+            8px 100%,
+            0% calc(100% - 8px)
+        );
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+
     .module-connector {
         display: flex;
         align-items: center;
         gap: 0.75rem;
-        padding: 0.5rem 1rem;
-        background: rgb(from var(--border_secondary) r g b / 0.1);
+        padding: 0.5rem 0.75rem;
+        background: rgb(from var(--border_secondary) r g b / 0.05);
         border-bottom: 1px solid var(--border_secondary);
     }
     .connector-pin {
@@ -178,139 +280,226 @@ const empId = `EMP_${(total - number).toString().padStart(2, "0")}`;
         height: 4px;
         background: var(--text_dim);
     }
-    .company-name {
-        font-family: var(--font-title);
-        font-size: 0.95rem;
-        color: var(--text_dim);
-        text-transform: uppercase;
-        margin: 0;
+    .id-tag {
+        font-family: monospace;
+        font-size: 0.65rem;
+        font-weight: bold;
+        color: var(--surface_container);
+        background: var(--text_dim);
+        padding: 0.1rem 0.4rem;
+        border-radius: 1px;
     }
     .connector-line {
         flex: 1;
         height: 1px;
         background: rgb(from var(--border_secondary) r g b / 0.5);
     }
-    .date-readout {
+
+    .status-indicator {
         display: flex;
         align-items: center;
         gap: 0.4rem;
         font-family: monospace;
-        font-size: 0.75rem;
-        color: var(--text_dim);
-        background-color: rgb(from var(--surface_base) r g b / 0.5);
-        padding: 0.2rem 0.5rem;
-        border: 1px solid var(--border_secondary);
-        border-radius: 2px;
+        font-size: 0.55rem;
+        color: var(--text_color);
+
+        span {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+        }
+    }
+    .led {
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: var(--text_dim);
+        transition: all 0.3s;
     }
 
-    /* --- STATUS INDICATORS --- */
-    .square {
-        width: 6px;
-        height: 6px;
-    }
-    .square_last {
-        background-color: var(--primary_accent);
-        box-shadow: 0 0 8px var(--primary_accent);
-    }
-    .square_past {
-        background-color: var(--text_dim);
-    }
-    .text_last {
-        color: var(--primary_accent);
-    }
-    .text_past {
-        color: var(--text_dim);
-    }
-
-    /* --- CUERPO --- */
     .module-body {
         display: flex;
         flex-direction: column;
+        flex-grow: 1;
+    }
+
+    .viewport {
         padding: 1rem;
-        gap: 0.75rem;
+        border-bottom: 1px solid var(--border_secondary);
+        background-color: rgb(from var(--surface_base) r g b / 0.3);
     }
-    .role-title {
-        font-size: 1.1rem;
-        text-transform: uppercase;
-        color: var(--text_color);
-        margin: 0;
-    }
-    .role-title.last {
-        color: var(--primary_accent);
-    }
-    .paragraph {
-        font-size: 0.85rem;
+    .class-label {
+        font-family: monospace;
+        font-size: 0.75rem;
         color: var(--text_dim);
+        text-transform: uppercase;
+    }
+    .project-name {
+        font-family: var(--font-title);
+        font-size: 1.1rem;
+        color: var(--text_color);
+        text-transform: uppercase;
+        margin: 0.2rem 0;
+    }
+    .date-tag {
+        font-family: monospace;
+        font-size: 0.65rem;
+        color: var(--text_dim);
+        opacity: 0.8;
+    }
+
+    .data-readout {
+        padding: 1rem;
+        flex-grow: 1;
+    }
+    .description-block {
+        position: relative;
+        padding-left: 0.75rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    .description-block::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: rgb(from var(--border_secondary) r g b / 0.4);
+        transition: background 0.3s ease;
+    }
+
+    .description-block p {
+        color: var(--text_color);
+        font-size: 0.85rem;
         font-family: var(--font-read);
         line-height: 1.6;
         margin: 0;
     }
 
-    /* --- DRAWER (SKILLS) --- */
+    .hardware-module:hover .description-block::before {
+        background: var(--text_dim);
+    }
+    .hardware-module.last:hover .description-block::before {
+        background: var(--primary_accent);
+    }
+
     .toggle-input {
         display: none;
     }
+
     .drawer-content {
         max-height: 0;
         overflow: hidden;
-        transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-        background: rgb(from var(--border_secondary) r g b / 0.05);
+        transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        background: var(--surface_base);
     }
+
     .toggle-input:checked ~ .drawer-content {
-        max-height: 500px;
+        max-height: 800px;
     }
-    .drawer-inner {
-        padding: 0.5rem 1rem 1rem 1rem;
+
+    .readout-terminal {
+        padding: 1rem;
+        border-top: 1px solid var(--border_secondary);
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        box-shadow: inset 0 2px 10px rgb(0 0 0 / 0.2);
     }
-    .drawer-label {
-        font-size: 0.5rem;
+
+    .spec-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+    }
+    .spec-label {
+        font-family: monospace;
+        font-size: 0.6rem;
         color: var(--primary_accent);
-        letter-spacing: 1px;
-        display: block;
+        letter-spacing: 0.5px;
+    }
+
+    .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+    }
+
+    .tech-tag {
+        font-family: monospace;
+        font-size: 0.6rem;
+        color: var(--text_dim);
+        padding: 0.2rem 0.5rem;
+        background: rgb(from var(--border_secondary) r g b / 0.3);
+        border: 1px solid rgb(from var(--border_secondary) r g b / 0.5);
+        border-radius: 2px;
+        transition: all 0.2s;
+    }
+
+    .tech-tag:hover {
+        color: var(--text_color);
+        background: rgb(from var(--border_secondary) r g b / 0.8);
+        border-color: var(--text_dim);
     }
 
     .drawer-trigger {
         display: flex;
         align-items: center;
         gap: 0.5rem;
-        padding: 0.5rem 1rem;
+        padding: 0.6rem 1rem;
         cursor: pointer;
         font-family: monospace;
-        font-size: 0.6rem;
+        font-size: 0.65rem;
         color: var(--text_dim);
+        background: var(--surface_container);
         border-top: 1px solid var(--border_secondary);
-        transition: color 0.3s;
+        transition:
+            color 0.3s,
+            background 0.3s;
     }
+
     .drawer-trigger .line {
         flex: 1;
         height: 1px;
         background: var(--border_secondary);
+        transition: background 0.3s;
     }
+    .drawer-trigger .trigger-icon {
+        font-size: 1rem;
+        font-weight: bold;
+        line-height: 0.5;
+        transition: transform 0.3s;
+    }
+
+    .trigger-text::before {
+        content: attr(attr-view);
+        font-size: 0.75rem;
+        text-transform: uppercase;
+    }
+
     .drawer-trigger:hover {
+        color: var(--text_color);
+        background: rgb(from var(--border_secondary) r g b / 0.1);
+    }
+    .drawer-trigger:hover .line {
+        background: var(--text_dim);
+    }
+
+    .toggle-input:checked ~ .drawer-trigger {
+        border-top: none;
+    }
+    .toggle-input:checked ~ .drawer-trigger .trigger-text::before {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        content: attr(attr-hide);
         color: var(--primary_accent);
     }
-
-    .tags {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.3rem;
-        margin-top: 0.3rem;
+    .toggle-input:checked ~ .drawer-trigger .trigger-icon {
+        transform: rotate(45deg);
+        color: var(--primary_accent);
     }
-    .tag {
-        font-family: monospace;
-        font-size: 0.55rem;
-        padding: 0.1rem 0.3rem;
-        background: var(--surface_base);
-        border: 1px solid var(--border_secondary);
-        color: var(--text_dim);
-    }
-
-    @keyframes nodePulse {
-        from {
-            box-shadow: 0 0 0px 0px rgb(from var(--primary_accent) r g b / 0.5);
-        }
-        to {
-            box-shadow: 0 0 8px 2px rgb(from var(--primary_accent) r g b / 0.6);
-        }
+    .toggle-input:checked ~ .drawer-trigger .line {
+        background: rgb(from var(--primary_accent) r g b / 0.3);
     }
 </style>
