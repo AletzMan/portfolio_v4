@@ -75,6 +75,13 @@ import "@fontsource/barlow";
 		overflow: hidden;
 		font-family: var(--font-read);
 		background-color: var(--surface_base);
+		/* Un grid sutil de puntos */
+		background-image: radial-gradient(
+			rgb(from var(--border_secondary) r g b / 0.4) 1px,
+			transparent 1px
+		);
+		background-size: 20px 20px;
+		/*background-color: var(--surface_base);
 		background-image:
 			repeating-linear-gradient(
 				to right,
@@ -113,7 +120,7 @@ import "@fontsource/barlow";
 			0 0,
 			0 0,
 			0 -0.2px,
-			-0.2px 0;
+			-0.2px 0;*/
 	}
 
 	span,
@@ -139,5 +146,92 @@ import "@fontsource/barlow";
 		scrollbar-width: thin;
 		scrollbar-color: rgb(from var(--text_dim) r g b / 0.2)
 			var(--surface_container);
+	}
+
+	@keyframes dataFlowUp {
+		0% {
+			top: 100%;
+			opacity: 0;
+		}
+		10% {
+			opacity: 1;
+		}
+		90% {
+			opacity: 1;
+		}
+		100% {
+			top: 0;
+			opacity: 0;
+		}
+	}
+	@keyframes dataFlowDown {
+		0% {
+			top: 0;
+			opacity: 0;
+		}
+		10% {
+			opacity: 1;
+		}
+		90% {
+			opacity: 1;
+		}
+		100% {
+			top: 100%;
+			opacity: 0;
+		}
+	}
+
+	@keyframes dataFlowRight {
+		0% {
+			left: 100%;
+			opacity: 0;
+		}
+		10% {
+			opacity: 1;
+		}
+		95% {
+			opacity: 0.8;
+		}
+		100% {
+			left: 0;
+			opacity: 0;
+		}
+	}
+
+	@keyframes dataFlowLeft {
+		0% {
+			left: 0;
+			opacity: 1;
+		}
+		10% {
+			opacity: 1;
+		}
+		95% {
+			opacity: 1;
+		}
+		100% {
+			left: 100%;
+			opacity: 0;
+		}
+	}
+	@keyframes dataFlowRightCus {
+		0% {
+			left: 0;
+			opacity: 0;
+		}
+		10% {
+			opacity: 1;
+		}
+		72% {
+			opacity: 1;
+		}
+		77% {
+			left: 100%;
+			opacity: 0;
+		}
+		100% {
+			left: 75%;
+			opacity: 0;
+		}
 	}
 </style>
