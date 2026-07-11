@@ -31,27 +31,11 @@
         display: flex;
         align-items: center;
         width: 100%;
-        margin: 10rem 0;
+        max-width: 1150px;
+        margin: 0 auto;
         gap: 0.35rem;
         opacity: 0.75;
-    }
-
-    /* Bus de datos */
-    .bus-line {
-        position: relative;
-        flex: 1;
-        height: 2px;
-        background: var(--border_secondary);
-        position: relative;
-        display: flex;
-        align-items: center;
-
-        &.left {
-            justify-content: flex-end;
-        }
-        &.right {
-            justify-content: flex-start;
-        }
+        padding: 0 1rem;
     }
 
     .cable-label {
@@ -64,6 +48,67 @@
         text-transform: uppercase;
     }
 
+    .bus-line {
+        position: relative;
+        flex: 1;
+        height: 1px;
+        background: var(--border_secondary);
+        position: relative;
+        display: flex;
+        align-items: center;
+
+        &::after {
+            content: "";
+            position: absolute;
+            top: -1px;
+            width: 15px;
+            height: 3px;
+        }
+
+        &::before {
+            position: absolute;
+            top: -3px;
+            content: "";
+            width: 9px;
+            height: 9px;
+            z-index: 9999;
+        }
+
+        &.left {
+            &::after {
+                animation: dataFlowLeft 4s linear infinite;
+                background: rgb(from var(--primary_accent) r g b / 0.4);
+                box-shadow: 0 0 10px var(--primary_accent);
+            }
+
+            &::before {
+                left: -4px;
+                background: rgb(from var(--primary_accent) r g b / 0.5);
+                border: 1px solid var(--primary_accent);
+                box-shadow: 0 0 8px rgb(from var(--primary_accent) r g b / 0.5);
+            }
+        }
+
+        &.right {
+            .cable-label {
+                right: 0;
+            }
+
+            &::after {
+                animation: dataFlowLeft 4s linear infinite;
+                background: rgb(from var(--secondary_glow) r g b / 0.4);
+                box-shadow: 0 0 10px var(--secondary_glow);
+            }
+
+            &::before {
+                right: -4px;
+                background: rgb(from var(--secondary_glow) r g b / 0.5);
+                border: 1px solid var(--secondary_glow);
+                box-shadow: 0 0 8px rgb(from var(--secondary_glow) r g b / 0.5);
+            }
+        }
+    }
+
     .terminal-container {
         position: relative;
     }
@@ -71,7 +116,7 @@
     .terminal-base {
         padding: 1px;
         height: 26px;
-        background: rgb(from var(--primary_accent) r g b / 0.6);
+        background: var(--border_primary);
         clip-path: polygon(
             4px 0%,
             calc(100% - 4px) 0%,
@@ -84,7 +129,6 @@
         );
     }
 
-    /* Nodo central técnico */
     .terminal-block {
         position: relative;
         display: flex;
@@ -105,12 +149,11 @@
         );
     }
 
-    /* Terminales de conexión (Pines de bus) */
     .connector-pin {
         position: absolute;
         width: 6px;
         height: 16px;
-        background: rgb(from var(--primary_accent) r g b / 0.6);
+        background: var(--border_primary);
         margin: 0 4px;
         z-index: 20;
         clip-path: polygon(0 0, 100% 20%, 100% 80%, 0 100%);
@@ -127,7 +170,6 @@
         }
     }
 
-    /* Display de monitoreo */
     .monitor {
         display: flex;
         align-items: center;

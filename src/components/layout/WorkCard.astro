@@ -29,6 +29,7 @@ const modulePrefix = variant === "work" ? "WRK" : "PRJ";
 
 <!-- Añadimos el data-variant para poder inyectar CSS condicional -->
 <article class="hardware-module" data-variant={variant}>
+    <div class="angle top" data-variant={variant}></div>
     <div class="container">
         <div class="content">
             <header class="module-connector">
@@ -48,12 +49,13 @@ const modulePrefix = variant === "work" ? "WRK" : "PRJ";
                     <div class="image-frame">
                         <div class="crosshair top-left"></div>
                         <div class="crosshair bottom-right"></div>
-
-                        <img
-                            src={work.image}
-                            alt={`Visualización de ${work.name}`}
-                            loading="lazy"
-                        />
+                        <div class="container_image">
+                            <img
+                                src={work.image}
+                                alt={`Visualización de ${work.name}`}
+                                loading="lazy"
+                            />
+                        </div>
                         <div class="scanline"></div>
                     </div>
                 </div>
@@ -107,10 +109,12 @@ const modulePrefix = variant === "work" ? "WRK" : "PRJ";
             </div>
         </div>
     </div>
+    <div class="angle bottom" data-variant={variant}></div>
 </article>
 
 <style>
     .hardware-module {
+        position: relative;
         display: flex;
         flex-direction: column;
         height: 100%;
@@ -180,6 +184,38 @@ const modulePrefix = variant === "work" ? "WRK" : "PRJ";
         }
     }
 
+    .angle {
+        position: absolute;
+        width: 12px;
+        height: 12px;
+
+        &.top {
+            top: 0;
+            right: 0;
+            border-top-style: solid;
+            border-right-style: solid;
+            border-top-width: 1px;
+            border-right-width: 1px;
+        }
+
+        &.bottom {
+            bottom: 0;
+            left: 0;
+            border-bottom-style: solid;
+            border-left-style: solid;
+            border-bottom-width: 1px;
+            border-left-width: 1px;
+        }
+
+        &[data-variant="work"] {
+            border-color: var(--secondary_glow);
+        }
+
+        &[data-variant="project"] {
+            border-color: var(--primary_accent);
+        }
+    }
+
     .container {
         display: flex;
         flex-direction: column;
@@ -219,6 +255,7 @@ const modulePrefix = variant === "work" ? "WRK" : "PRJ";
         background: rgb(from var(--border_secondary) r g b / 0.05);
         border-bottom: 1px solid var(--border_secondary);
     }
+
     .connector-pin {
         width: 4px;
         height: 4px;
@@ -241,6 +278,7 @@ const modulePrefix = variant === "work" ? "WRK" : "PRJ";
         height: 1px;
         background: rgb(from var(--border_secondary) r g b / 0.5);
     }
+
     .barcode {
         font-family: monospace;
         font-size: 0.5rem;
@@ -248,6 +286,7 @@ const modulePrefix = variant === "work" ? "WRK" : "PRJ";
         opacity: 0.5;
         letter-spacing: -1px;
     }
+
     .status-indicator {
         display: flex;
         align-items: center;
@@ -269,36 +308,45 @@ const modulePrefix = variant === "work" ? "WRK" : "PRJ";
         flex-direction: column;
         flex-grow: 1;
     }
+
     .viewport {
         padding: 1rem;
         border-bottom: 1px solid var(--border_secondary);
         background-color: rgb(from var(--surface_base) r g b / 0.3);
     }
+
+    .container_image {
+        overflow: hidden;
+        height: 100%;
+    }
+
     .image-frame {
         position: relative;
         height: 150px;
         overflow: hidden;
         border: 1px solid rgb(from var(--border_primary) r g b / 0.8);
+        padding: 5px;
         background: var(--surface_base);
         transition: border-color 0.3s ease;
     }
 
     .crosshair {
         position: absolute;
-        width: 6px;
-        height: 6px;
+        width: 10px;
+        height: 10px;
         z-index: 5;
-        border-color: var(--text_dim);
+        border-color: var(--border_primary);
         border-style: solid;
         border-width: 0;
-        opacity: 0.4;
     }
+
     .top-left {
         top: 4px;
         left: 4px;
         border-top-width: 1px;
         border-left-width: 1px;
     }
+
     .bottom-right {
         bottom: 4px;
         right: 4px;
@@ -326,6 +374,7 @@ const modulePrefix = variant === "work" ? "WRK" : "PRJ";
         box-shadow: 0 0 10px var(--primary_accent);
         pointer-events: none;
     }
+
     @keyframes scan-anim {
         0% {
             top: -5%;
@@ -339,15 +388,18 @@ const modulePrefix = variant === "work" ? "WRK" : "PRJ";
         padding: 1.25rem 1rem 0.5rem 1rem;
         flex-grow: 1;
     }
+
     .spec-header {
         margin-bottom: 0.5rem;
     }
+
     .class-label {
         font-family: monospace;
         font-size: 0.55rem;
         color: var(--secondary_glow);
         text-transform: uppercase;
     }
+
     .project-name {
         font-family: var(--font-title);
         font-size: 1.1rem;
@@ -375,6 +427,7 @@ const modulePrefix = variant === "work" ? "WRK" : "PRJ";
             background 0.3s ease,
             opacity 0.3s ease;
     }
+
     .description-block p {
         color: var(--text_dim);
         font-size: 0.8rem;
@@ -385,22 +438,25 @@ const modulePrefix = variant === "work" ? "WRK" : "PRJ";
     .tech-stack {
         padding: 0.5rem 1rem 1rem 1rem;
     }
+
     .tags {
         display: flex;
         flex-wrap: wrap;
         gap: 0.4rem;
     }
+
     .tech-tag {
         font-family: monospace;
         font-size: 0.6rem;
         color: var(--text_dim);
         padding: 0.2rem 0.5rem;
-        background: rgb(from var(--border_secondary) r g b / 0.15);
+        background: rgb(from var(--border_secondary) r g b / 0.8);
         border-radius: 2px;
         transition:
             color 0.2s,
             background 0.2s;
     }
+
     .hardware-module:hover .tech-tag:hover {
         color: var(--text_color);
         background: rgb(from var(--border_secondary) r g b / 0.3);
@@ -412,6 +468,7 @@ const modulePrefix = variant === "work" ? "WRK" : "PRJ";
         padding: 0 1rem 1rem 1rem;
         margin-top: auto;
     }
+
     .actions > * {
         flex: 1;
     }
