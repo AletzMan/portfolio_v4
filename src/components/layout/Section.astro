@@ -6,9 +6,10 @@ interface Props {
         text: string;
         icon: typeof IconType;
     };
+    color?: "red" | "blue" | "yellow" | "orange" | "purple" | "green" | "pink";
     sectionNumber: number;
 }
-const { title, sectionNumber } = Astro.props;
+const { title, sectionNumber, color } = Astro.props;
 ---
 
 <section>
@@ -21,7 +22,7 @@ const { title, sectionNumber } = Astro.props;
     <div class="trunk-bridge right">
         <div class="bridge-node"></div>
     </div>
-    <header class="section-header">
+    <header class="section-header" style={{ color: `var(--${color}_color)` }}>
         <div class="node-id">
             SLOT_{sectionNumber.toString().padStart(2, "0")}
         </div>
@@ -180,7 +181,7 @@ const { title, sectionNumber } = Astro.props;
         background-size: 6px 6px;
 
         border: 1px solid var(--border_secondary);
-        border-left: 4px solid var(--primary_accent);
+        border-left: 4px solid currentColor;
         padding: 0.6rem 1.5rem;
 
         margin: 0 3rem 3rem 3rem;
@@ -219,7 +220,7 @@ const { title, sectionNumber } = Astro.props;
         display: flex;
         align-items: center;
         justify-content: center;
-        color: var(--primary_accent);
+        color: currentColor;
         box-shadow: inset 0 0 8px rgb(from var(--primary_accent) r g b / 0.05);
     }
 
