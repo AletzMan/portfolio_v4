@@ -1,0 +1,229 @@
+---
+import Section from "./Section.astro";
+import { getI18n } from "../../i18n/index";
+import { ContactRound } from "@lucide/astro";
+const { currentLocale } = Astro;
+const i18n = getI18n({ currentLocale });
+---
+
+<Section
+    title={{ text: i18n.navigationMenu.contact.text, icon: ContactRound }}
+    color="pink"
+    sectionNumber={4}
+>
+    <article class="hardware-module contact-node">
+        <div class="angle top"></div>
+
+        <div class="content">
+            <div class="module-body grid-layout">
+                <!-- PANEL IZQUIERDO: Mensajes i18n -->
+                <div class="info-panel">
+                    <div class="spec-header">
+                        <span class="class-label">SECURE CHANNEL</span>
+                        <h2 class="project-name">
+                            {i18n.contactSection.title}
+                        </h2>
+                        <div class="date-tag">[ ENDPOINT_REACHED ]</div>
+                    </div>
+
+                    <div class="data-readout">
+                        <div class="description-block">
+                            {
+                                i18n.contactSection.message.map(
+                                    (message, index) => (
+                                        <p
+                                            class={`contact_message ${index === 1 ? "highlight" : ""}`}
+                                        >
+                                            {message}
+                                        </p>
+                                    ),
+                                )
+                            }
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PANEL DERECHO: Tu componente de Formulario -->
+                <div class="form-panel readout-terminal">
+                    <div class="spec-group form-header">
+                        <span class="spec-label">> RENDER_MODULE: FORM.EXE</span
+                        >
+                    </div>
+
+                    <!-- AQUÍ VA TU FORMULARIO -->
+                    <div class="contact_buttons">
+                        <!-- <ContactForm /> -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="angle bottom"></div>
+    </article>
+</Section>
+
+<style>
+    /* --- ESTRUCTURA DEL MÓDULO (1px de grosor) --- */
+    .hardware-module.contact-node {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        padding: 1px;
+        background-color: var(--border_secondary);
+        clip-path: polygon(
+            0% 0%,
+            calc(100% - 12px) 0%,
+            100% 12px,
+            100% 100%,
+            12px 100%,
+            0% calc(100% - 12px)
+        );
+        transition:
+            border-color 0.3s ease,
+            box-shadow 0.3s ease;
+    }
+
+    .content {
+        background-color: var(--surface_container);
+        clip-path: polygon(
+            0% 0%,
+            calc(100% - 11px) 0%,
+            100% 11px,
+            100% 100%,
+            11px 100%,
+            0% calc(100% - 11px)
+        );
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* Ángulos decorativos */
+    .angle {
+        position: absolute;
+        width: 16px;
+        height: 16px;
+        z-index: 2;
+        transition: border-color 0.3s;
+    }
+    .angle.top {
+        top: 0;
+        left: 0;
+        border-top: 1px solid var(--text_dim);
+        border-left: 1px solid var(--text_dim);
+    }
+    .angle.bottom {
+        bottom: 0;
+        right: 0;
+        border-bottom: 1px solid var(--text_dim);
+        border-right: 1px solid var(--text_dim);
+    }
+    .hardware-module.contact-node:hover .angle {
+        border-color: var(--primary_accent);
+    }
+
+    /* Layout en Grid */
+    .grid-layout {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(18em, 1fr));
+    }
+
+    /* Panel Izquierdo */
+    .info-panel {
+        display: flex;
+        flex-direction: column;
+        border-right: 1px solid var(--border_secondary);
+        @media (width < 768px) {
+            border-right: none;
+            border-bottom: 1px solid var(--border_secondary);
+        }
+    }
+
+    .spec-header {
+        padding: 1.5rem;
+        border-bottom: 1px solid var(--border_secondary);
+        background: rgb(from var(--surface_base) r g b / 0.3);
+    }
+
+    .class-label {
+        font-family: monospace;
+        font-size: 0.75rem;
+        color: var(--text_dim);
+        text-transform: uppercase;
+    }
+    .project-name {
+        font-family: var(--font-title);
+        font-size: 1.3rem;
+        color: var(--text_color);
+        text-transform: uppercase;
+        margin: 0.5rem 0;
+    }
+    .date-tag {
+        font-family: monospace;
+        font-size: 0.7rem;
+        color: var(--primary_accent);
+    }
+
+    .data-readout {
+        padding: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        flex-grow: 1;
+    }
+
+    .description-block {
+        position: relative;
+        padding-left: 1rem;
+        border-left: 2px solid rgb(from var(--border_secondary) r g b / 0.4);
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .contact_message {
+        color: var(--text_dim);
+        font-size: 0.9rem;
+        font-family: var(--font-read);
+        line-height: 1.6;
+        margin: 0;
+    }
+    .contact_message.highlight {
+        color: var(--text_color);
+        font-weight: bold;
+    }
+
+    /* Panel Derecho (Formulario Slot) */
+    .readout-terminal {
+        padding: 1.5rem;
+        background: var(--surface_base);
+        box-shadow: inset 0 2px 20px rgb(0 0 0 / 0.1);
+        display: flex;
+        flex-direction: column;
+    }
+
+    .spec-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    .spec-label {
+        font-family: monospace;
+        font-size: 0.65rem;
+        color: var(--primary_accent);
+        letter-spacing: 0.5px;
+    }
+
+    .form-header {
+        margin-bottom: 1.5rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 1px dashed var(--border_secondary);
+    }
+
+    .contact_buttons {
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+    }
+</style>
