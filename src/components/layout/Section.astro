@@ -6,302 +6,124 @@ interface Props {
         text: string;
         icon: typeof IconType;
     };
-    color?: "red" | "blue" | "yellow" | "orange" | "purple" | "green" | "pink";
+    color?:
+        | "red"
+        | "blue"
+        | "yellow"
+        | "orange"
+        | "purple"
+        | "green"
+        | "pink"
+        | "cyan";
     sectionNumber: number;
 }
+
 const { title, sectionNumber, color } = Astro.props;
+
+const displayNum = sectionNumber.toString().padStart(2, "0");
+const sectionAccent = color
+    ? `var(--${color}_color)`
+    : "var(--primary_accent, #00ffcc)";
 ---
 
-<section>
-    <div class="main-trunk left"></div>
-    <div class="main-trunk right"></div>
+<section class="refined-section" style={`--section-accent: ${sectionAccent};`}>
+    <!-- Línea superior limpia con presencia -->
+    <div class="divider"></div>
 
-    <div class="trunk-bridge left">
-        <div class="bridge-node"></div>
-    </div>
-    <div class="trunk-bridge right">
-        <div class="bridge-node"></div>
-    </div>
-    <header class="section-header" style={{ color: `var(--${color}_color)` }}>
-        <div class="node-id">
-            SLOT_{sectionNumber.toString().padStart(2, "0")}
+    <header class="header-refined">
+        <div class="header-left">
+            <span class="num-mark">{displayNum}</span>
+            <div class="title-wrap">
+                <h2>{title.text}</h2>
+            </div>
         </div>
 
-        <div class="title-block">
-            <div class="icon-frame">
-                {title.icon && <title.icon size={20} />}
-            </div>
-            <h2>{title.text}</h2>
-        </div>
-
-        <div class="bus-line">
-            <div class="module-diagnostics">
-                <div class="led-group">
-                    <span class="led-label">PWR</span>
-                    <div class="led pwr-on"></div>
-                </div>
-                <div class="led-group">
-                    <span class="led-label">RUN</span>
-                    <div class="led run-active"></div>
-                </div>
-                <div class="led-group">
-                    <span class="led-label">COM</span>
-                    <div
-                        class="led com-activity"
-                        style={`animation-delay: 0.${sectionNumber}s`}
-                    >
-                    </div>
-                </div>
-            </div>
+        <div class="icon-accent">
+            {title.icon && <title.icon size={24} stroke-width={1.5} />}
         </div>
     </header>
 
-    <div class="content">
+    <div class="content-body">
         <slot />
     </div>
 </section>
 
 <style>
-    section {
+    .refined-section {
         position: relative;
-        max-width: 1150px;
-        margin: 0 auto;
-        padding: 12rem 1rem;
+        max-width: 1100px;
+        margin: 8rem auto;
+        padding: 0 2rem;
     }
 
-    .main-trunk {
-        position: absolute;
-        top: -0.45rem;
-        bottom: -2rem;
-        width: 1px;
-        height: calc(100% + 2rem);
-        background: rgb(from var(--border_secondary) r g b / 0.8);
-        z-index: 0;
-
-        &::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: -1px;
-            width: 3px;
-            height: 15px;
-        }
-
-        &.left {
-            left: 1rem;
-
-            &::before {
-                background: rgb(from var(--primary_accent) r g b / 0.4);
-                box-shadow: 0 0 10px var(--primary_accent);
-                animation: dataFlowDown 4s linear infinite;
-            }
-        }
-
-        &.right {
-            right: 1rem;
-
-            &::before {
-                background: rgb(from var(--secondary_glow) r g b / 0.4);
-                box-shadow: 0 0 10px var(--secondary_glow);
-                animation: dataFlowUp 4s linear infinite;
-            }
-        }
-    }
-
-    .trunk-bridge {
-        position: absolute;
-        top: 13.5rem;
+    /* Línea sutil pero sólida */
+    .divider {
+        width: 100%;
         height: 1px;
-        width: calc(60% - 2.5rem);
-        background: rgb(from var(--border_secondary) r g b / 0.8);
-
-        &::before {
-            content: "";
-            position: absolute;
-            top: -1px;
-            width: 15px;
-            height: 3px;
-        }
+        background: rgb(from var(--text_color, #ffffff) r g b / 0.1);
+        margin-bottom: 3rem;
     }
 
-    .trunk-bridge.left {
-        left: 1.35rem;
-
-        &::before {
-            left: -1px;
-            animation: dataFlowLeft 4s linear infinite 1s;
-            background: rgb(from var(--primary_accent) r g b / 0.4);
-            box-shadow: 0 0 10px var(--primary_accent);
-        }
-
-        .bridge-node {
-            position: absolute;
-            left: -10px;
-            top: -4px;
-            width: 9px;
-            height: 9px;
-            background: rgb(from var(--primary_accent) r g b / 0.5);
-            border: 1px solid var(--primary_accent);
-            box-shadow: 0 0 8px rgb(from var(--primary_accent) r g b / 0.5);
-        }
-    }
-
-    .trunk-bridge.right {
-        right: 1rem;
-
-        &::before {
-            left: -1px;
-            animation: dataFlowRightCus 4s linear infinite;
-            background: rgb(from var(--secondary_glow) r g b / 0.4);
-            box-shadow: 0 0 10px var(--secondary_glow);
-        }
-
-        .bridge-node {
-            position: absolute;
-            right: -4px;
-            top: -4px;
-            width: 9px;
-            height: 9px;
-            background: rgb(from var(--secondary_glow) r g b / 0.5);
-            border: 1px solid var(--secondary_glow);
-            box-shadow: 0 0 8px rgb(from var(--secondary_glow) r g b / 0.5);
-        }
-    }
-
-    .section-header {
-        position: relative;
+    .header-refined {
         display: flex;
-        align-items: center;
-        gap: 1.5rem;
-        background-color: var(--surface_container);
-        background-image: radial-gradient(
-            rgb(from var(--border_secondary) r g b / 0.4) 1px,
-            transparent 1px
-        );
-        background-size: 6px 6px;
-
-        border: 1px solid var(--border_secondary);
-        border-left: 4px solid currentColor;
-        padding: 0.6rem 1.5rem;
-
-        margin: 0 3rem 3rem 3rem;
-        z-index: 2;
-        box-shadow:
-            0 4px 15px rgba(0, 0, 0, 0.2),
-            inset 0 0 20px rgba(0, 0, 0, 0.4);
-        z-index: 1;
-        opacity: 1;
+        justify-content: space-between;
+        align-items: flex-end;
+        margin-bottom: 3rem;
     }
 
-    .node-id {
-        position: relative;
-        z-index: 1;
-        font-family: monospace;
-        font-size: 0.7rem;
-        color: var(--text_dim);
-        background: var(--surface_base);
-        border: 1px solid var(--border_secondary);
-        padding: 0.2rem 0.5rem;
-    }
-
-    .title-block {
-        position: relative;
-        z-index: 1;
+    .header-left {
         display: flex;
-        align-items: center;
-        gap: 1rem;
+        align-items: baseline;
+        gap: 2rem;
     }
 
-    .icon-frame {
-        width: 2.2rem;
-        height: 2.2rem;
-        border: 1px solid var(--border_secondary);
-        background: var(--surface_base);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: currentColor;
-        box-shadow: inset 0 0 8px rgb(from var(--primary_accent) r g b / 0.05);
+    /* Número grande pero etéreo (opacidad, no doble texto) */
+    .num-mark {
+        font-family: "Inter", sans-serif;
+        font-size: 4rem;
+        font-weight: 800;
+        color: var(--text_color, #ffffff);
+        opacity: 0.05;
+        line-height: 1;
+        letter-spacing: -0.05em;
     }
 
-    h2 {
-        font-size: 1.4rem;
-        text-transform: uppercase;
-        letter-spacing: 2px;
-        color: var(--text_color);
+    .title-wrap h2 {
+        font-size: 2.5rem;
+        font-weight: 500;
+        color: #fff;
         margin: 0;
+        letter-spacing: -0.02em;
     }
 
-    .bus-line {
-        flex: 1;
-        height: 1px;
-        background: dashed var(--border_secondary);
-        display: flex;
-        align-items: center;
-        justify-content: flex-end;
-        position: relative;
+    /* Icono con sutil acento de color */
+    .icon-accent {
+        color: var(--section-accent);
+        opacity: 0.8;
     }
 
-    .module-diagnostics {
-        display: flex;
-        gap: 0.6rem;
-        background: var(--surface_base);
-        padding: 0.2rem 0.6rem;
-        border: 1px solid var(--border_secondary);
-        position: relative;
-        z-index: 1;
-        border-radius: 2px;
+    .content-body {
+        /* Espacio generoso para que respire */
+        padding-left: 6rem;
     }
 
-    .led-group {
-        display: flex;
-        align-items: center;
-        gap: 4px;
-    }
-
-    .led-label {
-        font-family: monospace;
-        font-size: 0.55rem;
-        color: var(--text_dim);
-        font-weight: bold;
-    }
-
-    .module-diagnostics .led {
-        width: 5px;
-        height: 5px;
-        border-radius: 50%;
-        background-color: #222;
-    }
-
-    .module-diagnostics .led.pwr-on {
-        background-color: var(--text_color);
-        opacity: 0.7;
-    }
-
-    .module-diagnostics .led.run-active {
-        background-color: #00ff66;
-        box-shadow: 0 0 4px #00ff66;
-    }
-
-    .module-diagnostics .led.com-activity {
-        background-color: var(--primary_accent);
-        animation: cardComm 0.6s infinite linear;
-    }
-
-    @keyframes cardComm {
-        0%,
-        100% {
-            opacity: 0.2;
-            box-shadow: none;
+    @media (max-width: 768px) {
+        .header-refined {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 1rem;
         }
-        50% {
-            opacity: 1;
-            box-shadow: 0 0 6px var(--primary_accent);
+        .num-mark {
+            font-size: 3rem;
         }
-    }
-
-    .content {
-        padding: 2.5rem;
-        position: relative;
+        .title-wrap h2 {
+            font-size: 1.8rem;
+        }
+        .content-body {
+            padding-left: 0;
+        }
+        .refined-section {
+            margin: 5rem auto;
+        }
     }
 </style>
