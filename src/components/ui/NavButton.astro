@@ -2,21 +2,41 @@
 const { text, id, title } = Astro.props;
 ---
 
-<a id={id} title={title}>
-    [ {text} ]
+<a href={`#${id}`} title={title} class="nav-link">
+    {text}
 </a>
 
 <style>
-    a {
-        color: var(--text_dim);
-        font-size: 0.75rem;
+    .nav-link {
+        position: relative;
+        color: rgb(from var(--text_color, #ffffff) r g b / 0.6);
+        font-family: "Inter", sans-serif;
+        font-size: 0.8rem;
         font-weight: 500;
-        cursor: pointer;
+        text-decoration: none;
         text-transform: uppercase;
-        transition: color 0.2s ease-in-out;
+        letter-spacing: 0.05em;
+        transition: color 0.3s ease;
+        padding: 0.5rem 0;
+    }
 
-        &:hover {
-            color: var(--primary_accent);
-        }
+    .nav-link:hover {
+        color: var(--text_color, #ffffff);
+    }
+
+    /* Subrayado elegante que aparece al hacer hover */
+    .nav-link::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0;
+        height: 1px;
+        background: var(--primary_accent, #00ffcc);
+        transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .nav-link:hover::after {
+        width: 100%;
     }
 </style>
