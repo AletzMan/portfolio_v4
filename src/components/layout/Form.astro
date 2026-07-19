@@ -1,0 +1,402 @@
+---
+import { Send, Loader2, CheckSquare } from "@lucide/astro"; 
+
+interface Props {
+    formTraductions: {
+            "name": {
+                "label": "Nombre",
+                "error": "Por favor, escribe tu nombre"
+            },
+            "email": {
+                "label": "Correo",
+                "error": "Formato de correo no válido"
+            },
+            "message": {
+                "label": "Mensaje",
+                "error": "Por favor, escribe un mensaje"
+            },
+            "response": {
+                "success": [
+                    "¡Gracias por tu mensaje!",
+                    "Tu correo ha sido enviado correctamente.",
+                    "Te responderé lo antes posible."
+                ],
+                "error": [
+                    "Lo siento, ha ocurrido un error al enviar tu mensaje. Por favor, inténtalo de nuevo más tarde."
+                ]
+            },
+            "button": {
+                "text": "Enviar",
+                "title": "Enviar formulario" 
+            }
+        };
+}
+
+const { formTraductions } = Astro.props;
+---
+
+<!-- Usamos un Custom Element para manejar la lógica del cliente -->
+<terminal-form data-translations={JSON.stringify(formTraductions)}>
+    
+    <!-- ESTADO: FORMULARIO -->
+    <form id="tx-form" class="transmission-form" autocomplete="off">
+        
+        <div class="input-group">
+            <label for="name" class="spec-label">> {formTraductions.name.label}</label>
+            <input 
+                type="text" 
+                id="name" 
+                name="name" 
+                placeholder="John Doe" 
+            />
+            <span class="form-error" id="err-name"></span>
+        </div>
+
+        <div class="input-group">
+            <label for="email" class="spec-label">> {formTraductions.email.label}</label>
+            <input 
+                type="email" 
+                id="email" 
+                name="email" 
+                placeholder="example@email.com" 
+            />
+            <span class="form-error" id="err-email"></span>
+        </div>
+
+        <div class="input-group">
+            <label for="message" class="spec-label">> {formTraductions.message.label}</label>
+            <textarea 
+                id="message" 
+                name="message" 
+                rows="5"
+            ></textarea>
+            <span class="form-error" id="err-message"></span>
+        </div>
+
+        <div class="form-footer">
+            <span id="global-error" class="global-error"></span>
+            
+            <button type="submit" class="submit-btn" id="submit-btn" title={formTraductions.button.title}>
+                <div class="btn-content">
+                    <Send size={16} class="icon-idle" id="icon-idle" />
+                    <Loader2 size={16} class="icon-loading hidden" id="icon-loading" />
+                    <span id="btn-text">[{formTraductions.button.text}]</span>
+                </div>
+                <div class="btn-scanline"></div>
+            </button>
+        </div>
+    </form>
+
+    <!-- ESTADO: ÉXITO (Oculto por defecto) -->
+    <div id="tx-success" class="success-module hidden">
+        <div class="success-header">
+            <CheckSquare size={24} class="success-icon" />
+            <span>TX_SUCCESSFUL // DATA_RECEIVED</span>
+        </div>
+        <div class="success-body">
+            {formTraductions?.response?.success?.map((message) => (
+                <p class="success-message">> {message}</p>
+            ))}
+        </div>
+    </div>
+
+</terminal-form>
+
+<script>
+    import emailjs from '@emailjs/browser'; 
+
+    class TerminalForm extends HTMLElement {
+        connectedCallback() {
+            // Variables de entorno
+            const SERVICE_ID = import.meta.env.PUBLIC_EMAILJS_SERVICE_ID;
+            const PUBLIC_KEY = import.meta.env.PUBLIC_EMAILJS_PUBLIC_KEY;
+            const TEMPLATE_ID = import.meta.env.PUBLIC_EMAILJS_TEMPLATE_ID;
+
+            // Elementos del DOM
+            const form = this.querySelector('#tx-form') as HTMLFormElement;
+            const successDiv = this.querySelector('#tx-success') as HTMLDivElement;
+            const submitBtn = this.querySelector('#submit-btn') as HTMLButtonElement;
+            const btnText = this.querySelector('#btn-text') as HTMLSpanElement;
+            const iconIdle = this.querySelector('#icon-idle') as HTMLElement;
+            const iconLoading = this.querySelector('#icon-loading') as HTMLElement;
+            const globalError = this.querySelector('#global-error') as HTMLSpanElement;
+            
+            // Textos traducidos pasados desde Astro props
+            const traductions = JSON.parse(this.dataset.translations || '{}');
+
+            // Limpiar errores al escribir
+            const inputs = form.querySelectorAll('input, textarea');
+            inputs.forEach(input => {
+                input.addEventListener('input', (e) => {
+                    const target = e.target as HTMLInputElement;
+                    const errorSpan = this.querySelector(`#err-${target.name}`);
+                    if (errorSpan) errorSpan.textContent = '';
+                });
+            });
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                // Reset estados
+                globalError.textContent = '';
+                let hasErrors = false;
+
+                const nameInput = form.querySelector('#name') as HTMLInputElement;
+                const emailInput = form.querySelector('#email') as HTMLInputElement;
+                const messageInput = form.querySelector('#message') as HTMLTextAreaElement;
+
+                const name = nameInput.value.trim();
+                const email = emailInput.value.trim();
+                const message = messageInput.value.trim();
+
+                const regexMail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+                // Validación manual (equivalente a tu React State)
+                if (name === "") {
+                    this.showError('name', traductions.name.error);
+                    hasErrors = true;
+                }
+                if (!regexMail.test(email)) {
+                    this.showError('email', traductions.email.error);
+                    hasErrors = true;
+                }
+                if (message === "") {
+                    this.showError('message', traductions.message.error);
+                    hasErrors = true;
+                }
+
+                if (hasErrors) return;
+
+                // Estado de carga
+                this.setLoading(true);
+
+                // Enviar EmailJS
+                emailjs.sendForm(SERVICE_ID, TEMPLATE_ID, form, { publicKey: PUBLIC_KEY })
+                    .then(() => {
+                        this.setLoading(false);
+                        form.classList.add('hidden');
+                        successDiv.classList.remove('hidden');
+                    })
+                    .catch(( ) => {
+                       // console.error('FAILED...', error.text);
+                        this.setLoading(false);
+                        globalError.textContent = traductions.response.error || "ERROR: TRANSMISSION_FAILED";
+                    });
+            });
+        }
+
+        showError(fieldId: string, message: string) {
+            const errorSpan = this.querySelector(`#err-${fieldId}`);
+            if (errorSpan) {
+                errorSpan.textContent = message;
+            }
+        }
+
+        setLoading(isLoading: boolean) {
+            const submitBtn = this.querySelector('#submit-btn') as HTMLButtonElement;
+            const iconIdle = this.querySelector('#icon-idle') as HTMLElement;
+            const iconLoading = this.querySelector('#icon-loading') as HTMLElement;
+            
+            if (isLoading) {
+                submitBtn.disabled = true;
+                submitBtn.classList.add('is-loading');
+                iconIdle.classList.add('hidden');
+                iconLoading.classList.remove('hidden');
+            } else {
+                submitBtn.disabled = false;
+                submitBtn.classList.remove('is-loading');
+                iconIdle.classList.remove('hidden');
+                iconLoading.classList.add('hidden');
+            }
+        }
+    }
+
+    customElements.define('terminal-form', TerminalForm);
+</script>
+
+<style>
+    /* Estructura Base */
+    terminal-form {
+        display: block;
+        width: 100%;
+        font-family: var(--font-read);
+    }
+
+    .transmission-form {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .hidden {
+        display: none !important;
+    }
+
+    /* Grupos de Input */
+    .input-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .spec-label {
+        font-family: monospace;
+        font-size: 0.65rem;
+        color: var(--primary_accent);
+        letter-spacing: 0.5px;
+    }
+
+    /* Inputs y Textarea */
+    .transmission-form input,
+    .transmission-form textarea {
+        background: var(--surface_container);
+        border: 1px solid var(--border_secondary);
+        color: var(--text_color);
+        font-family: var(--font-read);
+        font-size: 0.9rem;
+        padding: 0.8rem 1rem;
+        border-radius: 2px;
+        outline: none;
+        transition: all 0.3s ease;
+    }
+
+    .transmission-form textarea {
+        resize: vertical;
+        min-height: 100px;
+    }
+    
+    .transmission-form input:focus,
+    .transmission-form textarea:focus {
+        border-color: var(--primary_accent);
+        box-shadow: 0 0 10px rgb(from var(--primary_accent) r g b / 0.1);
+        background: rgb(from var(--surface_container) r g b / 0.8);
+    }
+
+    .transmission-form input::placeholder,
+    .transmission-form textarea::placeholder {
+        color: rgb(from var(--text_dim) r g b / 0.5);
+        font-family: monospace;
+        font-size: 0.8rem;
+    }
+
+    /* Errores */
+    .form-error {
+        color: #ff5555; /* Rojo clásico de terminal para errores */
+        font-family: monospace;
+        font-size: 0.75rem;
+        min-height: 1rem;
+    }
+    
+    .global-error {
+        color: #ff5555;
+        font-family: monospace;
+        font-size: 0.8rem;
+    }
+
+    /* Footer del Formulario */
+    .form-footer {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        align-items: flex-start;
+        margin-top: 0.5rem;
+    }
+
+    /* Botón Hardware */
+    .submit-btn {
+        position: relative;
+        background: rgb(from var(--primary_accent) r g b / 0.1);
+        border: 1px solid var(--primary_accent);
+        color: var(--primary_accent);
+        padding: 0.8rem 1.5rem;
+        font-family: monospace;
+        font-size: 0.85rem;
+        font-weight: bold;
+        cursor: pointer;
+        overflow: hidden;
+        transition: all 0.3s ease;
+    }
+
+    .submit-btn:disabled {
+        opacity: 0.7;
+        cursor: not-allowed;
+    }
+
+    .btn-content {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+    }
+
+    .btn-scanline {
+        position: absolute;
+        top: 0; left: 0; width: 100%; height: 2px;
+        background: var(--primary_accent);
+        opacity: 0.5;
+        z-index: 1;
+        transform: translateY(-100%);
+        transition: transform 0.3s;
+    }
+
+    .submit-btn:not(:disabled):hover {
+        background: var(--primary_accent);
+        color: var(--surface_container);
+        box-shadow: 0 0 15px rgb(from var(--primary_accent) r g b / 0.4);
+    }
+    
+    .submit-btn:not(:disabled):hover .btn-scanline {
+        animation: btnScan 1s linear infinite;
+    }
+
+    /* Animación de carga en el icono */
+    .icon-loading {
+        animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin { 100% { transform: rotate(360deg); } }
+    @keyframes btnScan { 0% { transform: translateY(-100%); } 100% { transform: translateY(5000%); } }
+
+    /* --- ESTADOS DE ÉXITO --- */
+    .success-module {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        padding: 2rem;
+        border: 1px dashed var(--primary_accent);
+        background: rgb(from var(--primary_accent) r g b / 0.05);
+        animation: glitch-in 0.3s ease-out forwards;
+    }
+
+    .success-header {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        color: var(--primary_accent);
+        font-family: monospace;
+        font-size: 1.1rem;
+        font-weight: bold;
+        border-bottom: 1px solid rgb(from var(--primary_accent) r g b / 0.3);
+        padding-bottom: 0.5rem;
+    }
+
+    .success-body {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .success-message {
+        color: var(--text_color);
+        font-family: monospace;
+        font-size: 0.9rem;
+        margin: 0;
+    }
+
+    @keyframes glitch-in {
+        0% { opacity: 0; transform: translateX(-10px); }
+        100% { opacity: 1; transform: translateX(0); }
+    }
+</style>
