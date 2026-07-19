@@ -2,6 +2,7 @@
 import Section from "./Section.astro";
 import { getI18n } from "../../i18n/index";
 import { ContactRound } from "@lucide/astro";
+import Form from "./Form.astro";
 const { currentLocale } = Astro;
 const i18n = getI18n({ currentLocale });
 ---
@@ -52,7 +53,7 @@ const i18n = getI18n({ currentLocale });
 
                     <!-- AQUÍ VA TU FORMULARIO -->
                     <div class="contact_buttons">
-                        <!-- <ContactForm /> -->
+                        <Form formTraductions={i18n.contactSection.form} />
                     </div>
                 </div>
             </div>
@@ -63,7 +64,6 @@ const i18n = getI18n({ currentLocale });
 </Section>
 
 <style>
-    /* --- ESTRUCTURA DEL MÓDULO (1px de grosor) --- */
     .hardware-module.contact-node {
         position: relative;
         display: flex;

@@ -1,220 +1,219 @@
-<div class="separator-bridge">
-    <div class="bus-line left">
-        <span class="cable-label">BUS_01_TX</span>
+---
+
+---
+
+<div class="separator">
+    <div class="line left">
+        <span class="pulse"></span>
     </div>
 
-    <div class="terminal-container">
-        <div class="connector-pin connector-pin-left"></div>
-        <div class="terminal-base">
-            <div class="terminal-block">
-                <div class="monitor">
-                    <div class="node-id">0x4F02</div>
-                    <div class="sync-wave">
-                        <div class="pulse"></div>
-                        <div class="pulse"></div>
-                        <div class="pulse"></div>
-                    </div>
-                    <span class="status">NODE_LINK</span>
-                </div>
-            </div>
+    <div class="chip">
+        <span class="pin left top"></span>
+        <span class="pin left bottom"></span>
+
+        <div class="core">
+            <span></span>
+            <span></span>
+            <span></span>
         </div>
-        <div class="connector-pin connector-pin-right"></div>
+
+        <span class="pin right top"></span>
+        <span class="pin right bottom"></span>
     </div>
 
-    <div class="bus-line right">
-        <span class="cable-label">BUS_01_RX</span>
+    <div class="line right">
+        <span class="pulse reverse"></span>
     </div>
 </div>
 
 <style>
-    .separator-bridge {
+    .separator {
+        width: 100%;
+        max-width: 1100px;
+        margin: 7rem auto;
+
         display: flex;
         align-items: center;
-        width: 100%;
-        max-width: 1150px;
-        margin: 0 auto;
-        gap: 0.35rem;
-        opacity: 0.75;
-        padding: 0 1rem;
+
+        gap: 1.25rem;
     }
 
-    .cable-label {
-        position: absolute;
-        top: 5px;
-        font-family: monospace;
-        font-size: 0.5rem;
-        color: var(--text_dim);
-        padding: 0 1rem;
-        text-transform: uppercase;
-    }
-
-    .bus-line {
-        position: relative;
+    .line {
         flex: 1;
         height: 1px;
-        background: var(--border_secondary);
+
         position: relative;
-        display: flex;
-        align-items: center;
 
-        &::after {
-            content: "";
-            position: absolute;
-            top: -1px;
-            width: 15px;
-            height: 3px;
-        }
+        background: linear-gradient(
+            to right,
 
-        &::before {
-            position: absolute;
-            top: -3px;
-            content: "";
-            width: 9px;
-            height: 9px;
-            z-index: 9999;
-        }
+            transparent,
+            rgb(from var(--border_secondary) r g b / 0.18) 30%,
 
-        &.left {
-            &::after {
-                animation: dataFlowLeft 4s linear infinite;
-                background: rgb(from var(--primary_accent) r g b / 0.4);
-                box-shadow: 0 0 10px var(--primary_accent);
-            }
-
-            &::before {
-                left: -4px;
-                background: rgb(from var(--primary_accent) r g b / 0.5);
-                border: 1px solid var(--primary_accent);
-                box-shadow: 0 0 8px rgb(from var(--primary_accent) r g b / 0.5);
-            }
-        }
-
-        &.right {
-            .cable-label {
-                right: 0;
-            }
-
-            &::after {
-                animation: dataFlowLeft 4s linear infinite;
-                background: rgb(from var(--secondary_glow) r g b / 0.4);
-                box-shadow: 0 0 10px var(--secondary_glow);
-            }
-
-            &::before {
-                right: -4px;
-                background: rgb(from var(--secondary_glow) r g b / 0.5);
-                border: 1px solid var(--secondary_glow);
-                box-shadow: 0 0 8px rgb(from var(--secondary_glow) r g b / 0.5);
-            }
-        }
-    }
-
-    .terminal-container {
-        position: relative;
-    }
-
-    .terminal-base {
-        padding: 1px;
-        height: 26px;
-        background: var(--border_primary);
-        clip-path: polygon(
-            4px 0%,
-            calc(100% - 4px) 0%,
-            100% 4px,
-            100% calc(100% - 4px),
-            calc(100% - 4px) 100%,
-            4px 100%,
-            0% calc(100% - 4px),
-            0% 4px
+            rgb(from var(--primary_accent) r g b / 0.45)
         );
+
+        overflow: hidden;
     }
 
-    .terminal-block {
-        position: relative;
-        display: flex;
-        align-items: center;
-        background: var(--surface_container);
-        padding: 0 0.5rem;
-        height: 100%;
-        width: 100%;
-        clip-path: polygon(
-            4px 0%,
-            calc(100% - 4px) 0%,
-            100% 4px,
-            100% calc(100% - 4px),
-            calc(100% - 4px) 100%,
-            4px 100%,
-            0% calc(100% - 4px),
-            0% 4px
-        );
-    }
-
-    .connector-pin {
-        position: absolute;
-        width: 6px;
-        height: 16px;
-        background: var(--border_primary);
-        margin: 0 4px;
-        z-index: 20;
-        clip-path: polygon(0 0, 100% 20%, 100% 80%, 0 100%);
-
-        &.connector-pin-left {
-            top: calc(50% - 8px);
-            left: -9px;
-            transform: rotate(180deg);
-        }
-
-        &.connector-pin-right {
-            top: calc(50% - 8px);
-            right: -9px;
-        }
-    }
-
-    .monitor {
-        display: flex;
-        align-items: center;
-        gap: 1rem;
-        padding: 0 0.8rem;
-        font-family: monospace;
-
-        .node-id {
-            font-size: 0.6rem;
-            color: var(--text_color);
-        }
-        .status {
-            font-size: 0.5rem;
-            color: var(--primary_accent);
-            letter-spacing: 1px;
-        }
-    }
-
-    .sync-wave {
-        display: flex;
-        gap: 2px;
+    .line.right {
+        transform: scaleX(-1);
     }
 
     .pulse {
-        width: 3px;
-        height: 8px;
-        background: var(--primary_accent);
-        animation: data-flow 0.8s infinite alternate;
+        position: absolute;
+
+        width: 120px;
+        height: 100%;
+
+        left: -120px;
+
+        background: linear-gradient(
+            to right,
+            transparent,
+            var(--primary_accent),
+            transparent
+        );
+
+        filter: blur(0.5px);
+
+        animation: pulseMove 4s linear infinite;
     }
 
-    .pulse:nth-child(2) {
-        animation-delay: 0.2s;
-    }
-    .pulse:nth-child(3) {
-        animation-delay: 0.4s;
+    .reverse {
+        animation-delay: 2s;
     }
 
-    @keyframes data-flow {
+    @keyframes pulseMove {
         from {
-            transform: scaleY(0.3);
-            opacity: 0.3;
+            transform: translateX(0);
+
+            opacity: 0;
         }
-        to {
-            transform: scaleY(1);
+
+        20% {
             opacity: 1;
+        }
+
+        to {
+            transform: translateX(calc(100vw + 200px));
+
+            opacity: 0;
+        }
+    }
+
+    /* ---------- CHIP ---------- */
+
+    .chip {
+        width: 74px;
+        height: 44px;
+
+        position: relative;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        border: 1px solid rgb(from var(--border_secondary) r g b / 0.18);
+
+        background: rgb(from var(--surface_base) r g b / 0.65);
+
+        backdrop-filter: blur(8px);
+
+        overflow: visible;
+    }
+
+    /* esquinas */
+
+    .chip::before {
+        content: "";
+
+        position: absolute;
+        inset: 4px;
+
+        border: 1px solid rgb(from var(--primary_accent) r g b / 0.15);
+    }
+
+    /* conexiones */
+
+    .pin {
+        position: absolute;
+
+        width: 14px;
+        height: 1px;
+
+        background: rgb(from var(--primary_accent) r g b / 0.55);
+    }
+
+    .left {
+        left: -14px;
+    }
+
+    .right {
+        right: -14px;
+    }
+
+    .top {
+        top: 12px;
+    }
+
+    .bottom {
+        bottom: 12px;
+    }
+
+    /* núcleo */
+
+    .core {
+        display: flex;
+        gap: 5px;
+    }
+
+    .core span {
+        width: 4px;
+        height: 12px;
+
+        background: var(--primary_accent);
+
+        border-radius: 20px;
+
+        box-shadow: 0 0 12px rgb(from var(--primary_accent) r g b / 0.7);
+
+        animation: bars 2s ease-in-out infinite;
+    }
+
+    .core span:nth-child(2) {
+        animation-delay: 0.15s;
+    }
+
+    .core span:nth-child(3) {
+        animation-delay: 0.3s;
+    }
+
+    @keyframes bars {
+        0%,
+        100% {
+            transform: scaleY(0.6);
+
+            opacity: 0.45;
+        }
+
+        50% {
+            transform: scaleY(1);
+
+            opacity: 1;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .separator {
+            margin: 5rem auto;
+
+            gap: 0.75rem;
+        }
+
+        .chip {
+            width: 58px;
+            height: 36px;
         }
     }
 </style>
