@@ -21,25 +21,17 @@ const technologies = [
 ---
 
 <section class="system-root">
-    <!-- Luces ambientales (Vida sin interacción) -->
     <div class="ambient-glow glow-1"></div>
     <div class="ambient-glow glow-2"></div>
 
     <div class="glass-container">
-        <!-- Cabecera fina -->
         <header class="module-header">
             <div class="header-left">
                 <Fingerprint size={16} class="header-icon" />
-                <span class="system-tag">SYS.IDENTITY // 2026</span>
-            </div>
-
-            <div class="status-indicator">
-                <span class="pulse-dot"></span>
-                <span class="status-text">SYSTEM ONLINE</span>
+                <span class="system-tag">IDENTITY // 2026</span>
             </div>
         </header>
 
-        <!-- Contenido Principal -->
         <article class="hero-module">
             <div class="hero-content">
                 <div class="bio">
@@ -80,10 +72,8 @@ const technologies = [
                     </footer>
                 </div>
 
-                <!-- Avatar con profundidad óptica -->
                 <div class="avatar-module">
                     <div class="avatar-wrapper">
-                        <!-- Anillo exterior que respira -->
                         <div class="breathing-ring"></div>
                         <div class="avatar-container">
                             <picture class="avatar">
@@ -99,7 +89,6 @@ const technologies = [
         </article>
     </div>
 
-    <!-- Marquee estilizado -->
     <div class="marquee-wrapper">
         <div class="fade-edge left"></div>
         <Marquee speed="35s">
@@ -123,12 +112,11 @@ const technologies = [
         display: flex;
         flex-direction: column;
         margin: 0 auto;
-        padding: 6rem 1.5rem 2rem 1.5rem;
+        padding: 3rem 1.5rem 2rem 1.5rem;
         max-width: 1100px;
         min-height: calc(100svh - 3.5rem);
     }
 
-    /* Luces Ambientales (Le dan vida y profundidad al fondo) */
     .ambient-glow {
         position: absolute;
         border-radius: 50%;
@@ -152,7 +140,7 @@ const technologies = [
         right: -5%;
         width: 250px;
         height: 250px;
-        background: #3b82f6; /* Tono azul para crear un gradiente complejo */
+        background: #3b82f6;
         animation-delay: -4s;
     }
 
@@ -167,26 +155,10 @@ const technologies = [
         }
     }
 
-    /* Contenedor principal estilo Glassmorphism Oscuro */
     .glass-container {
         position: relative;
-        background: linear-gradient(
-            145deg,
-            rgb(from var(--surface_base, #0a0a0a) r g b / 0.8) 0%,
-            rgb(from var(--surface_base, #0a0a0a) r g b / 0.4) 100%
-        );
-        backdrop-filter: blur(20px);
-        -webkit-backdrop-filter: blur(20px);
-        border: 1px solid
-            rgb(from var(--border_secondary, #ffffff) r g b / 0.15);
-        border-radius: 16px; /* Curvas suaves más modernas */
-        z-index: 2;
-        box-shadow:
-            0 30px 60px rgb(0 0 0 / 0.4),
-            inset 0 1px 0 rgb(255 255 255 / 0.05);
     }
 
-    /* Header estructural pero elegante */
     .module-header {
         display: flex;
         justify-content: space-between;
@@ -203,20 +175,12 @@ const technologies = [
         color: rgb(from var(--text_color, #ffffff) r g b / 0.5);
     }
 
-    .system-tag,
-    .status-text {
+    .system-tag {
         font-family: "Inter", sans-serif;
         font-size: 0.75rem;
         font-weight: 600;
         letter-spacing: 0.1em;
         text-transform: uppercase;
-    }
-
-    .status-indicator {
-        display: flex;
-        align-items: center;
-        gap: 0.75rem;
-        color: rgb(from var(--text_color, #ffffff) r g b / 0.7);
     }
 
     .pulse-dot {
@@ -241,7 +205,6 @@ const technologies = [
         }
     }
 
-    /* Contenido principal */
     .hero-content {
         display: flex;
         align-items: center;
@@ -258,11 +221,27 @@ const technologies = [
     }
 
     .bio {
+        position: relative;
         display: flex;
         flex-direction: column;
+        padding: 0 0 0 1rem;
         gap: 2rem;
         flex: 1;
         max-width: 600px;
+
+        &::before {
+            position: absolute;
+            left: 0;
+            content: "";
+            height: 100%;
+            width: 1px;
+            background: linear-gradient(
+                to bottom,
+                transparent,
+                #ffffff30,
+                transparent
+            );
+        }
     }
 
     .header-group {
@@ -289,7 +268,7 @@ const technologies = [
         width: 4px;
         height: 4px;
         border-radius: 50%;
-        background: var(--primary_accent, #00ffcc);
+        background: var(--primary_accent);
     }
 
     /* Título con vida: Degradado suave */
@@ -332,7 +311,6 @@ const technologies = [
         font-weight: 400;
     }
 
-    /* Footer de botones */
     .action-footer {
         display: flex;
         flex-wrap: wrap;
@@ -340,25 +318,64 @@ const technologies = [
         padding-top: 1rem;
     }
 
-    /* Avatar con vida (Capas múltiples) */
     .avatar-module {
+        position: relative;
         flex-shrink: 0;
+        padding: 1px;
+        background-color: var(--border_secondary);
+        clip-path: polygon(
+            0.5em 0%,
+            calc(100% - 0.5em) 0%,
+            100% 0.5em,
+            100% calc(100% - 0.5em),
+            calc(100% - 0.5em) 100%,
+            0.5em 100%,
+            0% calc(100% - 0.5em),
+            0% 0.5em
+        );
+        &::after {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            content: "";
+            width: 2rem;
+            height: 2rem;
+            background-color: var(--primary_accent);
+        }
+        &::before {
+            position: absolute;
+            bottom: -10px;
+            left: -10px;
+            content: "";
+            width: 2rem;
+            height: 2rem;
+            background-color: var(--primary_accent);
+        }
     }
 
     .avatar-wrapper {
         position: relative;
         width: 220px;
-        height: 220px;
+        height: 270px;
         display: flex;
         align-items: center;
         justify-content: center;
+        clip-path: polygon(
+            0.5em 0%,
+            calc(100% - 0.5em) 0%,
+            100% 0.5em,
+            100% calc(100% - 0.5em),
+            calc(100% - 0.5em) 100%,
+            0.5em 100%,
+            0% calc(100% - 0.5em),
+            0% 0.5em
+        );
+        z-index: 1;
     }
 
-    /* Anillo sutil que pulsa detrás de la foto */
     .breathing-ring {
         position: absolute;
         inset: 0;
-        border-radius: 50%;
         background: radial-gradient(
             circle,
             rgb(from var(--primary_accent, #00ffcc) r g b / 0.2) 0%,
@@ -382,12 +399,10 @@ const technologies = [
 
     .avatar-container {
         position: relative;
-        width: 180px;
-        height: 180px;
+        /*  width: 180px;
+        height: 180px;*/
+        height: 100%;
         background: rgb(from var(--surface_base, #0a0a0a) r g b / 0.5);
-        border: 2px solid
-            rgb(from var(--border_secondary, #ffffff) r g b / 0.15);
-        border-radius: 24px; /* Un poco más orgánico */
         overflow: hidden;
         z-index: 2;
         box-shadow: 0 20px 40px rgb(0 0 0 / 0.3);
@@ -406,7 +421,6 @@ const technologies = [
         display: block;
     }
 
-    /* Marquee con bordes difuminados */
     .marquee-wrapper {
         position: relative;
         margin-top: 4rem;
