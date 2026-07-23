@@ -1,0 +1,148 @@
+---
+import { getI18n } from "@i18n/index";
+
+const { currentLocale } = Astro;
+const i18n = getI18n({ currentLocale });
+const currentYear = new Date().getFullYear();
+const homeId = i18n.navigationMenu.home.text.toLowerCase();
+---
+
+<footer class="site-footer">
+    <div class="footer-rule" aria-hidden="true"></div>
+
+    <div class="footer-main">
+        <a href={`#${homeId}`} class="footer-brand" aria-label="Back to home">
+            <span class="brand-mark">&lambda;</span>
+            <span>Alejandro.dev</span>
+        </a>
+
+        <nav class="footer-nav" aria-label="Footer navigation">
+            {
+                Object.values(i18n.navigationMenu).map((link) => (
+                    <a href={`#${link.text.toLowerCase()}`} class="footer-link">
+                        {link.text}
+                    </a>
+                ))
+            }
+        </nav>
+
+        <a href={`#${homeId}`} class="back-to-top"
+            >TOP <span aria-hidden="true">^</span></a
+        >
+    </div>
+
+    <div class="footer-meta">
+        <span>&copy; {currentYear} Alejandro Garcia</span>
+        <span class="meta-divider" aria-hidden="true">/</span>
+        <span>Built with Astro</span>
+    </div>
+</footer>
+
+<style>
+    .site-footer {
+        width: min(1100px, calc(100% - 2rem));
+        margin: 0 auto;
+        padding: 0 0 2rem;
+        color: var(--text_dim);
+    }
+
+    .footer-rule {
+        width: 100%;
+        height: 1px;
+        background: rgb(from var(--border_secondary) r g b / 0.55);
+    }
+
+    .footer-main {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 2rem;
+        padding: 1.5rem 0;
+    }
+
+    .footer-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: var(--text_color);
+        font-family: var(--font-title);
+        font-size: 0.9rem;
+        font-weight: 600;
+        text-decoration: none;
+        white-space: nowrap;
+    }
+
+    .brand-mark {
+        color: var(--primary_accent);
+        font-family: var(--font-text);
+        font-size: 1rem;
+        font-weight: 700;
+    }
+
+    .footer-nav {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 1.25rem;
+        flex-wrap: wrap;
+    }
+
+    .footer-link,
+    .back-to-top,
+    .footer-meta {
+        font-family: var(--font-text);
+        font-size: 0.65rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+    }
+
+    .footer-link,
+    .back-to-top {
+        color: var(--text_dim);
+        text-decoration: none;
+        transition: color 0.2s ease;
+    }
+
+    .footer-link:hover,
+    .back-to-top:hover,
+    .footer-brand:hover {
+        color: var(--primary_accent);
+    }
+
+    .back-to-top {
+        white-space: nowrap;
+    }
+
+    .back-to-top span {
+        color: var(--primary_accent);
+        font-size: 0.8rem;
+    }
+
+    .footer-meta {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        color: rgb(from var(--text_dim) r g b / 0.7);
+    }
+
+    .meta-divider {
+        color: var(--primary_accent);
+    }
+
+    @media (width < 700px) {
+        .footer-main {
+            align-items: flex-start;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .footer-nav {
+            justify-content: flex-start;
+            gap: 0.75rem 1rem;
+        }
+
+        .back-to-top {
+            margin-top: 0.25rem;
+        }
+    }
+</style>
