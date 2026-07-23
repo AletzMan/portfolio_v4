@@ -1,0 +1,257 @@
+---
+import Button from "@Components/ui/Button.astro";
+import { Code, Play } from "@lucide/astro";
+
+interface Props {
+    number: number;
+    work: {
+        name: string;
+        description: string[];
+        type: string;
+        status: string;
+        image: string;
+        slides: string[];
+        technologies: string[];
+        technologies_names: string[];
+        demo: { text: string; title: string; link: string };
+        code?: { text: string; title: string; link: string };
+    };
+}
+
+const { number, work } = Astro.props;
+const seqId = String(number + 1).padStart(2, "0");
+---
+
+<article class="card">
+    <header class="meta">
+        <span class="tag">{seqId}</span>
+        <span class="type">{work.type}</span>
+        <div class="status">
+            <span class="status-dot"></span>
+            {work.status}
+        </div>
+    </header>
+
+    <div class="image-wrapper">
+        <img src={work.image} alt={`Proyecto ${work.name}`} loading="lazy" />
+    </div>
+
+    <div class="content">
+        <h3 class="title">{work.name}</h3>
+        <p class="description">{work.description[0]}</p>
+
+        <div class="tech">
+            {
+                work.technologies_names.map((tech) => (
+                    <span class="tech-tag">{tech}</span>
+                ))
+            }
+        </div>
+    </div>
+
+    <footer class="actions">
+        <Button
+            component="link"
+            variant="solid"
+            href={work.demo.link}
+            title={work.demo.title}
+        >
+            <Play size={12} />
+            <span>{work.demo.text}</span>
+        </Button>
+
+        {
+            work.code && (
+                <Button
+                    component="link"
+                    variant="basic"
+                    href={work.code.link}
+                    title={work.code.title}
+                >
+                    <Code size={12} />
+                    <span>{work.code.text}</span>
+                </Button>
+            )
+        }
+    </footer>
+</article>
+
+<style>
+    .card {
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        max-width: 340px;
+        background-color: rgb(from var(--surface_container) r g b / 0.55);
+        border: 1px solid rgb(from var(--border_secondary) r g b / 0.4);
+        transition:
+            border-color 0.3s ease,
+            background-color 0.3s ease,
+            transform 0.25s ease;
+
+        &::before {
+            position: absolute;
+            top: 0;
+            left: 0;
+            content: "";
+            width: 3rem;
+            height: 1px;
+            background: var(--primary_accent);
+            opacity: 0.6;
+            transition: width 0.35s ease;
+            z-index: 2;
+        }
+    }
+
+    .card:hover {
+        border-color: rgb(from var(--primary_accent) r g b / 0.5);
+        background-color: rgb(from var(--surface_container) r g b / 0.75);
+        transform: translateY(-4px);
+    }
+
+    .card:hover::before {
+        width: 100%;
+        opacity: 0.9;
+    }
+
+    .meta {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        padding: 0.55rem 0.75rem;
+        font-family: var(--font-text);
+        font-size: 0.65rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--text_dim);
+        border-bottom: 1px solid rgb(from var(--border_secondary) r g b / 0.3);
+    }
+
+    .tag {
+        color: var(--primary_accent);
+        font-weight: 600;
+    }
+
+    .type {
+        color: var(--text_color);
+    }
+
+    .status {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        margin-left: auto;
+        padding-left: 0.6rem;
+        border-left: 1px solid rgb(from var(--border_secondary) r g b / 0.4);
+    }
+
+    .status-dot {
+        width: 4px;
+        height: 4px;
+        flex-shrink: 0;
+        border-radius: 50%;
+        background-color: var(--secondary_glow);
+    }
+
+    /* image gets the same framed treatment as the hero portrait —
+       one consistent way of presenting a photo across the site */
+    .image-wrapper {
+        aspect-ratio: 16 / 10;
+        background-color: var(--surface_base);
+        border-bottom: 1px solid rgb(from var(--border_secondary) r g b / 0.4);
+        padding: 8px;
+    }
+
+    .image-wrapper img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        filter: grayscale(0.55) contrast(1.05);
+        transition: filter 0.5s ease;
+    }
+
+    .card:hover .image-wrapper img {
+        filter: grayscale(0) contrast(1.05);
+    }
+
+    .content {
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+        padding: 1rem;
+        flex-grow: 1;
+    }
+
+    .title {
+        font-family: var(--font-title);
+        font-size: 1.15rem;
+        font-weight: 500;
+        line-height: 1.2;
+        color: var(--text_color);
+        margin: 0;
+        letter-spacing: -0.01em;
+        transition: color 0.3s ease;
+    }
+
+    .card:hover .title {
+        color: var(--primary_accent);
+    }
+
+    .description {
+        font-family: var(--font-read);
+        font-size: 0.85rem;
+        line-height: 1.6;
+        color: var(--text_dim);
+        margin: 0;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .tech {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        margin-top: auto;
+    }
+
+    .tech-tag {
+        display: inline-flex;
+        align-items: center;
+        font-family: var(--font-text);
+        font-size: 0.58rem;
+        color: var(--text_dim);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        padding: 0.25rem 0.45rem;
+        border: 1px solid rgb(from var(--border_secondary) r g b / 0.4);
+    }
+
+    .tech-tag::before {
+        content: "";
+        display: inline-block;
+        width: 3px;
+        height: 3px;
+        background: var(--text_dim);
+        margin-right: 5px;
+        opacity: 0.5;
+    }
+
+    .actions {
+        display: flex;
+        gap: 0.75rem;
+        padding: 0.75rem;
+        border-top: 1px solid rgb(from var(--border_secondary) r g b / 0.3);
+    }
+
+    .actions :global(a),
+    .actions :global(button) {
+        flex: 1;
+        height: 2rem;
+        justify-content: center;
+        border-radius: 0 !important;
+    }
+</style>

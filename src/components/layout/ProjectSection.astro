@@ -3,6 +3,7 @@ import Section from "./Section.astro";
 import { FolderOpen } from "@lucide/astro";
 import WorkCard from "./WorkCard.astro";
 import { getI18n } from "@i18n/index";
+import ProjectCard from "./ProjectCard.astro";
 const { currentLocale } = Astro;
 const i18n = getI18n({ currentLocale });
 ---
@@ -10,12 +11,11 @@ const i18n = getI18n({ currentLocale });
 <Section
     title={{ text: i18n.projectsSection.title, icon: FolderOpen }}
     sectionNumber={2}
-    color="yellow"
 >
     <div class="projects">
         {
             i18n.projectsSection.projects.map((work, index) => (
-                <WorkCard number={index} work={work} variant="project" />
+                <ProjectCard number={index} work={work} />
             ))
         }
     </div>
@@ -24,7 +24,7 @@ const i18n = getI18n({ currentLocale });
 <style>
     .projects {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
         padding: 1rem;
         gap: 1rem;
     }
