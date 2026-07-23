@@ -21,7 +21,11 @@ const i18n = getI18n({ currentLocale });
     <nav class="main-nav">
         {
             Object.values(i18n.navigationMenu).map((link) => (
-                <NavButton text={link.text} id={link.text} title={link.title} />
+                <NavButton
+                    text={link.text}
+                    id={link.text.toLowerCase()}
+                    title={link.title}
+                />
             ))
         }
     </nav>
@@ -30,6 +34,50 @@ const i18n = getI18n({ currentLocale });
         <LanguageButton />
     </div>
 </header>
+
+<script>
+    const content = document.querySelector<HTMLElement>(".content");
+    const navLinks = Array.from(
+        document.querySelectorAll<HTMLAnchorElement>(".nav-link"),
+    );
+
+    if (content && navLinks.length > 0) {
+        const sections = navLinks
+            .map((link) => document.querySelector<HTMLElement>(link.hash))
+            .filter((section): section is HTMLElement => section !== null);
+
+        const setActiveLink = (id: string) => {
+            navLinks.forEach((link) => {
+                const isActive = link.hash === `#${id}`;
+                link.classList.toggle("is-active", isActive);
+                if (isActive) {
+                    link.setAttribute("aria-current", "location");
+                } else {
+                    link.removeAttribute("aria-current");
+                }
+            });
+        };
+
+        const observer = new IntersectionObserver(
+            (entries) => {
+                const visibleSection = entries.find(
+                    (entry) => entry.isIntersecting,
+                );
+                if (visibleSection) {
+                    setActiveLink((visibleSection.target as HTMLElement).id);
+                }
+            },
+            {
+                root: content,
+                rootMargin: "-20% 0px -65% 0px",
+                threshold: 0,
+            },
+        );
+
+        sections.forEach((section) => observer.observe(section));
+        setActiveLink(sections[0]?.id ?? "");
+    }
+</script>
 
 <style>
     .glass-header {
