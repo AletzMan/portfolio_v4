@@ -43,6 +43,9 @@
     },
     "homeSection": {
         "position": "Software Developer",
+        "availability": "Open to new opportunities",
+        "exploreLink": "Explore my work",
+        "connectLink": "let's connect!",
         "description": [
             "Experience in technological solutions, from multiplatform applications to process automation. I always seek to create innovative and efficient projects.",
             "Explore my work and let's connect!"
@@ -500,7 +503,7 @@
         }
     ]},
     "contactSection": {
-        "title": "Get in touch",
+        "title": "Let's build something",
         "message": [
             "Whether you're interested in working together or just want to get more information, feel free to reach out.",
             "I await your message!"

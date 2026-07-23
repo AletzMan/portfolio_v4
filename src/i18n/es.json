@@ -43,6 +43,9 @@
     },
     "homeSection": {
         "position": "Desarrollador de Software",
+        "availability": "Disponible para nuevas oportunidades",
+        "exploreLink": "Explora mi trabajo",
+        "connectLink": "conectemos!",
         "description": [
             "Experiencia en soluciones tecnológicas, desde aplicaciones multiplataforma hasta automatización de procesos. Siempre busco crear proyectos innovadores y eficientes.",
             "¡Explora mi trabajo y conectemos!"
@@ -507,7 +510,7 @@
         }
     ]},
     "contactSection": {
-        "title": "Contáctame",
+        "title": "Construyamos algo juntos",
         "message": [
             "Si estás interesado en trabajar juntos o simplemente deseas obtener más información, no dudes en contactarme.",
             "¡Espero tu mensaje!"
