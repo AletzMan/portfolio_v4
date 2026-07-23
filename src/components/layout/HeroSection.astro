@@ -1,6 +1,6 @@
 ---
 import Button from "@Components/ui/Button.astro";
-import { Download, Fingerprint } from "@lucide/astro";
+import { Download } from "@lucide/astro";
 import { getI18n } from "../../i18n/index";
 import Linkedin from "@Components/icons/Linkedin.astro";
 import Github from "@Components/icons/Github.astro";
@@ -8,86 +8,86 @@ import Marquee from "@Components/ui/Marquee.astro";
 
 const { currentLocale } = Astro;
 const i18n = getI18n({ currentLocale });
+const homeId = i18n.navigationMenu.home.text.toLowerCase();
+const contactId = i18n.navigationMenu.contact.text.toLowerCase();
+const worksId = i18n.navigationMenu.works.text.toLowerCase();
 
 const technologies = [
-    { id: "01", name: "JavaScript" },
-    { id: "02", name: "TypeScript" },
-    { id: "03", name: "React" },
-    { id: "04", name: "NextJS" },
-    { id: "05", name: "Tailwind" },
-    { id: "06", name: ".NET" },
-    { id: "07", name: "PostgreSQL" },
+    { name: "JavaScript" },
+    { name: "TypeScript" },
+    { name: "React" },
+    { name: "NextJS" },
+    { name: "Tailwind" },
+    { name: ".NET" },
+    { name: "PostgreSQL" },
 ];
 ---
 
-<section class="system-root">
-    <div class="ambient-glow glow-1"></div>
-    <div class="ambient-glow glow-2"></div>
+<section class="system-root" id={homeId}>
+    <span class="spine" aria-hidden="true">BitCoder — Guadalajara, MX</span>
 
-    <div class="glass-container">
-        <header class="module-header">
-            <div class="header-left">
-                <Fingerprint size={16} class="header-icon" />
-                <span class="system-tag">IDENTITY // 2026</span>
-            </div>
-        </header>
+    <div class="hero-stage">
+        <div class="name-block">
+            <h1 class="name-line line-1">Alejandro</h1>
 
-        <article class="hero-module">
-            <div class="hero-content">
-                <div class="bio">
-                    <div class="header-group">
-                        <div class="alias-badge">
-                            <span class="alias-dot"></span>
-                            ID: BitCoder
-                        </div>
-                        <h1>Alejandro Garcia</h1>
-                        <h2>{i18n.homeSection.position}</h2>
-                    </div>
-
-                    <div class="description-group">
-                        {
-                            i18n.homeSection.description.map((paragraph) => (
-                                <p class="editorial-text">{paragraph}</p>
-                            ))
-                        }
-                    </div>
-
-                    <footer class="action-footer">
-                        <Button variant="basic" component="link">
-                            <Github width={18} height={18} />
-                            GitHub
-                        </Button>
-                        <Button variant="basic" component="link">
-                            <Linkedin width={18} height={18} />
-                            LinkedIn
-                        </Button>
-                        <Button
-                            variant="ghost"
-                            component="link"
-                            class="resume-btn"
-                        >
-                            <Download size={16} />
-                            Resume
-                        </Button>
-                    </footer>
+            <figure class="portrait-figure">
+                <div class="avatar-container">
+                    <picture class="avatar">
+                        <img
+                            src="/profile-photo.webp"
+                            alt="Alejandro Garcia - Profile"
+                        />
+                    </picture>
                 </div>
+            </figure>
 
-                <div class="avatar-module">
-                    <div class="avatar-wrapper">
-                        <div class="breathing-ring"></div>
-                        <div class="avatar-container">
-                            <picture class="avatar">
-                                <img
-                                    src="/profile-photo.webp"
-                                    alt="Alejandro Garcia - Profile"
-                                />
-                            </picture>
-                        </div>
-                    </div>
-                </div>
+            <h1 class="name-line line-2 last">Garcia</h1>
+        </div>
+
+        <div class="bio">
+            <h2>{i18n.homeSection.position}</h2>
+
+            <div class="description-group">
+                {
+                    i18n.homeSection.description.map((paragraph, index) =>
+                        index === 1 ? (
+                            <p class="editorial-text cta-text">
+                                <span aria-hidden="true">¡</span>
+                                <a href={`#${worksId}`}>
+                                    {i18n.homeSection.exploreLink}
+                                </a>
+                                <span> y </span>
+                                <a href={`#${contactId}`}>
+                                    {i18n.homeSection.connectLink}
+                                </a>
+                            </p>
+                        ) : (
+                            <p class="editorial-text">{paragraph}</p>
+                        ),
+                    )
+                }
             </div>
-        </article>
+
+            <footer class="action-footer">
+                <div class="social-actions">
+                    <Button variant="basic" component="link">
+                        <Github width={16} height={16} />
+                        GitHub
+                    </Button>
+                    <Button variant="basic" component="link">
+                        <Linkedin width={16} height={16} />
+                        LinkedIn
+                    </Button>
+                    <Button variant="ghost" component="link">
+                        <Download size={15} />
+                        Resume
+                    </Button>
+                </div>
+            </footer>
+        </div>
     </div>
+
+    <div class="divider"></div>
 
     <div class="marquee-wrapper">
         <div class="fade-edge left"></div>
@@ -95,7 +95,6 @@ const technologies = [
             {
                 technologies.map((tech) => (
                     <div class="tech-item">
-                        <span class="index">{tech.id}</span>
                         <span class="tech-name">{tech.name}</span>
                         <span class="separator">/</span>
                     </div>
@@ -106,306 +105,179 @@ const technologies = [
     </div>
 </section>
 
+<script>
+    // Subtle cursor-tilt on the portrait — progressive enhancement only.
+    const stage = document.querySelector(".hero-stage") as HTMLDivElement;
+    const figure = document.querySelector(".portrait-figure") as HTMLDivElement;
+    const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+    ).matches;
+    const hasFinePointer = window.matchMedia("(pointer: fine)").matches;
+
+    if (stage && figure && !prefersReducedMotion && hasFinePointer) {
+        stage.addEventListener("mousemove", (e: MouseEvent) => {
+            const rect = stage.getBoundingClientRect();
+            const x = (e.clientX - rect.left) / rect.width - 0.5;
+            const y = (e.clientY - rect.top) / rect.height - 0.5;
+            figure.style.transform = `rotate(${-3 + x * 4}deg) translate(${x * 10}px, ${y * 10}px)`;
+        });
+        stage.addEventListener("mouseleave", () => {
+            figure.style.transform = "";
+        });
+    }
+</script>
+
 <style>
     .system-root {
         position: relative;
         display: flex;
         flex-direction: column;
         margin: 0 auto;
-        padding: 3rem 1.5rem 2rem 1.5rem;
+        padding: 6rem 1.5rem 2rem 1.5rem;
         max-width: 1100px;
         min-height: calc(100svh - 3.5rem);
+        overflow: clip;
+
+        @media (width < 780px) {
+            padding: 6rem 0.75rem 2rem 0.75rem;
+        }
     }
 
-    .ambient-glow {
+    .spine {
         position: absolute;
-        border-radius: 50%;
-        filter: blur(80px);
-        opacity: 0.15;
-        pointer-events: none;
-        z-index: 0;
-        animation: float 8s ease-in-out infinite alternate;
-    }
-
-    .glow-1 {
-        top: 10%;
-        left: -5%;
-        width: 300px;
-        height: 300px;
-        background: var(--primary_accent, #00ffcc);
-    }
-
-    .glow-2 {
-        bottom: 20%;
-        right: -5%;
-        width: 250px;
-        height: 250px;
-        background: #3b82f6;
-        animation-delay: -4s;
-    }
-
-    @keyframes float {
-        0% {
-            transform: translateY(0) scale(1);
-            opacity: 0.1;
-        }
-        100% {
-            transform: translateY(-20px) scale(1.1);
-            opacity: 0.2;
-        }
-    }
-
-    .glass-container {
-        position: relative;
-    }
-
-    .module-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 1.25rem 2.5rem;
-        border-bottom: 1px solid
-            rgb(from var(--border_secondary, #ffffff) r g b / 0.1);
-    }
-
-    .header-left {
-        display: flex;
-        align-items: center;
-        gap: 0.75rem;
-        color: rgb(from var(--text_color, #ffffff) r g b / 0.5);
-    }
-
-    .system-tag {
-        font-family: "Inter", sans-serif;
-        font-size: 0.75rem;
-        font-weight: 600;
-        letter-spacing: 0.1em;
+        top: 4rem;
+        left: -0.25rem;
+        writing-mode: vertical-rl;
+        transform: rotate(180deg);
+        font-family: var(--font-text);
+        font-size: 0.72rem;
+        letter-spacing: 0.18em;
         text-transform: uppercase;
-    }
-
-    .pulse-dot {
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background-color: var(--primary_accent, #00ffcc);
-        box-shadow: 0 0 10px var(--primary_accent, #00ffcc);
-        animation: heartbeat 2s infinite ease-in-out;
-    }
-
-    @keyframes heartbeat {
-        0%,
-        100% {
-            transform: scale(1);
-            opacity: 0.8;
-        }
-        50% {
-            transform: scale(1.2);
-            opacity: 1;
-            box-shadow: 0 0 15px var(--primary_accent, #00ffcc);
-        }
-    }
-
-    .hero-content {
+        color: var(--text_dim);
         display: flex;
         align-items: center;
-        justify-content: space-between;
-        gap: 4rem;
-        padding: 5rem 4rem;
+        gap: 0.6rem;
+        z-index: 1;
 
         @media (width < 768px) {
-            flex-direction: column-reverse;
-            padding: 3rem 1.5rem;
-            gap: 4rem;
-            text-align: left;
+            display: none;
         }
     }
 
-    .bio {
-        position: relative;
-        display: flex;
-        flex-direction: column;
-        padding: 0 0 0 1rem;
-        gap: 2rem;
-        flex: 1;
-        max-width: 600px;
-
-        &::before {
-            position: absolute;
-            left: 0;
-            content: "";
-            height: 100%;
-            width: 1px;
-            background: linear-gradient(
-                to bottom,
-                transparent,
-                #ffffff30,
-                transparent
-            );
-        }
-    }
-
-    .header-group {
-        display: flex;
-        flex-direction: column;
-        gap: 0.75rem;
-        align-items: flex-start;
-    }
-
-    .alias-badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.5rem;
-        padding: 0.25rem 0.75rem;
-        background: rgb(from var(--border_secondary, #ffffff) r g b / 0.05);
-        border: 1px solid rgb(from var(--border_secondary, #ffffff) r g b / 0.1);
-        border-radius: 20px;
-        font-family: monospace;
-        font-size: 0.8rem;
-        color: rgb(from var(--text_color, #ffffff) r g b / 0.7);
-    }
-
-    .alias-dot {
-        width: 4px;
-        height: 4px;
-        border-radius: 50%;
+    .spine::after {
+        content: "";
+        width: 22px;
+        height: 1px;
         background: var(--primary_accent);
+        transform: rotate(90deg);
     }
 
-    /* Título con vida: Degradado suave */
-    h1 {
-        font-size: clamp(3rem, 6vw, 4.5rem);
-        line-height: 1.1;
-        font-weight: 700;
-        letter-spacing: -0.04em;
-        margin: 0;
-        /* Efecto de degradado en el texto */
-        background: linear-gradient(
-            135deg,
-            #ffffff 0%,
-            rgb(from var(--text_color, #ffffff) r g b / 0.5) 100%
-        );
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-    }
-
-    h2 {
-        font-size: clamp(1.1rem, 2vw, 1.35rem);
-        color: var(--primary_accent, #00ffcc);
-        font-weight: 400;
-        letter-spacing: -0.01em;
-        margin: 0;
-    }
-
-    .description-group {
+    .hero-stage {
+        position: relative;
+        z-index: 2;
+        max-width: 980px;
+        width: 100%;
+        margin: 0 auto;
+        padding: 3.5rem 1rem 3rem 3rem;
         display: flex;
         flex-direction: column;
-        gap: 1.25rem;
-    }
+        gap: 2.5rem;
 
-    .editorial-text {
-        color: rgb(from var(--text_color, #ffffff) r g b / 0.7);
-        font-size: 1.1rem;
-        line-height: 1.7;
-        margin: 0;
-        font-weight: 400;
-    }
-
-    .action-footer {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 1rem;
-        padding-top: 1rem;
-    }
-
-    .avatar-module {
-        position: relative;
-        flex-shrink: 0;
-        padding: 1px;
-        background-color: var(--border_secondary);
-        clip-path: polygon(
-            0.5em 0%,
-            calc(100% - 0.5em) 0%,
-            100% 0.5em,
-            100% calc(100% - 0.5em),
-            calc(100% - 0.5em) 100%,
-            0.5em 100%,
-            0% calc(100% - 0.5em),
-            0% 0.5em
-        );
-        &::after {
-            position: absolute;
-            top: -10px;
-            right: -10px;
-            content: "";
-            width: 2rem;
-            height: 2rem;
-            background-color: var(--primary_accent);
-        }
-        &::before {
-            position: absolute;
-            bottom: -10px;
-            left: -10px;
-            content: "";
-            width: 2rem;
-            height: 2rem;
-            background-color: var(--primary_accent);
+        @media (width < 768px) {
+            padding: 2.5rem 0 2rem;
+            gap: 2rem;
         }
     }
 
-    .avatar-wrapper {
-        position: relative;
-        width: 220px;
-        height: 270px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        clip-path: polygon(
-            0.5em 0%,
-            calc(100% - 0.5em) 0%,
-            100% 0.5em,
-            100% calc(100% - 0.5em),
-            calc(100% - 0.5em) 100%,
-            0.5em 100%,
-            0% calc(100% - 0.5em),
-            0% 0.5em
-        );
-        z-index: 1;
-    }
-
-    .breathing-ring {
-        position: absolute;
-        inset: 0;
-        background: radial-gradient(
-            circle,
-            rgb(from var(--primary_accent, #00ffcc) r g b / 0.2) 0%,
-            transparent 70%
-        );
-        animation: pulseRing 4s infinite ease-in-out;
-        z-index: 1;
-    }
-
-    @keyframes pulseRing {
-        0%,
-        100% {
-            transform: scale(0.95);
-            opacity: 0.5;
+    /* entrance motion */
+    @keyframes rise {
+        from {
+            opacity: 0;
+            transform: translateY(28px);
         }
-        50% {
-            transform: scale(1.1);
+        to {
             opacity: 1;
+            transform: none;
+        }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .name-line,
+        .portrait-figure,
+        .bio h2,
+        .description-group,
+        .action-footer {
+            animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        .line-1 {
+            animation-delay: 0s;
+        }
+        .portrait-figure {
+            animation-delay: 0.15s;
+        }
+        .line-2 {
+            animation-delay: 0.25s;
+        }
+        .bio h2 {
+            animation-delay: 0.4s;
+        }
+        .description-group {
+            animation-delay: 0.5s;
+        }
+        .action-footer {
+            animation-delay: 0.6s;
+        }
+    }
+
+    .name-block {
+        position: relative;
+    }
+
+    .name-line {
+        font-family: var(--font-title);
+        font-size: clamp(3rem, 8vw, 5.5rem);
+        line-height: 0.92;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        margin: 0;
+        color: var(--text_color);
+        position: relative;
+        z-index: 1;
+    }
+
+    .name-line.last {
+        color: transparent;
+        -webkit-text-stroke: 1.5px
+            rgb(from var(--text_color, #dfdfdf) r g b / 0.5);
+    }
+
+    .portrait-figure {
+        position: absolute;
+        top: 46%;
+        right: 6%;
+        width: min(240px, 30vw);
+        transform: rotate(-3deg);
+        transition: transform 0.15s ease-out;
+        z-index: 2;
+        margin: 0;
+
+        @media (width < 940px) {
+            width: 25vw;
+            top: -3rem;
+            right: 0;
+            transform: none;
+            margin: 1.5rem 0 0;
         }
     }
 
     .avatar-container {
-        position: relative;
-        /*  width: 180px;
-        height: 180px;*/
-        height: 100%;
-        background: rgb(from var(--surface_base, #0a0a0a) r g b / 0.5);
-        overflow: hidden;
-        z-index: 2;
-        box-shadow: 0 20px 40px rgb(0 0 0 / 0.3);
+        width: 100%;
+        aspect-ratio: 3 / 4;
+        border: 1px solid var(--border_primary);
+        padding: 8px;
+        background: var(--surface_base);
+        box-shadow: 0 24px 48px rgb(0 0 0 / 0.45);
     }
 
     .avatar {
@@ -419,13 +291,116 @@ const technologies = [
         height: 100%;
         object-fit: cover;
         display: block;
+        filter: grayscale(0.55) contrast(1.05);
+        transition: filter 0.4s ease;
+    }
+
+    .avatar-container:hover img {
+        filter: grayscale(0) contrast(1.05);
+    }
+
+    .bio {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        max-width: 560px;
+        padding-left: clamp(0rem, 4vw, 3rem);
+
+        @media (width < 780px) {
+            padding-left: 0;
+        }
+    }
+
+    h2 {
+        font-family: var(--font-title);
+        font-size: clamp(1.4rem, 2.6vw, 1.85rem);
+        color: var(--text_color);
+        font-weight: 500;
+        letter-spacing: -0.015em;
+        margin: 0;
+
+        @media (width < 780px) {
+            margin: 2rem 0 0 0;
+        }
+    }
+
+    h2::after {
+        content: "";
+        display: block;
+        width: 40px;
+        height: 2px;
+        background: var(--primary_accent);
+        margin-top: 0.6rem;
+    }
+
+    .description-group {
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+    }
+
+    .editorial-text {
+        font-family: var(--font-read);
+        color: rgb(from var(--text_color, #dfdfdf) r g b / 0.68);
+        font-size: 1.08rem;
+        line-height: 1.75;
+        margin: 0;
+        font-weight: 400;
+    }
+
+    .cta-text {
+        color: var(--text_color);
+    }
+
+    .cta-text a {
+        color: var(--text_color);
+        text-decoration: none;
+        border-bottom: 1px solid rgb(from var(--primary_accent) r g b / 0.6);
+        text-decoration-thickness: 1px;
+        transition:
+            color 0.2s ease,
+            border-color 0.2s ease;
+    }
+
+    .cta-text a:hover {
+        color: var(--primary_accent);
+        border-color: var(--primary_accent);
+    }
+
+    .action-footer {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+        padding-top: 0.5rem;
+    }
+
+    .social-actions {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+        padding-top: 1.1rem;
+        border-top: 1px solid var(--border_secondary);
+
+        @media (width < 780px) {
+            gap: 0.4rem;
+        }
+    }
+
+    .divider {
+        max-width: 980px;
+        width: 100%;
+        margin: 1rem auto 0;
+        height: 1px;
+        background: var(--border_secondary);
+        transform: skewY(-0.4deg);
     }
 
     .marquee-wrapper {
         position: relative;
-        margin-top: 4rem;
-        padding: 2rem 0;
         z-index: 2;
+        padding: 1.25rem 0;
     }
 
     .fade-edge {
@@ -441,7 +416,7 @@ const technologies = [
         left: 0;
         background: linear-gradient(
             to right,
-            var(--surface_base, #0a0a0a),
+            var(--surface_base, #080a0c),
             transparent
         );
     }
@@ -450,7 +425,7 @@ const technologies = [
         right: 0;
         background: linear-gradient(
             to left,
-            var(--surface_base, #0a0a0a),
+            var(--surface_base, #080a0c),
             transparent
         );
     }
@@ -458,27 +433,27 @@ const technologies = [
     .tech-item {
         display: flex;
         align-items: baseline;
-        gap: 0.75rem;
-    }
-
-    .index {
-        font-family: monospace;
-        font-size: 0.75rem;
-        color: var(--primary_accent, #00ffcc);
-        font-weight: 500;
-        opacity: 0.7;
+        gap: 0.6rem;
     }
 
     .tech-name {
-        color: rgb(from var(--text_color, #ffffff) r g b / 0.8);
-        font-size: 1.1rem;
+        color: var(--text_dim);
+        font-family: var(--font-text);
+        font-size: 0.78rem;
         font-weight: 500;
-        letter-spacing: -0.02em;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        transition: color 0.2s ease;
+    }
+
+    .tech-item:hover .tech-name {
+        color: var(--text_color);
     }
 
     .separator {
-        color: rgb(from var(--border_secondary, #ffffff) r g b / 0.2);
-        margin: 0 1.5rem;
+        color: var(--primary_accent);
+        opacity: 0.6;
+        margin: 0 1rem;
         font-weight: 300;
     }
 </style>
