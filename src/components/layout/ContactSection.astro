@@ -3,6 +3,11 @@ import Section from "./Section.astro";
 import { getI18n } from "../../i18n/index";
 import { ContactRound } from "@lucide/astro";
 import Form from "./Form.astro";
+import Button from "@Components/ui/Button.astro";
+import Github from "@Components/icons/Github.astro";
+import Linkedin from "@Components/icons/Linkedin.astro";
+import { Download } from "@lucide/astro";
+
 const { currentLocale } = Astro;
 const i18n = getI18n({ currentLocale });
 ---
@@ -12,218 +17,130 @@ const i18n = getI18n({ currentLocale });
     color="pink"
     sectionNumber={4}
 >
-    <article class="hardware-module contact-node">
-        <div class="angle top"></div>
+    <div class="contact-interface">
+        <!-- PANEL DE TEXTO (IZQUIERDA) -->
+        <div class="info-panel">
+            <h2 class="section-title">{i18n.contactSection.title}</h2>
 
-        <div class="content">
-            <div class="module-body grid-layout">
-                <!-- PANEL IZQUIERDO: Mensajes i18n -->
-                <div class="info-panel">
-                    <div class="spec-header">
-                        <span class="class-label">SECURE CHANNEL</span>
-                        <h2 class="project-name">
-                            {i18n.contactSection.title}
-                        </h2>
-                        <div class="date-tag">[ ENDPOINT_REACHED ]</div>
-                    </div>
-
-                    <div class="data-readout">
-                        <div class="description-block">
-                            {
-                                i18n.contactSection.message.map(
-                                    (message, index) => (
-                                        <p
-                                            class={`contact_message ${index === 1 ? "highlight" : ""}`}
-                                        >
-                                            {message}
-                                        </p>
-                                    ),
-                                )
-                            }
-                        </div>
-                    </div>
-                </div>
-
-                <!-- PANEL DERECHO: Tu componente de Formulario -->
-                <div class="form-panel readout-terminal">
-                    <div class="spec-group form-header">
-                        <span class="spec-label">> RENDER_MODULE: FORM.EXE</span
+            <div class="description-block">
+                {
+                    i18n.contactSection.message.map((message, index) => (
+                        <p
+                            class:list={[
+                                "contact-message",
+                                { highlight: index === 1 },
+                            ]}
                         >
-                    </div>
-
-                    <!-- AQUÍ VA TU FORMULARIO -->
-                    <div class="contact_buttons">
-                        <Form formTraductions={i18n.contactSection.form} />
-                    </div>
-                </div>
+                            {message}
+                        </p>
+                    ))
+                }
             </div>
+
+            <footer class="action-footer">
+                <Button
+                    variant="basic"
+                    component="link"
+                    href="https://github.com/yourusername"
+                >
+                    <Github width={16} height={16} />
+                    GitHub
+                </Button>
+                <Button
+                    variant="basic"
+                    component="link"
+                    href="https://www.linkedin.com/in/yourprofile"
+                >
+                    <Linkedin width={16} height={16} />
+                    LinkedIn
+                </Button>
+                <Button variant="ghost" component="link" href="/resume.pdf">
+                    <Download size={16} />
+                    Resume
+                </Button>
+            </footer>
         </div>
 
-        <div class="angle bottom"></div>
-    </article>
+        <!-- PANEL DE FORMULARIO (DERECHA) -->
+        <aside class="form-panel">
+            <Form formTraductions={i18n.contactSection.form} />
+        </aside>
+    </div>
 </Section>
 
 <style>
-    .hardware-module.contact-node {
-        position: relative;
-        display: flex;
-        flex-direction: column;
-        width: 100%;
-        padding: 1px;
-        background-color: var(--border_secondary);
-        clip-path: polygon(
-            0% 0%,
-            calc(100% - 12px) 0%,
-            100% 12px,
-            100% 100%,
-            12px 100%,
-            0% calc(100% - 12px)
-        );
-        transition:
-            border-color 0.3s ease,
-            box-shadow 0.3s ease;
-    }
-
-    .content {
-        background-color: var(--surface_container);
-        clip-path: polygon(
-            0% 0%,
-            calc(100% - 11px) 0%,
-            100% 11px,
-            100% 100%,
-            11px 100%,
-            0% calc(100% - 11px)
-        );
-        height: 100%;
-        display: flex;
-        flex-direction: column;
-    }
-
-    /* Ángulos decorativos */
-    .angle {
-        position: absolute;
-        width: 16px;
-        height: 16px;
-        z-index: 2;
-        transition: border-color 0.3s;
-    }
-    .angle.top {
-        top: 0;
-        left: 0;
-        border-top: 1px solid var(--text_dim);
-        border-left: 1px solid var(--text_dim);
-    }
-    .angle.bottom {
-        bottom: 0;
-        right: 0;
-        border-bottom: 1px solid var(--text_dim);
-        border-right: 1px solid var(--text_dim);
-    }
-    .hardware-module.contact-node:hover .angle {
-        border-color: var(--primary_accent);
-    }
-
-    /* Layout en Grid */
-    .grid-layout {
+    .contact-interface {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(18em, 1fr));
+        grid-template-columns: 1fr 1fr;
+        gap: 5rem;
+        align-items: start;
+        padding: 2rem 0 4rem 0;
     }
 
-    /* Panel Izquierdo */
+    /* --- PANEL IZQUIERDO --- */
     .info-panel {
         display: flex;
         flex-direction: column;
-        border-right: 1px solid var(--border_secondary);
-        @media (width < 768px) {
-            border-right: none;
-            border-bottom: 1px solid var(--border_secondary);
-        }
     }
 
-    .spec-header {
-        padding: 1.5rem;
-        border-bottom: 1px solid var(--border_secondary);
-        background: rgb(from var(--surface_base) r g b / 0.3);
-    }
-
-    .class-label {
-        font-family: monospace;
-        font-size: 0.75rem;
-        color: var(--text_dim);
-        text-transform: uppercase;
-    }
-    .project-name {
-        font-family: var(--font-title);
-        font-size: 1.3rem;
+    .section-title {
+        font-size: 1.75rem;
+        font-weight: 700;
+        line-height: 1.15;
         color: var(--text_color);
-        text-transform: uppercase;
-        margin: 0.5rem 0;
-    }
-    .date-tag {
-        font-family: monospace;
-        font-size: 0.7rem;
-        color: var(--primary_accent);
-    }
-
-    .data-readout {
-        padding: 1.5rem;
-        display: flex;
-        flex-direction: column;
-        gap: 1.5rem;
-        flex-grow: 1;
+        margin: 0 0 2rem 0;
+        letter-spacing: -0.02em;
     }
 
     .description-block {
-        position: relative;
-        padding-left: 1rem;
-        border-left: 2px solid rgb(from var(--border_secondary) r g b / 0.4);
         display: flex;
         flex-direction: column;
-        gap: 0.75rem;
+        gap: 1.25rem;
+        margin-bottom: 2.5rem;
     }
 
-    .contact_message {
+    .contact-message {
         color: var(--text_dim);
-        font-size: 0.9rem;
+        font-size: 1rem;
         font-family: var(--font-read);
-        line-height: 1.6;
+        line-height: 1.7;
         margin: 0;
     }
-    .contact_message.highlight {
+
+    .contact-message.highlight {
         color: var(--text_color);
-        font-weight: bold;
+        border-left: 2px solid var(--primary_accent);
+        padding-left: 1rem;
     }
 
-    /* Panel Derecho (Formulario Slot) */
-    .readout-terminal {
-        padding: 1.5rem;
-        background: var(--surface_base);
-        box-shadow: inset 0 2px 20px rgb(0 0 0 / 0.1);
+    .action-footer {
+        display: flex;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+    }
+
+    /* --- PANEL DERECHO (FORMULARIO) --- */
+    .form-panel {
         display: flex;
         flex-direction: column;
+        /* Alinea visualmente el primer input con la parte superior del título */
+        padding-top: 0.5rem;
     }
 
-    .spec-group {
-        display: flex;
-        flex-direction: column;
-        gap: 0.5rem;
-    }
-    .spec-label {
-        font-family: monospace;
-        font-size: 0.65rem;
-        color: var(--primary_accent);
-        letter-spacing: 0.5px;
-    }
+    /* RESPONSIVE */
+    @media (width < 980px) {
+        .contact-interface {
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            padding: 1rem 0 3rem 0;
+        }
 
-    .form-header {
-        margin-bottom: 1.5rem;
-        padding-bottom: 0.5rem;
-        border-bottom: 1px dashed var(--border_secondary);
-    }
+        .section-title {
+            font-size: 2.5rem;
+        }
 
-    .contact_buttons {
-        flex-grow: 1;
-        display: flex;
-        flex-direction: column;
+        .form-panel {
+            padding-top: 0;
+        }
     }
 </style>
