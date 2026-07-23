@@ -1,41 +1,26 @@
----
-
----
-
-<div class="code-separator"></div>
+<div class="engineering-axis">
+    <div class="axis-reticle"></div>
+</div>
 
 <style>
-    .code-separator {
+    .engineering-axis {
         width: 100%;
-        max-width: 900px;
+        max-width: 1100px;
         height: 1px;
-        margin: 5rem auto;
+        margin: 3rem auto;
+        background: rgb(from var(--border_secondary) r g b / 0.45);
         position: relative;
-        /* La línea tiene un hueco (transparent) justo al medio */
-        background: linear-gradient(
-            90deg,
-            transparent 0%,
-            rgb(from var(--primary_accent, #ff5500) r g b / 0.4) 35%,
-            transparent 48%,
-            transparent 52%,
-            rgb(from var(--primary_accent, #ff5500) r g b / 0.4) 65%,
-            transparent 100%
-        );
         display: flex;
         align-items: center;
         justify-content: center;
-        opacity: 0.7;
     }
 
-    /* Punto de luz flotante en el espacio vacío */
-    .code-separator::before {
-        content: "";
-        width: 3px;
-        height: 3px;
-        background-color: var(--primary_accent, #ff5500);
-        border-radius: 50%;
-        box-shadow:
-            0 0 8px 2px var(--primary_accent, #ff5500),
-            0 0 20px 4px rgb(from var(--primary_accent, #ff5500) r g b / 0.3);
+    .axis-reticle {
+        position: relative;
+        width: 6px;
+        height: 6px;
+        background: var(--primary_accent);
+        border: 2px solid var(--surface_base);
+        box-shadow: 0 0 0 1px var(--primary_accent);
     }
 </style>

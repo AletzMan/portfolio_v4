@@ -17,7 +17,7 @@ const { variant, component, href, ...attrs } = Astro.props;
             </div>
         </button>
     ) : (
-        <a class={variant} {...attrs}>
+        <a href={href} class={variant} {...attrs}>
             <div>
                 <slot />
             </div>
@@ -28,101 +28,118 @@ const { variant, component, href, ...attrs } = Astro.props;
 <style>
     button,
     a {
+        position: relative;
         display: flex;
         align-items: center;
         gap: 0.5rem;
-        border-radius: 0.1rem;
+        overflow: hidden;
+        isolation: isolate;
+        border: 1px solid transparent;
+        border-radius: 2px;
         font-size: 0.8rem;
         font-family: var(--font-text);
         text-transform: uppercase;
         font-weight: 700;
-        padding: 1px;
+        letter-spacing: 0.03em;
+        padding: 0;
         cursor: pointer;
-        border: none;
-        clip-path: polygon(0% 0.5em, 0.5em 0%, 100% 0%, 100% 100%, 0% 100%);
-        transition: all 0.2s ease-in-out;
+        text-decoration: none;
+        transition:
+            color 0.2s ease,
+            background-color 0.2s ease,
+            border-color 0.2s ease,
+            transform 0.2s ease;
 
         svg {
             width: 18px;
             height: 18px;
+            flex-shrink: 0;
         }
 
         div {
+            position: relative;
+            z-index: 1;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 0.65rem;
             font-weight: 700;
-            padding: 0.4rem 1.2rem;
+            padding: 0.55rem 1.15rem;
             width: 100%;
             height: 100%;
-            clip-path: polygon(0% 0.5em, 0.5em 0%, 100% 0%, 100% 100%, 0% 100%);
         }
 
         &::after {
             content: "";
             position: absolute;
-            inset: 0;
-
-            background: linear-gradient(
-                115deg,
-                transparent 35%,
-                rgb(255 255 255 /0.15) 50%,
-                transparent 65%
-            );
-
-            transform: translateX(-150%);
-            transition: transform 0.45s;
+            z-index: 0;
+            top: 0;
+            bottom: 0;
+            left: -40%;
+            width: 18%;
+            background: rgb(255 255 255 / 0.09);
+            transform: skewX(-18deg) translateX(-250%);
+            transition: transform 0.45s ease;
         }
 
         &:hover::after {
-            transform: translateX(150%);
+            transform: skewX(-18deg) translateX(650%);
+        }
+
+        &:hover {
+            transform: translateY(-1px);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--primary_accent);
+            outline-offset: 3px;
         }
     }
 
     .solid {
-        background-color: #82c21a;
+        background-color: var(--primary_accent);
         color: var(--surface_base);
+        border-color: var(--primary_accent);
 
         &:hover {
-            background-color: var(--primary_accent);
+            background-color: rgb(
+                from var(--primary_accent) calc(r + 25) calc(g + 25)
+                    calc(b + 25)
+            );
         }
     }
 
     .basic {
-        background-color: var(--text_dim);
-        color: var(--surface_base);
+        background-color: rgb(from var(--surface_container) r g b / 0.55);
+        color: var(--text_dim);
+        border-color: rgb(from var(--border_primary) r g b / 0.65);
 
         &:hover {
-            background: var(--text_color);
+            background: rgb(from var(--text_color) r g b / 0.08);
+            color: var(--text_color);
+            border-color: rgb(from var(--primary_accent) r g b / 0.55);
         }
     }
 
     .ghost {
-        position: relative;
         color: var(--primary_accent);
-        background-color: rgb(from var(--primary_accent) r g b / 0.45);
-
-        div {
-            background-color: var(--surface_primary);
-        }
+        background-color: rgb(from var(--primary_accent) r g b / 0.08);
+        border-color: rgb(from var(--primary_accent) r g b / 0.45);
 
         &:hover {
-            filter: brightness(140%);
+            background-color: rgb(from var(--primary_accent) r g b / 0.15);
+            border-color: var(--primary_accent);
         }
     }
 
     .outline {
-        position: relative;
         color: var(--text_color);
-        background-color: rgb(from var(--text_color) r g b / 0.4);
-
-        div {
-            background-color: var(--surface_secondary);
-        }
+        background-color: transparent;
+        border-color: rgb(from var(--text_color) r g b / 0.3);
 
         &:hover {
-            filter: brightness(140%);
+            background-color: rgb(from var(--text_color) r g b / 0.08);
+            border-color: var(--text_color);
         }
     }
 </style>

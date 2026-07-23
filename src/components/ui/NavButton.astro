@@ -24,6 +24,10 @@ const { text, id, title } = Astro.props;
         color: var(--text_color, #ffffff);
     }
 
+    .nav-link.is-active {
+        color: var(--text_color, #ffffff);
+    }
+
     /* Subrayado elegante que aparece al hacer hover */
     .nav-link::after {
         content: "";
@@ -37,6 +41,10 @@ const { text, id, title } = Astro.props;
     }
 
     .nav-link:hover::after {
+        width: 100%;
+    }
+
+    .nav-link.is-active::after {
         width: 100%;
     }
 </style>

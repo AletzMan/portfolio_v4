@@ -22,12 +22,14 @@ const { speed = "15s" } = Astro.props;
         mask-image: linear-gradient(
             to right,
             transparent,
-            black 10%,
-            black 90%,
+            black 8%,
+            black 92%,
             transparent
         );
-        background-color: var(--surface_container);
-        padding: 0.5rem 0;
+        border-top: 1px solid rgb(from var(--border_secondary) r g b / 0.55);
+        border-bottom: 1px solid rgb(from var(--border_secondary) r g b / 0.55);
+        background: rgb(from var(--surface_container) r g b / 0.28);
+        padding: 0.8rem 0;
     }
 
     .track {
@@ -43,8 +45,8 @@ const { speed = "15s" } = Astro.props;
     .group {
         display: flex;
         flex-shrink: 0;
-        gap: 2rem;
-        margin-left: 2rem;
+        gap: 1.25rem;
+        margin-left: 1.25rem;
 
         /* importante */
         min-width: max-content;
