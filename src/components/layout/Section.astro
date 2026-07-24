@@ -16,20 +16,16 @@ const displayNum = sectionNumber.toString().padStart(2, "0");
 
 <section class="refined-section">
     <header class="section-header">
-        <!-- Bloque Izquierdo: Número -->
         <div class="header-box num-box">
             <span class="box-text">{displayNum}</span>
         </div>
 
-        <!-- Título Sólido, Limpio y Profesional -->
         <h2 id={title.text.toLowerCase()} class="section-title">
             {title.text}
         </h2>
 
-        <!-- Línea Conectora Dinámica -->
         <div class="header-connector"></div>
 
-        <!-- Bloque Derecho: Ícono -->
         <div class="header-box icon-box">
             {title.icon && <title.icon size={22} stroke-width={1.5} />}
         </div>
@@ -50,7 +46,6 @@ const displayNum = sectionNumber.toString().padStart(2, "0");
         border-bottom: 1px solid rgb(from var(--border_secondary) r g b / 0.6);
     }
 
-    /* HEADER ESTRUCTURAL */
     .section-header {
         display: flex;
         align-items: center;
@@ -59,7 +54,6 @@ const displayNum = sectionNumber.toString().padStart(2, "0");
         width: 100%;
     }
 
-    /* CAJAS METADATOS */
     .header-box {
         position: relative;
         display: flex;
@@ -95,9 +89,6 @@ const displayNum = sectionNumber.toString().padStart(2, "0");
         background: rgb(from var(--primary_accent) r g b / 0.03);
     }
 
-    /* 
-      TÍTULO PRINCIPAL - SÓLIDO Y EDITORIAL
-    */
     .section-title {
         font-size: clamp(1.5rem, 3vw, 4rem);
         font-weight: 600;
@@ -108,7 +99,6 @@ const displayNum = sectionNumber.toString().padStart(2, "0");
         scroll-margin: 9rem 0 0 0;
     }
 
-    /* LÍNEA CONECTORA */
     .header-connector {
         flex-grow: 1;
         height: 1px;
@@ -133,7 +123,6 @@ const displayNum = sectionNumber.toString().padStart(2, "0");
         margin-bottom: 2rem;
     }
 
-    /* RESPONSIVE */
     @media (width < 768px) {
         .refined-section {
             margin: 4.5rem auto;
