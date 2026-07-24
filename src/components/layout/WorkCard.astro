@@ -99,6 +99,8 @@ const isReversed = number % 2 !== 0;
 
 <style>
     .project-showcase {
+        position: sticky;
+        top: 0;
         display: grid;
         grid-template-columns: 1.3fr 1fr;
         grid-template-areas:
@@ -106,9 +108,22 @@ const isReversed = number % 2 !== 0;
             "visual content"
             "actions content";
         gap: 1.5rem 4rem;
-        padding: 5rem 0;
+        padding: 2rem;
         margin: 0 0 0 4rem;
         border-bottom: 1px solid rgb(from var(--border_secondary) r g b / 0.6);
+        background-color: var(--surface_base);
+        background-size: 10px 10px;
+        background-image: repeating-linear-gradient(
+            45deg,
+            rgb(from var(--border_secondary) r g b / 0.25) 0,
+            rgb(from var(--border_secondary) r g b / 0.25) 1px,
+            var(--surface_base) 0,
+            var(--surface_base) 50%
+        );
+
+        @media (width < 768px) {
+            margin: 0;
+        }
     }
 
     .project-showcase:last-child {
@@ -123,6 +138,10 @@ const isReversed = number % 2 !== 0;
             "content actions";
 
         margin: 0 4rem 0 0;
+
+        @media (width < 768px) {
+            margin: 0;
+        }
     }
 
     .meta-area {
@@ -244,7 +263,6 @@ const isReversed = number % 2 !== 0;
         }
     }
 
-    /* IMAGEN */
     .image-wrapper {
         position: relative;
         overflow: hidden;
