@@ -14,11 +14,9 @@ const i18n = getI18n({ currentLocale });
 
 <Section
     title={{ text: i18n.navigationMenu.contact.text, icon: ContactRound }}
-    color="pink"
     sectionNumber={4}
 >
     <div class="contact-interface">
-        <!-- PANEL DE TEXTO (IZQUIERDA) -->
         <div class="info-panel">
             <h2 class="section-title">{i18n.contactSection.title}</h2>
 
@@ -61,7 +59,6 @@ const i18n = getI18n({ currentLocale });
             </footer>
         </div>
 
-        <!-- PANEL DE FORMULARIO (DERECHA) -->
         <aside class="form-panel">
             <Form formTraductions={i18n.contactSection.form} />
         </aside>
@@ -77,7 +74,6 @@ const i18n = getI18n({ currentLocale });
         padding: 2rem 0 4rem 0;
     }
 
-    /* --- PANEL IZQUIERDO --- */
     .info-panel {
         display: flex;
         flex-direction: column;
@@ -117,17 +113,18 @@ const i18n = getI18n({ currentLocale });
         display: flex;
         gap: 0.75rem;
         flex-wrap: wrap;
+
+        @media (width < 640px) {
+            flex-direction: column;
+        }
     }
 
-    /* --- PANEL DERECHO (FORMULARIO) --- */
     .form-panel {
         display: flex;
         flex-direction: column;
-        /* Alinea visualmente el primer input con la parte superior del título */
         padding-top: 0.5rem;
     }
 
-    /* RESPONSIVE */
     @media (width < 980px) {
         .contact-interface {
             grid-template-columns: 1fr;
