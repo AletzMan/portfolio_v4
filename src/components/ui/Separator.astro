@@ -1,26 +1,47 @@
-<div class="engineering-axis">
-    <div class="axis-reticle"></div>
+<div class="section-divider" aria-hidden="true">
+    <span class="divider-line"></span>
 </div>
 
 <style>
-    .engineering-axis {
+    .section-divider {
+        display: grid;
+        place-items: center;
         width: 100%;
-        max-width: 1100px;
-        height: 1px;
-        margin: 3rem auto;
-        background: rgb(from var(--border_secondary) r g b / 0.45);
-        position: relative;
-        display: flex;
-        align-items: center;
-        justify-content: center;
+        margin: 4rem auto;
     }
 
-    .axis-reticle {
+    .divider-line {
         position: relative;
-        width: 6px;
-        height: 6px;
-        background: var(--primary_accent);
-        border: 2px solid var(--surface_base);
-        box-shadow: 0 0 0 1px var(--primary_accent);
+        width: 1px;
+        min-height: 8rem;
+        border-radius: 999px;
+        background: linear-gradient(
+            to bottom,
+            transparent 0%,
+            rgb(from var(--border_secondary) r g b / 0.18) 20%,
+            rgb(from var(--border_secondary) r g b / 0.6) 50%,
+            rgb(from var(--border_secondary) r g b / 0.18) 80%,
+            transparent 100%
+        );
+        box-shadow: 0 0 0 1px rgb(from var(--border_secondary) r g b / 0.08);
+    }
+
+    .divider-line::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: rgb(from var(--primary_accent) r g b / 0.9);
+        box-shadow: 0 0 0 1px rgb(from var(--primary_accent) r g b / 0.12);
+    }
+
+    @media (width < 640px) {
+        .divider-line {
+            min-height: 5rem;
+        }
     }
 </style>
