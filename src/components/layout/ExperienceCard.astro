@@ -104,7 +104,6 @@ const isCurrent =
 </article>
 
 <style>
-    /* Layout base */
     .exp-node {
         position: relative;
         display: grid;
@@ -117,7 +116,6 @@ const isCurrent =
         padding-bottom: 0;
     }
 
-    /* Rail - SOLID, visible */
     .exp-rail {
         position: relative;
         display: flex;
@@ -134,7 +132,8 @@ const isCurrent =
             left: 50%;
             content: "";
             height: 115%;
-            border-left: 1px dashed rgba(from var(--primary_accent) r g b / 0.3);
+            border-left: 1px dashed
+                rgba(from var(--border_secondary) r g b / 0.9);
         }
 
         &::after {
@@ -143,11 +142,11 @@ const isCurrent =
             left: 50%;
             content: "";
             width: 3rem;
-            border-top: 1px dashed rgba(from var(--primary_accent) r g b / 0.3);
+            border-top: 1px dashed
+                rgba(from var(--border_secondary) r g b / 0.9);
         }
     }
 
-    /* Marker */
     .exp-node-marker {
         margin-top: 2px;
         z-index: 4;
@@ -158,25 +157,30 @@ const isCurrent =
         justify-content: center;
         margin-bottom: 4px;
     }
+
     .marker-svg {
         width: 22px;
         height: 22px;
         display: block;
     }
+
     .marker-core {
         fill: rgba(from var(--primary_accent) r g b / 0.95);
         stroke: rgba(from var(--border_secondary) r g b / 0.22);
         stroke-width: 1;
     }
+
     .exp-node:not(.is-current) .marker-core {
-        fill: rgba(from var(--text_dim) r g b / 0.5);
+        fill: var(--text_dim);
         stroke: rgba(from var(--border_secondary) r g b / 0.5);
     }
+
     .exp-node.is-current .marker-core {
         fill: var(--primary_accent);
         stroke: rgba(from var(--primary_accent) r g b / 0.32);
         animation: subtle-pulse 1.6s infinite;
     }
+
     @keyframes subtle-pulse {
         0% {
             transform: scale(1);
@@ -194,7 +198,6 @@ const isCurrent =
         }
     }
 
-    /* Index badge - less rounded */
     .exp-index {
         font-family: var(--font-text);
         font-size: 0.78rem;
@@ -219,7 +222,6 @@ const isCurrent =
         text-shadow: none;
     }
 
-    /* Card - reduced radii, no hover elevation */
     .exp-card {
         position: relative;
         background-color: rgba(from var(--surface_container) r g b / 0.24);
@@ -232,21 +234,11 @@ const isCurrent =
             background-color 0.25s ease;
     }
 
-    .exp-card:hover {
-        background-color: rgba(from var(--surface_container) r g b / 0.38);
-        border-color: rgba(from var(--primary_accent) r g b / 0.35);
-    }
-
-    .exp-card:hover .exp-accent {
-        opacity: 0.45;
-    }
-
     .exp-node.is-current .exp-card {
         background-color: rgba(from var(--surface_container) r g b / 0.34);
         box-shadow: inset 1px 0 rgba(from var(--primary_accent) r g b / 0.42);
     }
 
-    /* Accent bar subtle */
     .exp-card .exp-accent {
         position: absolute;
         left: 0;
@@ -259,17 +251,24 @@ const isCurrent =
         opacity: 0;
         transition: opacity 0.18s ease;
     }
+
     .exp-node.is-current .exp-card .exp-accent {
         opacity: 1;
     }
 
-    /* Remove hover transform (no hover) */
-    /* No .exp-card:hover rules */
-
-    /* Header */
     .exp-header {
         display: flex;
         justify-content: space-between;
+        background-color: rgba(from var(--surface_container) r g b / 0.1);
+        margin: 0 0 0 1px;
+        background-size: 3px 3px;
+        background-image: repeating-linear-gradient(
+            0deg,
+            rgba(from var(--border_secondary) r g b / 0.45),
+            rgba(from var(--border_secondary) r g b / 0.45) 1px,
+            var(--surface_container) 1px,
+            var(--surface_container)
+        );
         align-items: center;
         font-family: var(--font-text);
         font-size: 0.75rem;
@@ -286,10 +285,10 @@ const isCurrent =
         letter-spacing: 0.18em;
     }
 
-    /* Body */
     .exp-body {
         padding: 1rem 1.1rem;
     }
+
     .exp-company {
         font-family: var(--font-text);
         font-size: 0.72rem;
@@ -298,6 +297,7 @@ const isCurrent =
         letter-spacing: 0.08em;
         margin-bottom: 0.4rem;
     }
+
     .exp-role {
         font-family: var(--font-title);
         font-size: 1.36rem;
@@ -306,6 +306,7 @@ const isCurrent =
         color: var(--text_color);
         margin: 0 0 0.6rem 0;
     }
+
     .exp-text {
         font-size: 0.98rem;
         line-height: 1.6;
@@ -313,10 +314,10 @@ const isCurrent =
         margin: 0;
     }
 
-    /* Drawer */
     .exp-toggle {
         display: none;
     }
+
     .exp-drawer {
         max-height: 0;
         overflow: hidden;
@@ -329,12 +330,15 @@ const isCurrent =
         background: rgba(from var(--surface_container) r g b / 0.5);
         border-top-left-radius: 0;
         border-top-right-radius: 0;
+        margin-left: 1px;
     }
+
     .exp-toggle:checked ~ .exp-drawer {
         max-height: 520px;
         opacity: 1;
         transform: translateY(0);
     }
+
     .exp-drawer-inner {
         padding: 1rem;
         border-top: 1px solid rgba(from var(--border_secondary) r g b / 0.28);
@@ -368,7 +372,6 @@ const isCurrent =
         color: rgba(from var(--text_color) r g b / 0.58);
     }
 
-    /* Tags */
     .exp-tags {
         display: flex;
         flex-wrap: wrap;
@@ -395,7 +398,6 @@ const isCurrent =
         border-color: rgba(from var(--border_secondary) r g b / 0.7);
     }
 
-    /* Trigger */
     .exp-trigger {
         display: flex;
         align-items: center;
@@ -410,18 +412,22 @@ const isCurrent =
         border-top: 1px solid rgba(from var(--border_secondary) r g b / 0.3);
         background: transparent;
     }
+
     .exp-trigger-text::before {
         content: attr(data-view);
     }
+
     .exp-toggle:checked ~ .exp-trigger .exp-trigger-text::before {
         content: attr(data-hide);
         color: var(--primary_accent);
     }
+
     .exp-trigger-line {
         flex: 1;
         height: 1px;
         background: rgba(from var(--border_secondary) r g b / 0.18);
     }
+
     .exp-trigger-icon {
         display: inline-block;
         width: 20px;
@@ -434,13 +440,13 @@ const isCurrent =
         place-items: center;
         transition: transform 0.18s ease;
     }
+
     .exp-toggle:checked ~ .exp-trigger .exp-trigger-icon {
         transform: rotate(45deg);
         background: rgba(from var(--primary_accent) r g b / 0.12);
         color: var(--primary_accent);
     }
 
-    /* Responsive */
     @media (width < 768px) {
         .exp-node {
             grid-template-columns: 1fr;
