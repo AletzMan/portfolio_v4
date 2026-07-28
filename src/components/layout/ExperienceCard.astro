@@ -20,7 +20,7 @@ interface Props {
 }
 
 const { number, total, work } = Astro.props;
-const index = (total - number).toString().padStart(2, "0");
+const seqId = String(total - number + 1).padStart(2, "0");
 const isLast = number === total;
 const normalizedStatus = work.status.trim().toLowerCase();
 const isCurrent =
@@ -34,71 +34,73 @@ const isCurrent =
         { "is-last": isLast },
     ]}
 >
-    <div class="exp-rail">
-        <div class="exp-node-marker" aria-hidden="true">
-            <svg viewBox="0 0 24 24" class="marker-svg" aria-hidden="true">
-                <circle cx="12" cy="12" r="5" class="marker-core"></circle>
-            </svg>
+    <div class:list={["exp-rail", { "is-current": isCurrent }]}>
+        <div class="rail-marker">
+            <span class="marker-dot"></span>
         </div>
-        <span class="exp-index">0{index}</span>
+        <span class="seq-badge">Nº {seqId}</span>
     </div>
 
     <div class="exp-card">
-        <div class="exp-accent"></div>
-
         <header class="exp-header">
-            <div class="exp-dates">
-                <span class="label">PERIOD</span>
-                <span class="value">[ {work.age_start} — {work.age_end} ]</span>
+            <div class="exp-meta">
+                <span class="company-name">{work.company}</span>
+                <span class="meta-sep">/</span>
+                <span class="period-text"
+                    >{work.age_start} — {work.age_end}</span
+                >
             </div>
 
-            <div class="exp-status-chip">
-                <span class="blinking-dot"></span>
-                <span>{work.status}</span>
+            <div class="status-chip">
+                <span class="status-dot"></span>
+                <span class="status-label">{work.status}</span>
             </div>
         </header>
 
         <div class="exp-body">
-            <span class="exp-company">{work.company}</span>
-            <h3 class="exp-role">{work.name}</h3>
-            <p class="exp-text">{work.text}</p>
+            <h3 class="role-title">{work.name}</h3>
+            <p class="role-desc">{work.text}</p>
         </div>
 
         <input type="checkbox" id={`toggle-${work.id}`} class="exp-toggle" />
 
         <div class="exp-drawer" aria-hidden="true">
             <div class="exp-drawer-inner">
-                <div class="exp-group tech-group">
-                    <span class="exp-group-label">TECH_STACK</span>
-                    <div class="exp-tags">
-                        {
-                            work.name_technologies.map((tech) => (
-                                <span class="exp-tag tech">{tech}</span>
-                            ))
-                        }
-                    </div>
-                </div>
+                {
+                    work.name_technologies.length > 0 && (
+                        <div class="skills-block">
+                            <span class="skills-heading">Tech Stack</span>
+                            <div class="technologies">
+                                {work.name_technologies.map((tech) => (
+                                    <span class="tech-tag">{tech}</span>
+                                ))}
+                            </div>
+                        </div>
+                    )
+                }
 
-                <div class="exp-group soft-group">
-                    <span class="exp-group-label">SOFT_SKILLS</span>
-                    <div class="exp-tags">
-                        {
-                            work.softskills.map((skill) => (
-                                <span class="exp-tag soft">{skill}</span>
-                            ))
-                        }
-                    </div>
-                </div>
+                {
+                    work.softskills.length > 0 && (
+                        <div class="skills-block">
+                            <span class="skills-heading">Soft Skills</span>
+                            <div class="technologies">
+                                {work.softskills.map((skill) => (
+                                    <span class="tech-tag soft">{skill}</span>
+                                ))}
+                            </div>
+                        </div>
+                    )
+                }
             </div>
         </div>
 
-        <label for={`toggle-${work.id}`} class="exp-trigger" aria-hidden="true">
+        <label for={`toggle-${work.id}`} class="exp-trigger">
             <span
                 class="exp-trigger-text"
                 data-view={work.viewSkills}
                 data-hide={work.hideSkills}></span>
-            <div class="exp-trigger-line" aria-hidden="true"></div>
-            <span class="exp-trigger-icon" aria-hidden="true">+</span>
+            <div class="exp-trigger-line"></div>
+            <span class="exp-trigger-icon">+</span>
         </label>
     </div>
 </article>
@@ -107,11 +109,12 @@ const isCurrent =
     .exp-node {
         position: relative;
         display: grid;
-        grid-template-columns: 64px 1fr;
-        gap: 1rem;
-        padding-bottom: 2rem;
+        grid-template-columns: 80px 1fr;
+        gap: 1.5rem;
+        padding-bottom: 2.5rem;
         align-items: start;
     }
+
     .exp-node.is-last {
         padding-bottom: 0;
     }
@@ -122,194 +125,213 @@ const isCurrent =
         flex-direction: column;
         align-items: center;
         padding-top: 0.2rem;
-        width: 64px;
         height: 100%;
         z-index: 3;
-
-        &::before {
-            position: absolute;
-            top: 15px;
-            left: 50%;
-            content: "";
-            height: 115%;
-            border-left: 1px dashed
-                rgba(from var(--border_secondary) r g b / 0.9);
-        }
-
-        &::after {
-            position: absolute;
-            top: 15px;
-            left: 50%;
-            content: "";
-            width: 3rem;
-            border-top: 1px dashed
-                rgba(from var(--border_secondary) r g b / 0.9);
-        }
     }
 
-    .exp-node-marker {
-        margin-top: 2px;
-        z-index: 4;
-        width: 22px;
-        height: 22px;
+    .exp-rail::before {
+        content: "";
+        position: absolute;
+        top: 24px;
+        left: 50%;
+        transform: translateX(-50%);
+        height: calc(100% + 2.5rem);
+        border-left: 1px dashed rgb(from var(--border_secondary) r g b / 0.8);
+        z-index: 1;
+    }
+
+    .exp-rail::after {
+        content: "";
+        position: absolute;
+        top: 12px;
+        left: 50%;
+        width: calc(50% + 1.5rem);
+        border-top: 1px dashed rgb(from var(--border_secondary) r g b / 0.8);
+        z-index: 1;
+        pointer-events: none;
+    }
+
+    .exp-rail.is-current::after {
+        border-color: rgb(from var(--primary_accent) r g b / 0.6);
+    }
+
+    .exp-node.is-last .exp-rail::before {
+        height: 100%;
+    }
+
+    .rail-marker {
+        position: relative;
+        width: 20px;
+        height: 20px;
         display: flex;
         align-items: center;
         justify-content: center;
-        margin-bottom: 4px;
+        background-color: var(--surface_base);
+        border: 1px solid rgb(from var(--border_secondary) r g b / 0.8);
+        border-radius: 50%;
+        z-index: 2;
+        transition: border-color 0.3s ease;
     }
 
-    .marker-svg {
-        width: 22px;
-        height: 22px;
-        display: block;
+    .marker-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background-color: var(--text_dim);
+        transition:
+            background-color 0.3s ease,
+            transform 0.3s ease;
     }
 
-    .marker-core {
-        fill: rgba(from var(--primary_accent) r g b / 0.95);
-        stroke: rgba(from var(--border_secondary) r g b / 0.22);
-        stroke-width: 1;
+    .exp-node.is-current .rail-marker {
+        border-color: rgb(from var(--primary_accent) r g b / 0.6);
+        box-shadow: 0 0 10px rgb(from var(--primary_accent) r g b / 0.25);
     }
 
-    .exp-node:not(.is-current) .marker-core {
-        fill: var(--text_dim);
-        stroke: rgba(from var(--border_secondary) r g b / 0.5);
+    .exp-node.is-current .marker-dot {
+        background-color: var(--primary_accent);
+        transform: scale(1.2);
+        animation: pulseDot 2.5s infinite ease-in-out;
     }
 
-    .exp-node.is-current .marker-core {
-        fill: var(--primary_accent);
-        stroke: rgba(from var(--primary_accent) r g b / 0.32);
-        animation: subtle-pulse 1.6s infinite;
-    }
-
-    @keyframes subtle-pulse {
-        0% {
-            transform: scale(1);
-            filter: drop-shadow(0 0 0 rgba(0, 0, 0, 0));
-        }
-        50% {
-            transform: scale(1.03);
-            filter: drop-shadow(
-                0 0 6px rgba(from var(--primary_accent) r g b / 0.1)
-            );
-        }
+    @keyframes pulseDot {
+        0%,
         100% {
             transform: scale(1);
-            filter: drop-shadow(0 0 0 rgba(0, 0, 0, 0));
+            opacity: 1;
+        }
+        50% {
+            transform: scale(1.4);
+            opacity: 0.6;
         }
     }
 
-    .exp-index {
+    .seq-badge {
         font-family: var(--font-text);
-        font-size: 0.78rem;
-        color: var(--text_color);
-        background: rgba(from var(--primary_accent) r g b / 0.96);
-        padding: 0.28rem 0.36rem 0.2rem 0.36rem;
-        border-radius: 4px;
-        margin-top: 6px;
-        width: 44px;
-        text-align: center;
-        font-weight: 700;
-        text-shadow: 0 0 3px #00000080;
-        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
-        z-index: 3;
+        font-size: 0.65rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        color: var(--text_dim);
+        background-color: rgb(from var(--surface_base) r g b / 0.95);
+        padding: 0.2rem 0.45rem;
+        border: 1px solid rgb(from var(--border_secondary) r g b / 0.6);
+        margin-top: 0.5rem;
+        z-index: 2;
+        text-transform: uppercase;
+        transition:
+            color 0.3s ease,
+            border-color 0.3s ease;
     }
 
-    .exp-node:not(.is-current) .exp-index {
-        color: var(--text_dim);
-        background: rgba(from var(--surface_container) r g b / 0.85);
-        border: 1px solid rgba(from var(--border_secondary) r g b / 0.65);
-        box-shadow: none;
-        text-shadow: none;
+    .exp-node.is-current .seq-badge {
+        color: var(--primary_accent);
+        border-color: rgb(from var(--primary_accent) r g b / 0.4);
     }
 
     .exp-card {
         position: relative;
-        background-color: rgba(from var(--surface_container) r g b / 0.24);
-        backdrop-filter: blur(1px);
-        border: 1px solid rgba(from var(--border_secondary) r g b / 0.5);
+        display: flex;
+        flex-direction: column;
+        background-color: rgb(from var(--surface_base) r g b / 0.9);
+        border: 1px solid rgb(from var(--border_secondary) r g b / 0.65);
         border-radius: 2px;
-        overflow: visible;
         transition:
-            border-color 0.25s ease,
-            background-color 0.25s ease;
+            border-color 0.35s ease,
+            box-shadow 0.35s ease;
+    }
+
+    .exp-node:hover .exp-card {
+        border-color: rgb(from var(--primary_accent) r g b / 0.4);
+        box-shadow: 0 8px 24px -10px rgb(0 0 0 / 0.5);
     }
 
     .exp-node.is-current .exp-card {
-        background-color: rgba(from var(--surface_container) r g b / 0.34);
-        box-shadow: inset 1px 0 rgba(from var(--primary_accent) r g b / 0.42);
-    }
-
-    .exp-card .exp-accent {
-        position: absolute;
-        left: 0;
-        right: 0;
-        top: 0;
-        height: 3px;
-        background: rgba(from var(--primary_accent) r g b / 0.95);
-        border-top-left-radius: 2px;
-        border-top-right-radius: 2px;
-        opacity: 0;
-        transition: opacity 0.18s ease;
-    }
-
-    .exp-node.is-current .exp-card .exp-accent {
-        opacity: 1;
+        border-color: rgb(from var(--primary_accent) r g b / 0.35);
     }
 
     .exp-header {
         display: flex;
-        justify-content: space-between;
-        background-color: rgba(from var(--surface_container) r g b / 0.1);
-        margin: 0 0 0 1px;
-        background-size: 3px 3px;
-        background-image: repeating-linear-gradient(
-            0deg,
-            rgba(from var(--border_secondary) r g b / 0.45),
-            rgba(from var(--border_secondary) r g b / 0.45) 1px,
-            var(--surface_container) 1px,
-            var(--surface_container)
-        );
         align-items: center;
+        justify-content: space-between;
+        padding: 0.75rem 1.15rem;
         font-family: var(--font-text);
-        font-size: 0.75rem;
-        color: var(--text_dim);
+        font-size: 0.65rem;
         text-transform: uppercase;
-        letter-spacing: 0.12em;
-        padding: 0.9rem 1.1rem;
-        border-bottom: 1px solid rgba(from var(--border_secondary) r g b / 0.28);
+        letter-spacing: 0.1em;
+        border-bottom: 1px dashed rgb(from var(--border_secondary) r g b / 0.7);
     }
 
-    .exp-node.is-current .exp-status-chip {
+    .exp-meta {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .company-name {
         color: var(--primary_accent);
-        font-weight: 700;
-        letter-spacing: 0.18em;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+    }
+
+    .meta-sep {
+        color: var(--text_dim);
+        opacity: 0.4;
+    }
+
+    .period-text {
+        color: var(--text_color);
+        font-weight: 400;
+    }
+
+    .status-chip {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        color: var(--text_dim);
+    }
+
+    .status-dot {
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background-color: var(--text_dim);
+    }
+
+    .exp-node.is-current .status-dot {
+        background-color: var(--primary_accent);
+    }
+
+    .exp-node.is-current .status-chip {
+        color: var(--primary_accent);
+        font-weight: 500;
     }
 
     .exp-body {
-        padding: 1rem 1.1rem;
+        padding: 1.15rem 1.15rem 0.85rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
     }
 
-    .exp-company {
-        font-family: var(--font-text);
-        font-size: 0.72rem;
-        color: var(--primary_accent);
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-        margin-bottom: 0.4rem;
-    }
-
-    .exp-role {
+    .role-title {
         font-family: var(--font-title);
-        font-size: 1.36rem;
-        font-weight: 600;
-        line-height: 1.16;
+        font-size: 1.3rem;
+        font-weight: 500;
+        line-height: 1.25;
         color: var(--text_color);
-        margin: 0 0 0.6rem 0;
+        letter-spacing: -0.015em;
+        margin: 0;
+        transition: color 0.3s ease;
     }
 
-    .exp-text {
-        font-size: 0.98rem;
-        line-height: 1.6;
+    .exp-node:hover .role-title {
+        color: var(--primary_accent);
+    }
+
+    .role-desc {
+        font-family: var(--font-read);
+        font-size: 0.88rem;
+        line-height: 1.65;
         color: var(--text_dim);
         margin: 0;
     }
@@ -322,95 +344,102 @@ const isCurrent =
         max-height: 0;
         overflow: hidden;
         transition:
-            max-height 0.42s cubic-bezier(0.22, 1, 0.36, 1),
-            opacity 0.28s ease,
-            transform 0.28s ease;
+            max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+            opacity 0.3s ease;
         opacity: 0;
-        transform: translateY(-4px);
-        background: rgba(from var(--surface_container) r g b / 0.5);
-        border-top-left-radius: 0;
-        border-top-right-radius: 0;
-        margin-left: 1px;
     }
 
     .exp-toggle:checked ~ .exp-drawer {
-        max-height: 520px;
+        max-height: 450px;
         opacity: 1;
-        transform: translateY(0);
     }
 
     .exp-drawer-inner {
-        padding: 1rem;
-        border-top: 1px solid rgba(from var(--border_secondary) r g b / 0.28);
+        padding: 0.9rem 1.15rem 1.15rem;
+        border-top: 1px dashed rgb(from var(--border_secondary) r g b / 0.6);
         display: flex;
         flex-direction: column;
-        gap: 0.85rem;
+        gap: 1rem;
     }
 
-    .exp-group {
+    .skills-block {
         display: flex;
         flex-direction: column;
         gap: 0.5rem;
     }
 
-    .exp-group-label {
-        color: var(--text_dim);
-        padding: 0.1rem 0;
-        width: max-content;
+    .skills-heading {
         font-family: var(--font-text);
-        font-size: 0.65rem;
-        font-weight: 700;
-        letter-spacing: 0.16em;
+        font-size: 0.6rem;
+        font-weight: 600;
+        letter-spacing: 0.12em;
         text-transform: uppercase;
+        color: var(--text_dim);
     }
 
-    .tech-group .exp-group-label {
-        color: var(--primary_accent);
-    }
-
-    .soft-group .exp-group-label {
-        color: rgba(from var(--text_color) r g b / 0.58);
-    }
-
-    .exp-tags {
+    .technologies {
         display: flex;
         flex-wrap: wrap;
         gap: 0.4rem;
     }
-    .exp-tag {
+
+    .tech-tag {
         display: inline-flex;
         align-items: center;
         font-family: var(--font-text);
-        font-size: 0.74rem;
-        color: rgba(from var(--text_color) r g b / 0.82);
-        background: transparent;
-        padding: 0.24rem 0.48rem;
-        border: 1px solid rgba(from var(--border_secondary) r g b / 0.6);
-        border-radius: 2px;
-    }
-    .exp-tag.tech {
-        color: rgba(from var(--text_color) r g b / 0.9);
-        border-color: rgba(from var(--primary_accent) r g b / 0.45);
+        font-size: 0.65rem;
+        color: var(--text_dim);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        padding: 0.35rem 0.6rem;
+        border: 1px solid rgb(from var(--border_secondary) r g b / 0.4);
+        transition: all 0.2s ease;
     }
 
-    .exp-tag.soft {
-        color: rgba(from var(--text_color) r g b / 0.68);
-        border-color: rgba(from var(--border_secondary) r g b / 0.7);
+    .tech-tag::before {
+        content: "";
+        display: inline-block;
+        width: 3px;
+        height: 3px;
+        background: var(--text_dim);
+        margin-right: 6px;
+        opacity: 0.5;
+        transition: background 0.2s ease;
+    }
+
+    .tech-tag:hover {
+        color: var(--text_color);
+        border-color: rgb(from var(--primary_accent) r g b / 0.6);
+        background: rgb(from var(--primary_accent) r g b / 0.05);
+    }
+
+    .tech-tag:hover::before {
+        background: var(--primary_accent);
+        opacity: 1;
+    }
+
+    .tech-tag.soft {
+        opacity: 0.85;
     }
 
     .exp-trigger {
         display: flex;
         align-items: center;
         gap: 0.85rem;
-        padding: 0.72rem 1.1rem;
+        padding: 0.7rem 1.15rem;
         cursor: pointer;
         font-family: var(--font-text);
-        font-size: 0.7rem;
+        font-size: 0.65rem;
         color: var(--text_dim);
         text-transform: uppercase;
-        letter-spacing: 0.09em;
-        border-top: 1px solid rgba(from var(--border_secondary) r g b / 0.3);
-        background: transparent;
+        letter-spacing: 0.1em;
+        border-top: 1px solid rgb(from var(--border_secondary) r g b / 0.4);
+        background: rgb(from var(--surface_base) r g b / 0.3);
+        transition: color 0.2s ease;
+    }
+
+    .exp-trigger:hover {
+        color: var(--text_color);
     }
 
     .exp-trigger-text::before {
@@ -425,38 +454,34 @@ const isCurrent =
     .exp-trigger-line {
         flex: 1;
         height: 1px;
-        background: rgba(from var(--border_secondary) r g b / 0.18);
+        background: rgb(from var(--border_secondary) r g b / 0.4);
     }
 
     .exp-trigger-icon {
-        display: inline-block;
-        width: 20px;
-        height: 20px;
-        border-radius: 3px;
-        background: rgba(from var(--surface_primary) r g b / 0.64);
-        color: var(--text_color);
-        font-weight: 700;
         display: grid;
         place-items: center;
-        transition: transform 0.18s ease;
+        width: 18px;
+        height: 18px;
+        font-weight: 600;
+        font-size: 0.85rem;
+        color: var(--text_dim);
+        transition:
+            transform 0.25s ease,
+            color 0.25s ease;
     }
 
     .exp-toggle:checked ~ .exp-trigger .exp-trigger-icon {
         transform: rotate(45deg);
-        background: rgba(from var(--primary_accent) r g b / 0.12);
         color: var(--primary_accent);
     }
 
     @media (width < 768px) {
         .exp-node {
             grid-template-columns: 1fr;
-            padding-left: 0;
         }
+
         .exp-rail {
             display: none;
-        }
-        .exp-card {
-            border-radius: 4px;
         }
     }
 </style>

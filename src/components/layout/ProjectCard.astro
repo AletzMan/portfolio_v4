@@ -22,238 +22,243 @@ const { number, work } = Astro.props;
 const seqId = String(number + 1).padStart(2, "0");
 ---
 
-<article class="card">
-    <header class="meta">
-        <span class="tag">{seqId}</span>
-        <span class="type">{work.type}</span>
-        <div class="status">
-            <span class="status-dot"></span>
-            {work.status}
+<article class="project-card">
+    <div class="card-inner">
+        <!-- Frame header: Magazine / Publication feel -->
+        <header class="card-header">
+            <div class="header-main">
+                <span class="issue-num">Nº {seqId}</span>
+                <span class="divider">/</span>
+                <span class="category">{work.type}</span>
+            </div>
+            <div class="status-badge" data-status={work.status}>
+                <span class="status-indicator"></span>
+                <span class="status-label">{work.status}</span>
+            </div>
+        </header>
+
+        <!-- Image Container with Frame & subtle reveal -->
+        <div class="media-frame">
+            <div class="image-box">
+                <img
+                    src={work.image}
+                    alt={`Proyecto ${work.name}`}
+                    loading="lazy"
+                />
+            </div>
         </div>
-    </header>
 
-    <div class="image-wrapper">
-        <img src={work.image} alt={`Proyecto ${work.name}`} loading="lazy" />
-    </div>
+        <!-- Editorial Content Block -->
+        <div class="card-body">
+            <h3 class="project-title">{work.name}</h3>
 
-    <div class="content">
-        <h3 class="title">{work.name}</h3>
-        <p class="description">{work.description[0]}</p>
+            <p class="project-description">{work.description[0]}</p>
 
-        <div class="tech">
+            <div class="technologies">
+                {
+                    work.technologies_names.map((tech) => (
+                        <span class="tech-tag">{tech}</span>
+                    ))
+                }
+            </div>
+        </div>
+
+        <!-- Sleek Footer Actions -->
+        <footer class="card-footer">
+            <Button
+                component="link"
+                variant="solid"
+                href={work.demo.link}
+                title={work.demo.title}
+            >
+                <Play size={13} />
+                <span>{work.demo.text}</span>
+            </Button>
+
             {
-                work.technologies_names.map((tech) => (
-                    <span class="tech-tag">{tech}</span>
-                ))
+                work.code && (
+                    <Button
+                        component="link"
+                        variant="basic"
+                        href={work.code.link}
+                        title={work.code.title}
+                    >
+                        <Code size={13} />
+                        <span>{work.code.text}</span>
+                    </Button>
+                )
             }
-        </div>
+        </footer>
     </div>
-
-    <footer class="actions">
-        <Button
-            component="link"
-            variant="solid"
-            href={work.demo.link}
-            title={work.demo.title}
-        >
-            <Play size={12} />
-            <span>{work.demo.text}</span>
-        </Button>
-
-        {
-            work.code && (
-                <Button
-                    component="link"
-                    variant="basic"
-                    href={work.code.link}
-                    title={work.code.title}
-                >
-                    <Code size={12} />
-                    <span>{work.code.text}</span>
-                </Button>
-            )
-        }
-    </footer>
 </article>
 
 <style>
-    .card {
+    .project-card {
         position: relative;
-        overflow: hidden;
+        width: 100%;
         display: flex;
         flex-direction: column;
-        max-width: 340px;
-        background-color: var(--surface_container);
-        border: 1px solid rgb(from var(--border_secondary) r g b / 0.35);
-        box-shadow: 0 4px 14px rgb(0 0 0 / 0.06);
+        background-color: rgb(from var(--surface_base) r g b / 0.9);
+        border: 1px solid rgb(from var(--border_secondary) r g b / 0.7);
         transition:
-            border-color 0.25s ease,
-            background-color 0.25s ease,
-            transform 0.25s ease,
-            box-shadow 0.25s ease;
-        isolation: isolate;
-
-        &::before {
-            position: absolute;
-            top: 0;
-            left: 0;
-            content: "";
-            width: 3rem;
-            height: 2px;
-            background-color: var(--primary_accent);
-            opacity: 0.8;
-            transition:
-                width 0.25s ease,
-                opacity 0.25s ease;
-            z-index: 2;
-        }
+            border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+            box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    .card:hover {
-        border-color: rgb(from var(--primary_accent) r g b / 0.35);
-        background-color: var(--surface_base);
-        transform: translateY(-3px);
-        box-shadow: 0 8px 20px rgb(0 0 0 / 0.08);
+    .card-inner {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        padding: 1.25rem;
+        gap: 1.1rem;
     }
 
-    .card:hover::before {
-        width: 100%;
-        opacity: 1;
-    }
-
-    .meta,
-    .content,
-    .actions {
-        position: relative;
-        z-index: 1;
-    }
-
-    .meta {
+    /* Magazine Header */
+    .card-header {
         display: flex;
         align-items: center;
-        gap: 0.6rem;
-        padding: 0.65rem 0.8rem;
-        font-family: var(--font-text);
-        font-size: 0.65rem;
-        text-transform: uppercase;
-        letter-spacing: 0.1em;
-        color: var(--text_dim);
-        border-bottom: 1px solid rgb(from var(--border_secondary) r g b / 0.3);
+        justify-content: space-between;
+        padding-bottom: 0.8rem;
+        border-bottom: 1px dashed rgb(from var(--border_secondary) r g b / 0.8);
     }
 
-    .tag {
+    .header-main {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-family: var(--font-text);
+        font-size: 0.65rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+    }
+
+    .issue-num {
         color: var(--primary_accent);
         font-weight: 600;
     }
 
-    .type {
-        color: var(--text_color);
+    .divider {
+        color: var(--text_dim);
+        opacity: 0.4;
     }
 
-    .status {
+    .category {
+        color: var(--text_color);
+        font-weight: 400;
+        letter-spacing: 0.1em;
+    }
+
+    .status-badge {
         display: flex;
         align-items: center;
         gap: 0.4rem;
-        margin-left: auto;
-        padding-left: 0.6rem;
-        border-left: 1px solid rgb(from var(--border_secondary) r g b / 0.4);
+        font-family: var(--font-text);
+        font-size: 0.6rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--text_dim);
     }
 
-    .status-dot {
+    .status-indicator {
         width: 4px;
         height: 4px;
-        flex-shrink: 0;
         border-radius: 50%;
-        background-color: var(--secondary_glow);
+        background-color: var(--primary_accent);
     }
 
-    .image-wrapper {
-        aspect-ratio: 16 / 10;
-        background-color: var(--surface_base);
-        border-bottom: 1px solid rgb(from var(--border_secondary) r g b / 0.4);
-        padding: 0.7rem;
+    /* Media Frame */
+    .media-frame {
+        position: relative;
+        width: 100%;
         overflow: hidden;
+        border: 1px solid rgb(from var(--border_secondary) r g b / 0.5);
     }
 
-    .image-wrapper img {
+    .image-box {
+        position: relative;
+        aspect-ratio: 16 / 9.5;
+        overflow: hidden;
+        background-color: var(--surface_container);
+    }
+
+    .image-box img {
         width: 100%;
         height: 100%;
         object-fit: cover;
+        object-position: top;
         display: block;
-        border-radius: 0;
-        filter: grayscale(0.55) contrast(1.05) saturate(0.95);
-        transform: scale(1.01);
+        filter: grayscale(0.5) contrast(1.05) brightness(0.95);
         transition:
-            filter 0.45s ease,
-            transform 0.45s ease;
+            filter 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+            transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    .card:hover .image-wrapper img {
-        filter: grayscale(0) contrast(1.08) saturate(1.02);
-        transform: scale(1.04);
+    /* Minimalist Elegant Hover on Card */
+    .project-card:hover {
+        border-color: rgb(from var(--primary_accent) r g b / 0.5);
+        box-shadow: 0 10px 30px -12px rgb(0 0 0 / 0.6);
     }
 
-    .content {
+    .project-card:hover .image-box img {
+        filter: grayscale(0) contrast(1.02) brightness(1);
+        transform: scale(1.02);
+    }
+
+    /* Body */
+    .card-body {
         display: flex;
         flex-direction: column;
-        gap: 0.65rem;
-        padding: 1rem 1rem 0.75rem;
+        gap: 0.75rem;
         flex-grow: 1;
     }
 
-    .title {
+    .project-title {
         font-family: var(--font-title);
-        font-size: 1.15rem;
+        font-size: 1.3rem;
         font-weight: 500;
-        line-height: 1.2;
+        line-height: 1.25;
         color: var(--text_color);
+        letter-spacing: -0.02em;
         margin: 0;
-        letter-spacing: -0.01em;
         transition: color 0.3s ease;
     }
 
-    .card:hover .title {
+    .project-card:hover .project-title {
         color: var(--primary_accent);
     }
 
-    .description {
+    .project-description {
         font-family: var(--font-read);
         font-size: 0.85rem;
-        line-height: 1.6;
+        line-height: 1.65;
         color: var(--text_dim);
         margin: 0;
         display: -webkit-box;
-        -webkit-line-clamp: 2;
+        -webkit-line-clamp: 3;
         -webkit-box-orient: vertical;
         overflow: hidden;
     }
 
-    .tech {
+    /* Tech Stack matching WorkCard */
+    .technologies {
         display: flex;
         flex-wrap: wrap;
         gap: 0.4rem;
         margin-top: auto;
+        padding-top: 0.5rem;
     }
 
     .tech-tag {
         display: inline-flex;
         align-items: center;
         font-family: var(--font-text);
-        font-size: 0.58rem;
+        font-size: 0.65rem;
         color: var(--text_dim);
         text-transform: uppercase;
         letter-spacing: 0.05em;
-        padding: 0.28rem 0.5rem;
+        padding: 0.35rem 0.6rem;
         border: 1px solid rgb(from var(--border_secondary) r g b / 0.4);
-        background-color: rgb(from var(--surface_base) r g b / 0.6);
-        transition:
-            border-color 0.3s ease,
-            color 0.3s ease;
-    }
-
-    .card:hover .tech-tag {
-        border-color: rgb(from var(--primary_accent) r g b / 0.35);
-        color: var(--text_color);
+        transition: all 0.2s ease;
     }
 
     .tech-tag::before {
@@ -262,22 +267,39 @@ const seqId = String(number + 1).padStart(2, "0");
         width: 3px;
         height: 3px;
         background: var(--text_dim);
-        margin-right: 5px;
+        margin-right: 6px;
         opacity: 0.5;
+        transition: background 0.2s ease;
     }
 
-    .actions {
+    .tech-tag:hover {
+        color: var(--text_color);
+        border-color: rgb(from var(--primary_accent) r g b / 0.6);
+        background: rgb(from var(--primary_accent) r g b / 0.05);
+    }
+
+    .tech-tag:hover::before {
+        background: var(--primary_accent);
+        opacity: 1;
+    }
+
+    /* Footer Buttons */
+    .card-footer {
         display: flex;
-        gap: 0.7rem;
-        padding: 0.8rem 0.8rem 0.9rem;
-        border-top: 1px solid rgb(from var(--border_secondary) r g b / 0.3);
+        gap: 0.6rem;
+        padding-top: 0.5rem;
+        border-top: 1px solid rgb(from var(--border_secondary) r g b / 0.5);
     }
 
-    .actions :global(a),
-    .actions :global(button) {
+    .card-footer :global(a),
+    .card-footer :global(button) {
         flex: 1;
-        height: 2.1rem;
+        height: 2.15rem;
         justify-content: center;
         border-radius: 0 !important;
+        font-family: var(--font-text);
+        font-size: 0.68rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
     }
 </style>
