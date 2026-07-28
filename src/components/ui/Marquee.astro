@@ -18,18 +18,27 @@ const { speed = "15s" } = Astro.props;
 
 <style>
     .marquee {
+        position: relative;
         overflow: hidden;
         mask-image: linear-gradient(
             to right,
             transparent,
-            black 8%,
-            black 92%,
+            black 10%,
+            black 90%,
             transparent
         );
-        border-top: 1px solid rgb(from var(--border_secondary) r g b / 0.55);
-        border-bottom: 1px solid rgb(from var(--border_secondary) r g b / 0.55);
-        background: rgb(from var(--surface_container) r g b / 0.28);
-        padding: 0.8rem 0;
+        border-top: 1px dashed rgb(from var(--border_secondary) r g b / 0.7);
+        border-bottom: 1px dashed rgb(from var(--border_secondary) r g b / 0.7);
+        background-color: rgb(from var(--surface_base) r g b / 0.7);
+        background-size: 10px 10px;
+        background-image: repeating-linear-gradient(
+            45deg,
+            rgb(from var(--border_secondary) r g b / 0.15) 0,
+            rgb(from var(--border_secondary) r g b / 0.15) 1px,
+            transparent 0,
+            transparent 50%
+        );
+        padding: 0.85rem 0;
     }
 
     .track {
@@ -45,10 +54,9 @@ const { speed = "15s" } = Astro.props;
     .group {
         display: flex;
         flex-shrink: 0;
-        gap: 1.25rem;
-        margin-left: 1.25rem;
-
-        /* importante */
+        align-items: center;
+        gap: 1.5rem;
+        margin-left: 1.5rem;
         min-width: max-content;
     }
 
@@ -62,3 +70,4 @@ const { speed = "15s" } = Astro.props;
         }
     }
 </style>
+

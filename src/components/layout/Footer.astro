@@ -1,4 +1,6 @@
 ---
+import Logo from "@Components/icons/Logo.astro";
+import { ArrowUp } from "@lucide/astro";
 import { getI18n } from "@i18n/index";
 
 const { currentLocale } = Astro;
@@ -12,7 +14,7 @@ const homeId = i18n.navigationMenu.home.text.toLowerCase();
 
     <div class="footer-main">
         <a href={`#${homeId}`} class="footer-brand" aria-label="Back to home">
-            <span class="brand-mark">&lambda;</span>
+            <Logo width={32} height={32} />
             <span>Alejandro.dev</span>
         </a>
 
@@ -26,9 +28,10 @@ const homeId = i18n.navigationMenu.home.text.toLowerCase();
             }
         </nav>
 
-        <a href={`#${homeId}`} class="back-to-top"
-            >TOP <span aria-hidden="true">^</span></a
-        >
+        <a href={`#${homeId}`} class="back-to-top" title="Volver arriba"
+            ><span>TOP</span>
+            <ArrowUp size={14} class="top-icon" />
+        </a>
     </div>
 
     <div class="footer-meta">
@@ -66,17 +69,14 @@ const homeId = i18n.navigationMenu.home.text.toLowerCase();
         gap: 0.5rem;
         color: var(--text_color);
         font-family: var(--font-title);
-        font-size: 0.9rem;
+        font-size: 0.95rem;
         font-weight: 600;
         text-decoration: none;
         white-space: nowrap;
-    }
 
-    .brand-mark {
-        color: var(--primary_accent);
-        font-family: var(--font-text);
-        font-size: 1rem;
-        font-weight: 700;
+        & :global(svg) {
+            color: var(--primary_accent);
+        }
     }
 
     .footer-nav {
@@ -110,12 +110,31 @@ const homeId = i18n.navigationMenu.home.text.toLowerCase();
     }
 
     .back-to-top {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.35rem 0.65rem;
+        border: 1px solid rgb(from var(--border_secondary) r g b / 0.6);
+        background-color: rgb(from var(--surface_base) r g b / 0.6);
         white-space: nowrap;
+        transition:
+            border-color 0.25s ease,
+            color 0.25s ease,
+            background-color 0.25s ease;
     }
 
-    .back-to-top span {
+    .back-to-top:hover {
+        border-color: rgb(from var(--primary_accent) r g b / 0.5);
+        background-color: rgb(from var(--primary_accent) r g b / 0.08);
+    }
+
+    .back-to-top :global(.top-icon) {
         color: var(--primary_accent);
-        font-size: 0.8rem;
+        transition: transform 0.25s ease;
+    }
+
+    .back-to-top:hover :global(.top-icon) {
+        transform: translateY(-2px);
     }
 
     .footer-meta {
@@ -146,3 +165,4 @@ const homeId = i18n.navigationMenu.home.text.toLowerCase();
         }
     }
 </style>
+
