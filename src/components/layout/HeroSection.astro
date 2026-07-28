@@ -96,7 +96,7 @@ const technologies = [
                 technologies.map((tech) => (
                     <div class="tech-item">
                         <span class="tech-name">{tech.name}</span>
-                        <span class="separator">/</span>
+                        <span class="separator">•</span>
                     </div>
                 ))
             }
@@ -106,7 +106,6 @@ const technologies = [
 </section>
 
 <script>
-    // Subtle cursor-tilt on the portrait — progressive enhancement only.
     const stage = document.querySelector(".hero-stage") as HTMLDivElement;
     const figure = document.querySelector(".portrait-figure") as HTMLDivElement;
     const prefersReducedMotion = window.matchMedia(
@@ -229,7 +228,6 @@ const technologies = [
         }
     }
 
-    /* entrance motion */
     @keyframes rise {
         from {
             opacity: 0;
@@ -444,7 +442,7 @@ const technologies = [
     .marquee-wrapper {
         position: relative;
         z-index: 2;
-        padding: 1.25rem 0;
+        padding: 1rem 0;
     }
 
     .fade-edge {
@@ -476,28 +474,28 @@ const technologies = [
 
     .tech-item {
         display: flex;
-        align-items: baseline;
-        gap: 0.6rem;
+        align-items: center;
+        gap: 0.5rem;
+        font-family: var(--font-text);
+        font-size: 0.72rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
     }
 
     .tech-name {
         color: var(--text_dim);
-        font-family: var(--font-text);
-        font-size: 0.78rem;
         font-weight: 500;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        transition: color 0.2s ease;
+        transition: color 0.25s ease;
     }
 
     .tech-item:hover .tech-name {
-        color: var(--text_color);
+        color: var(--primary_accent);
     }
 
     .separator {
-        color: var(--primary_accent);
-        opacity: 0.6;
-        margin: 0 1rem;
-        font-weight: 300;
+        color: rgb(from var(--primary_accent) r g b / 0.5);
+        font-size: 0.6rem;
+        margin-left: 0.75rem;
+        user-select: none;
     }
 </style>
