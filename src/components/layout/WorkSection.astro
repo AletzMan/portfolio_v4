@@ -25,6 +25,11 @@ const i18n = getI18n({ currentLocale });
         display: flex;
         flex-direction: column;
         padding: 1rem;
-        gap: 10rem;
+        gap: 15rem;
+
+        @media (max-width: 768px) {
+            padding: 0;
+            gap: 10rem;
+        }
     }
 </style>
