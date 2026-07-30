@@ -47,7 +47,7 @@
         "exploreLink": "Explora mi trabajo",
         "connectLink": "conectemos!",
         "description": [
-            "Experiencia en soluciones tecnológicas, desde aplicaciones multiplataforma hasta automatización de procesos. Siempre busco crear proyectos innovadores y eficientes.",
+            "Disfruto transformar procesos complejos en herramientas simples de utilizar. Mi experiencia en electrónica, automatización y desarrollo web me permite comprender un problema desde el hardware hasta el software, diseñando soluciones completas enfocadas en eficiencia, mantenimiento y escalabilidad.",
             "¡Explora mi trabajo y conectemos!"
         ]
     },
@@ -55,14 +55,37 @@
         "title": "Trabajos",
         "works": [
             {
-                "name": "Gestión de Inventarios y Compras",
+                "name": "Gestión de Inventario y Compras",
                 "description": [
-                    "Aplicación web que permitió una modernización de los procesos empresariales al reemplazar el uso de Excel.",
-                    "Cuenta con gestión de inventarios, con un sistema de requisiciones y órdenes de compra con roles y autorizaciones personalizables, lo que permite una fácil autorización y visualización desde cualquier lugar.",
-                    "Mejorando significativamente la eficiencia y la transparencia en los procesos de adquisición de la empresa."
+                    "Aplicación web diseñada para modernizar los flujos de trabajo de adquisición empresarial, reemplazando completamente el seguimiento manual en hojas de cálculo de Excel.",
+                    "Ofrece un ecosistema integral de gestión de inventarios con sistema de permisos basados en roles, flujos de aprobación de requisiciones y generación automatizada de órdenes de compra.",
+                    "Mejora drásticamente la eficiencia operacional, la auditabilidad y la visibilidad del inventario en tiempo real entre departamentos."
                 ],
                 "type": "web",
                 "status": "DEPLOYED",
+                "role": "Desarrollador Full Stack",
+                "client": "Cadena de Suministro Empresarial",
+                "duration": "4 meses",
+                "github": "https://github.com/AletzMan/inventory_system",
+                "challenge": "La organización dependía de archivos de Excel fragmentados y sin validación en múltiples departamentos para gestionar compras y stock. Esto generaba silos de información, lentitud en los ciclos de aprobación, falta de trazabilidad en auditorías y frecuentes errores por falta de stock.",
+                "solution": "Se diseñó e implementó una aplicación web Full Stack utilizando Next.js para la representación en el servidor y rutas de API, respaldada por una base de datos relacional MySQL. Se implementó un sistema de autorización granular basado en roles (RBAC) para gestionar aprobaciones multinivel, transiciones de estado automáticas y ajustes de inventario en tiempo real.",
+                "architecture": [
+                    "Arquitectura en Next.js combinando Server-Side Rendering (SSR) y rutas de API internas para la comunicación segura con el backend.",
+                    "Diseño relacional en MySQL normalizado con integridad transaccional (ACID) durante actualizaciones de stock.",
+                    "Middleware de RBAC personalizado para garantizar la autorización estricta por roles (Requisitor, Gerente de Área, Administrador de Compras).",
+                    "Sistema de diseño modular con SASS para tablas de datos responsivas, badges de estado y dashboards de gestión."
+                ],
+                "key_features": [
+                    "Flujo multinivel de requisiciones y órdenes de compra con reglas de autorización específicas según el rol.",
+                    "Seguimiento de inventario en tiempo real con ajuste dinámico de stock y alertas de umbrales mínimos.",
+                    "Registro integral de auditoría (logs) que rastrea cambios de estado, marcas de tiempo y usuarios autorizadores.",
+                    "Panel centralizado de reportes con generación de órdenes de compra para proveedores."
+                ],
+                "results": [
+                    "Eliminó el rastreo manual en Excel, centralizando las operaciones de compra en una única fuente de verdad.",
+                    "Aceleró los tiempos de autorización de requisiciones entre los gerentes de departamento hasta en un 70%.",
+                    "Agilizó los registros de auditoría y la transparencia del inventario para la dirección de la empresa."
+                ],
                 "image": "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_3.webp",
                 "slides": [
                     "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_1.webp",
@@ -99,30 +122,49 @@
                     "mysql"
                 ],
                 "technologies_names": [
-                    "Next",
+                    "Next.js",
                     "TypeScript",
                     "SASS",
                     "MySQL"
                 ],
-                "demo": {
-                    "text": "Demo",
-                    "title": "Accede a la demo del proyecto",
-                    "link": ""
-                },
-                "code": {
-                    "text": "Codigo",
-                    "title": "",
-                    "link": ""
+                "case_study": {
+                    "text": "Ver mi trabajo",
+                    "title": "Acceder al caso de estudio",
+                    "link": "/es/works/gestion-de-inventario-y-compras"
                 }
             },
             {
-                "name": "Secuenciador de pruebas",
+                "name": "Secuenciador de Pruebas",
                 "description": [
-                    "Es una herramienta utilizada en el campo de la ingeniería electrónica para automatizar y gestionar el proceso de prueba de circuitos y dispositivos electrónicos. Su principal función es ejecutar una serie de pruebas predeterminadas de manera secuencial y sistemática, asegurando que cada componente del dispositivo funcione correctamente bajo diferentes condiciones.",
-                    "Es esencial para asegurar la fiabilidad, calidad y rendimiento de los productos electrónicos, haciendo que el proceso de prueba sea más eficiente y efectivo."
+                    "Software de ingeniería para escritorio desarrollado para automatizar y gestionar pruebas funcionales de calidad en tarjetas de circuitos y dispositivos electrónicos.",
+                    "Ejecuta rutinas de prueba secuenciales y personalizadas de forma sistemática para evaluar voltaje, tolerancias de señal y respuestas digitales en componentes bajo prueba.",
+                    "Garantiza la confiabilidad del producto en la línea de ensamble, estandarizando diagnósticos y registrando la telemetría de ejecución en una base de datos centralizada."
                 ],
                 "type": "desktop",
                 "status": "OPERATIONAL",
+                "role": "Ingeniero de Software y Electrónica",
+                "client": "Manufactura Electrónica",
+                "duration": "6 meses",
+                "github": "https://github.com/AletzMan/Test_Sequencer",
+                "challenge": "Las pruebas funcionales manuales de tarjetas de circuitos impresos (PCBs) consumían demasiado tiempo, eran vulnerables a errores de diagnóstico del operador y carecían de una recolección automatizada y estandarizada de datos para el análisis de calidad en manufactura.",
+                "solution": "Se desarrolló una aplicación de escritorio de alto rendimiento en C# (.NET / WPF) utilizando el patrón MVVM. Se diseñó un motor de secuencias multihilo para controlar los fixtures de prueba mediante protocolos de comunicación de hardware (Serial/USB), validar tolerancias de señales en tiempo real y persistir los registros de aprobación/falla estructurados directamente en la base de datos.",
+                "architecture": [
+                    "Patrón arquitectónico MVVM (Model-View-ViewModel) para una separación limpia entre la interfaz gráfica y la lógica de ejecución del hardware.",
+                    "Motor de ejecución multihilo que permite la ejecución asíncrona de pruebas sin bloquear la respuesta de la interfaz de usuario en WPF.",
+                    "Intérprete de secuencias de prueba personalizado capaz de procesar parámetros por paso, temporizadores de retardo y rangos de tolerancia de señal.",
+                    "Capa de persistencia de base de datos que almacena registros completos de telemetría, marcas de tiempo, IDs de operador y número de serie del dispositivo probado (DUT)."
+                ],
+                "key_features": [
+                    "Motor de ejecución de secuencias de prueba paso a paso configurable con criterios de aprobación/falla dinámicos.",
+                    "Integración con instrumentos de hardware mediante comunicación serial para adquisición de telemetría en tiempo real.",
+                    "Interfaz gráfica en WPF con retroalimentación en tiempo real del progreso del ensayo e indicadores visuales.",
+                    "Registro automático de datos de producción en base de datos para análisis de control de calidad."
+                ],
+                "results": [
+                    "Redujo drásticamente los tiempos de ciclo por unidad probada en la línea de ensamble.",
+                    "Estandarizó los criterios de aprobación/falla, eliminando el sesgo del operador y los errores de diagnóstico.",
+                    "Automatizó el registro de pruebas y el análisis de calidad en una base de datos centralizada."
+                ],
                 "image": "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sequencer/image_1.webp",
                 "slides": [
                     "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sequencer/image_1.webp",
@@ -153,194 +195,14 @@
                 ],
                 "technologies_names": [
                     "C#",
-                    ".NET Framework WMF",
+                    ".NET Framework / WPF",
                     "SQL",
                     "MySQL"
                 ],
-                "demo": {
-                    "text": "Demo",
-                    "title": "Accede a la demo del proyecto",
-                    "link": ""
-                },
-                "code": {
-                    "text": "Codigo",
-                    "title": "",
-                    "link": ""
-                }
-            },
-            {
-                "name": "Gestión de Inventarios y Compras",
-                "description": [
-                    "Aplicación web que permitió una modernización de los procesos empresariales al reemplazar el uso de Excel.",
-                    "Cuenta con gestión de inventarios, con un sistema de requisiciones y órdenes de compra con roles y autorizaciones personalizables, lo que permite una fácil autorización y visualización desde cualquier lugar.",
-                    "Mejorando significativamente la eficiencia y la transparencia en los procesos de adquisición de la empresa."
-                ],
-                "type": "web",
-                "status": "DEPLOYED",
-                "image": "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_3.webp",
-                "slides": [
-                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_1.webp",
-                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_2.webp",
-                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_3.webp",
-                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_4.webp",
-                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_5.webp",
-                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_6.webp",
-                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_7.webp",
-                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_8.webp",
-                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_9.webp",
-                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_10.webp",
-                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_11.webp",
-                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_12.webp",
-                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_13.webp",
-                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_14.webp",
-                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_15.webp",
-                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_16.webp",
-                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_17.webp",
-                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_18.webp",
-                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_19.webp",
-                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_20.webp",
-                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_21.webp",
-                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_22.webp",
-                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_23.webp",
-                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_24.webp",
-                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_25.webp",
-                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_26.webp"
-                ],
-                "technologies": [
-                    "next",
-                    "typescript",
-                    "sass",
-                    "mysql"
-                ],
-                "technologies_names": [
-                    "Next",
-                    "TypeScript",
-                    "SASS",
-                    "MySQL"
-                ],
-                "demo": {
-                    "text": "Demo",
-                    "title": "Accede a la demo del proyecto",
-                    "link": ""
-                },
-                "code": {
-                    "text": "Codigo",
-                    "title": "",
-                    "link": ""
-                }
-            },
-            {
-                "name": "Secuenciador de pruebas",
-                "description": [
-                    "Es una herramienta utilizada en el campo de la ingeniería electrónica para automatizar y gestionar el proceso de prueba de circuitos y dispositivos electrónicos. Su principal función es ejecutar una serie de pruebas predeterminadas de manera secuencial y sistemática, asegurando que cada componente del dispositivo funcione correctamente bajo diferentes condiciones.",
-                    "Es esencial para asegurar la fiabilidad, calidad y rendimiento de los productos electrónicos, haciendo que el proceso de prueba sea más eficiente y efectivo."
-                ],
-                "type": "desktop",
-                "status": "OPERATIONAL",
-                "image": "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sequencer/image_1.webp",
-                "slides": [
-                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sequencer/image_1.webp",
-                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sequencer/image_2.webp",
-                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sequencer/image_3.webp",
-                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sequencer/image_4.webp",
-                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sequencer/image_5.webp",
-                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sequencer/image_6.webp",
-                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sequencer/image_7.webp",
-                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sequencer/image_8.webp",
-                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sequencer/image_9.webp",
-                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sequencer/image_10.webp",
-                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sequencer/image_11.webp",
-                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sequencer/image_12.webp",
-                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sequencer/image_13.webp",
-                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sequencer/image_14.webp",
-                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sequencer/image_15.webp",
-                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sequencer/image_16.webp",
-                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sequencer/image_17.webp",
-                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sequencer/image_18.webp",
-                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sequencer/image_19.webp"
-                ],
-                "technologies": [
-                    "csharp",
-                    "netcore",
-                    "sql",
-                    "mysql"
-                ],
-                "technologies_names": [
-                    "C#",
-                    ".NET Framework WMF",
-                    "SQL",
-                    "MySQL"
-                ],
-                "demo": {
-                    "text": "Demo",
-                    "title": "Accede a la demo del proyecto",
-                    "link": ""
-                },
-                "code": {
-                    "text": "Codigo",
-                    "title": "",
-                    "link": ""
-                }
-            },
-            {
-                "name": "Gestión de Inventarios y Compras",
-                "description": [
-                    "Aplicación web que permitió una modernización de los procesos empresariales al reemplazar el uso de Excel.",
-                    "Cuenta con gestión de inventarios, con un sistema de requisiciones y órdenes de compra con roles y autorizaciones personalizables, lo que permite una fácil autorización y visualización desde cualquier lugar.",
-                    "Mejorando significativamente la eficiencia y la transparencia en los procesos de adquisición de la empresa."
-                ],
-                "type": "web",
-                "status": "DEPLOYED",
-                "image": "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_3.webp",
-                "slides": [
-                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_1.webp",
-                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_2.webp",
-                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_3.webp",
-                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_4.webp",
-                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_5.webp",
-                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_6.webp",
-                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_7.webp",
-                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_8.webp",
-                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_9.webp",
-                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_10.webp",
-                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_11.webp",
-                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_12.webp",
-                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_13.webp",
-                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_14.webp",
-                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_15.webp",
-                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_16.webp",
-                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_17.webp",
-                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_18.webp",
-                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_19.webp",
-                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_20.webp",
-                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_21.webp",
-                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_22.webp",
-                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_23.webp",
-                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_24.webp",
-                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_25.webp",
-                    "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/works/sgi/image_26.webp"
-                ],
-                "technologies": [
-                    "next",
-                    "typescript",
-                    "sass",
-                    "mysql"
-                ],
-                "technologies_names": [
-                    "Next",
-                    "TypeScript",
-                    "SASS",
-                    "MySQL"
-                ],
-                "demo": {
-                    "text": "Demo",
-                    "title": "Accede a la demo del proyecto",
-                    "link": ""
-                },
-                "code": {
-                    "text": "Codigo",
-                    "title": "",
-                    "link": ""
+                "case_study": {
+                    "text": "Ver mi trabajo",
+                    "title": "Acceder al caso de estudio",
+                    "link": "/es/works/secuenciador-de-pruebas"
                 }
             }
         ],
@@ -350,6 +212,150 @@
         "title": "Proyectos",
         "projects": [
             {
+                "name": "Reboot Game",
+                "description": [
+                    "Plataforma interactiva de desafíos de programación y JavaScript orientada al aprendizaje y práctica de lógica algorítmica.",
+                    "Integra un entorno visual con mapas isométricos, editor de código en tiempo real (Monaco Editor) y sistemas de diagnóstico de software para resolver pruebas de código progresivas."
+                ],
+                "type": "web",
+                "status": "DEPLOYED",
+                "image": "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/projects/reboot_game.webp",
+                "slides": [
+                    ""
+                ],
+                "technologies": [
+                    "next",
+                    "react",
+                    "phaser",
+                    "tailwind",
+                    "typescript",
+                    "supabase"
+                ],
+                "technologies_names": [
+                    "Next.js",
+                    "React",
+                    "Phaser.js",
+                    "Tailwind CSS",
+                    "TypeScript",
+                    "Supabase"
+                ],
+                "demo": {
+                    "text": "Demo",
+                    "title": "Accede a la demo del proyecto",
+                    "link": "https://reboot-game.online"
+                },
+                "code": {
+                    "text": "Codigo",
+                    "title": "Acceso al código del proyecto",
+                    "link": "https://github.com/AletzMan/reboot-game"
+                }
+            },
+            {
+                "name": "Lambda UI Components",
+                "description": [
+                    "Librería de componentes UI open-source desarrollada para interfaces de usuario modernas.",
+                    "Ofrece componentes modulares, reutilizables y altamente personalizables orientados a optimizar el desarrollo frontend."
+                ],
+                "type": "package",
+                "status": "DEPLOYED",
+                "image": "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/projects/lambda_ui_components.webp",
+                "slides": [
+                    ""
+                ],
+                "technologies": [
+                    "react",
+                    "typescript",
+                    "npm"
+                ],
+                "technologies_names": [
+                    "React",
+                    "TypeScript",
+                    "NPM"
+                ],
+                "demo": {
+                    "text": "Demo",
+                    "title": "Accede a la demo o documentación del proyecto",
+                    "link": ""
+                },
+                "code": {
+                    "text": "Codigo",
+                    "title": "Acceso al código del proyecto",
+                    "link": "https://github.com/AletzMan/lambda-ui-components"
+                }
+            },
+            {
+                "name": "Vanilla JS & TS Collection",
+                "description": [
+                    "Colección de utilidades, componentes y pequeños proyectos desarrollados con JavaScript y TypeScript nativos (vanilla).",
+                    "Enfocada en la exploración de lógica algorítmica, manipulación del DOM y patrones de diseño sin depender de librerías o frameworks externos."
+                ],
+                "type": "web",
+                "status": "DEPLOYED",
+                "image": "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/projects/vanilla_collection.webp",
+                "slides": [
+                    ""
+                ],
+                "technologies": [
+                    "javascript",
+                    "typescript",
+                    "html",
+                    "css"
+                ],
+                "technologies_names": [
+                    "JavaScript",
+                    "TypeScript",
+                    "HTML5",
+                    "CSS3"
+                ],
+                "demo": {
+                    "text": "Demo",
+                    "title": "Accede a la demo del proyecto",
+                    "link": "https://vanilla-js-ts-collection.vercel.app/"
+                },
+                "code": {
+                    "text": "Codigo",
+                    "title": "Acceso al código del proyecto",
+                    "link": "https://github.com/AletzMan/vanilla-js-ts-collection"
+                }
+            },
+            {
+                "name": "DevBraineer",
+                "description": [
+                    "Plataforma integral y suite centralizada de productividad orientada a desarrolladores y profesionales del software.",
+                    "Permite organizar recursos técnicos, fragmentos de código, documentación y utilidades de ingeniería para optimizar el flujo de trabajo diario."
+                ],
+                "type": "web",
+                "status": "DEPLOYED",
+                "image": "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/projects/devbrainner.webp",
+                "slides": [
+                    ""
+                ],
+                "technologies": [
+                    "next",
+                    "react",
+                    "typescript",
+                    "prisma",
+                    "postgresql"
+                ],
+                "technologies_names": [
+                    "Next.js",
+                    "React",
+                    "TypeScript",
+                    "Prisma",
+                    "PostgreSQL"
+                ],
+                "demo": {
+                    "text": "Demo",
+                    "title": "Accede a la demo del proyecto",
+                    "link": "https://devbraineer-git-main-aletzmans-projects.vercel.app/"
+                },
+                "code": {
+                    "text": "Codigo",
+                    "title": "Acceso al código del proyecto",
+                    "link": "https://github.com/AletzMan/devbraineer"
+                }
+            },
+            {
                 "name": "Code Challenge",
                 "description": [
                     "Es una aplicación interactiva diseñada para mejorar tus habilidades de programación a través de cuestionarios y retos de algoritmos.",
@@ -358,7 +364,7 @@
                 ],
                 "type": "web",
                 "status": "DEPLOYED",
-                "image": "https://github.com/AletzMan/ImagesStorage/blob/main/code_challenge/Screenshot%202024-08-06%20033503.webp?raw=true",
+                "image": "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/projects/code_challenge.webp",
                 "slides": [
                     ""
                 ],
@@ -386,126 +392,111 @@
                 }
             },
             {
-                "name": "Technolife Shop e-commerce",
+                "name": "Stepwise",
                 "description": [
-                    "Plataforma dedicada a la venta de productos electrónicos.",
-                    "Ofrece una experiencia de compra intuitiva y funcional, que incluye funcionalidades como búsqueda y filtrado de productos, carrito de compras, lista de favoritos, inicio de sesión de usuarios, registro y recuperacion de contraseña, subscripcion a boletin y una pasarela de pago segura."
+                    "Es un juego de rompecabezas de programación que permite resolver desafíos lógicos y de lógica de programación mediante la ejecución de secuencias de comandos en un entorno visual interactivo.",
+                    "Permite resolver desafíos lógicos y de lógica de programación mediante la ejecución de secuencias de comandos en un entorno visual interactivo."
                 ],
                 "type": "web",
-                "status": "DEPLOYED",
-                "image": "/screen-projects/FrameEcommerce.webp",
+                "status": "EN DESARROLLO",
+                "image": "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/projects/stepwise_game.webp",
                 "slides": [
                     ""
                 ],
                 "technologies": [
-                    "next",
+                    "phaser",
+                    "pixijs",
+                    "typescript"
+                ],
+                "technologies_names": [
+                    "Phaser",
+                    "PixiJS",
+                    "TypeScript"
+                ],
+                "demo": {
+                    "text": "Demo",
+                    "title": "Accede a la demo del proyecto",
+                    "link": ""
+                },
+                "code": {
+                    "text": "Codigo",
+                    "title": "Acceso al código del proyecto",
+                    "link": "https://github.com/AletzMan/stepwise-game"
+                }
+            },
+            {
+                "name": "BitLab Circuit",
+                "description": [
+                    "Aplicación web interactiva diseñada para la creación, conexión y simulación de circuitos electrónicos.",
+                    "Proporciona una interfaz visual con una biblioteca de componentes (resistencias, diodos, transistores y compuertas lógicas) para diseñar, construir y probar sistemas electrónicos."
+                ],
+                "type": "web",
+                "status": "EN DESARROLLO",
+                "image": "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/bitlab-circuit/ScreenshotPreview.webp",
+                "slides": [
+                    ""
+                ],
+                "technologies": [
+                    "typescript",
+                    "react"
+                ],
+                "technologies_names": [
+                    "TypeScript",
+                    "React"
+                ],
+                "demo": {
+                    "text": "Demo",
+                    "title": "Accede a la demo del proyecto",
+                    "link": ""
+                },
+                "code": {
+                    "text": "Codigo",
+                    "title": "Acceso al código del proyecto",
+                    "link": "https://github.com/AletzMan/bitlab-circuit"
+                }
+            },
+            {
+                "name": "Roulette Flip",
+                "description": [
+                    "Librería de React y TypeScript diseñada para resolver elecciones aleatorias y toma de decisiones de forma visual y entretenida mediante una ruleta interactiva.",
+                    "Ideal para sorteos, dinámicas de gamificación, selección de opciones o cualquier escenario donde se requiera elegir elementos al azar con animaciones fluidas."
+                ],
+                "type": "package",
+                "status": "DEPLOYED",
+                "image": "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/portfolio/projects/roulette_flip.webp",
+                "slides": [
+                    ""
+                ],
+                "technologies": [
+                    "typescript",
                     "react",
-                    "typescript",
-                    "sass",
-                    "sql",
-                    "postgresql"
+                    "npm"
                 ],
                 "technologies_names": [
-                    "Next",
+                    "TypeScript",
                     "React",
-                    "TypeScript",
-                    "SASS",
-                    "SQL",
-                    "PostgreSQL"
+                    "NPM"
                 ],
                 "demo": {
                     "text": "Demo",
-                    "title": "Accede a la demo del proyecto",
-                    "link": "https://technolife-ecommerce.vercel.app/"
+                    "title": "Accede a la documentación o demo del paquete",
+                    "link": "https://roulette-flip.vercel.app/"
                 },
                 "code": {
                     "text": "Codigo",
                     "title": "Acceso al código del proyecto",
-                    "link": "https://github.com/AletzMan/technolife_ecommerce"
-                }
-            },
-            {
-                "name": "Dashboard e-commerce",
-                "description": [
-                    "Herramienta integral diseñada para proporcionar a los usuarios información valiosa y capacidades de gestión para su plataforma de comercio electrónico. Con una interfaz fácil de usar y características potentes, el panel de control permite a los usuarios monitorear métricas clave, gestionar inventario, rastrear pedidos y analizar el rendimiento de ventas."
-                ],
-                "type": "web",
-                "status": "DEPLOYED",
-                "image": "/screen-projects/FrameDashboard.webp",
-                "slides": [
-                    ""
-                ],
-                "technologies": [
-                    "next",
-                    "typescript",
-                    "sass",
-                    "sql",
-                    "postgresql"
-                ],
-                "technologies_names": [
-                    "Next",
-                    "TypeScript",
-                    "SASS",
-                    "SQL",
-                    "PostgreSQL"
-                ],
-                "demo": {
-                    "text": "Demo",
-                    "title": "Accede a la demo del proyecto",
-                    "link": "https://dashboard-ecommerce-seven.vercel.app/dashboard/overview"
-                },
-                "code": {
-                    "text": "Codigo",
-                    "title": "Acceso al código del proyecto",
-                    "link": "https://github.com/AletzMan/dashboard_ecommerce"
-                }
-            },
-            {
-                "name": "API e-commerce",
-                "description": [
-                    "API de comercio electrónico que proporciona todas las herramientas necesarias para gestionar eficazmente una tienda en línea.",
-                    "Desde la gestión de usuarios hasta el procesamiento de pagos.",
-                    "Con funciones para gestionar usuarios, productos, pedidos, comunicacion con clientes, newsletter y promociones."
-                ],
-                "type": "backend",
-                "status": "DEPLOYED",
-                "image": "/screen-projects/FrameApi.webp",
-                "slides": [
-                    ""
-                ],
-                "technologies": [
-                    "node",
-                    "typescript",
-                    "express",
-                    "postgresql"
-                ],
-                "technologies_names": [
-                    "NodeJS",
-                    "TypeScript",
-                    "Express",
-                    "PostgreSQL"
-                ],
-                "demo": {
-                    "text": "Docs",
-                    "title": "Acceso a la documentación de la API",
-                    "link": "https://technolife-api.vercel.app/api-docs"
-                },
-                "code": {
-                    "text": "Code",
-                    "title": "Acceso al código del proyecto",
-                    "link": "https://github.com/AletzMan/technolife_api"
+                    "link": "https://github.com/AletzMan/roulette-flip"
                 }
             },
             {
                 "name": "TV Movie Hub",
                 "description": [
-                    "Es tu compañero ideal para explorar el mundo del cine y la televisión.",
-                    "Descubre sinopsis detalladas, tráilers exclusivos, calificaciones de la crítica y del público, y todo lo que necesitas saber sobre tus películas y series favoritas.",
-                    "Crea listas personalizadas, agrega a favoritos y recibe recomendaciones personalizadas basadas en tus gustos."
+                    "Plataforma web interactiva para la exploración, búsqueda y gestión de películas y series de televisión.",
+                    "Permite descubrir títulos populares, consultar detalles de producción, calificaciones, sinopsis y organizar contenido multimedia favorito de forma intuitiva."
                 ],
                 "type": "web",
                 "status": "DEPLOYED",
-                "image": "/screen-projects/FrameTVMovieHub.webp",
+                "image": "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/film_data_hub/gitimage.png",
                 "slides": [
                     ""
                 ],
@@ -531,159 +522,160 @@
         ],
         "buttonClose": "Cerrar"
     },
-    "experienceSection": { 
+    "experienceSection": {
         "title": "Experiencia",
         "works": [
-        {
-            "id": 0,
-            "age_start": 2021,
-            "age_end": 2026,
-            "name": "Desarrollador de Software",
-            "company": "Freelance",
-            "status": "Actual",
-            "text": "En mi carrera como desarrollador independiente, he relizado proyectos para agilizar los procesos de empresas, viendo sus necesidades y desarrollado el sofware a la medida.",
-            "position": "last",
-            "viewSkills": "Ver Skills",
-            "hideSkills": "Ocultar Skills",
-            "technologies": [
-                "javascript",
-                "typescript",
-                "react",
-                "next",
-                "csharp",
-                ".net",
-                "html",
-                "css",
-                "sql",
-                "mysql",
-                "node",
-                "express"
-            ],
-            "name_technologies": [
-                "JavaScript",
-                "TypeScript",
-                "React",
-                "Next",
-                "CSharp",
-                ".NET",
-                "HTML",
-                "CSS",
-                "SQL",
-                "MySQL",
-                "Node",
-                "Express"
-            ],
-            "softskills": [
-                "Resolución de problemas",
-                "Creatividad",
-                "Pensamiento analítico",
-                "Aprendizaje autodidacta",
-                "Aprendizaje Continuo",
-                "Gestión del Tiempo",
-                "Negociación"
-            ]
-        },
-        {
-            "id": 2,
-            "age_start": 2018,
-            "age_end": 2021,
-            "name": "Ingeniero de desarrollo FT-Automatización",
-            "company": "Vectralis",
-            "status": "Anterior",
-            "text": "Desarrollé y participé en la integración de equipos funcionales y automatización para pruebas eléctricas. Mi enfoque se centró en colaborar en la implementación y optimización de sistemas de prueba que aseguraron la funcionalidad y el rendimiento de productos electrónicos. Participé en proyectos clave donde mi labor contribuyó a la creación de soluciones técnicas que permitieron pruebas precisas y confiables en la industria eléctrica y automotriz.",
-            "position": "past",
-            "viewSkills": "Ver Skills",
-            "hideSkills": "Ocultar Skills",
-            "technologies": [
-                "labview",
-                "teststand",
-                "cvi",
-                "c",
-                "csharp",
-                "netcore",
-                "mysql",
-                "altium",
-                "eplan"
-            ],
-            "name_technologies": [
-                "LabVIEW",
-                "Teststand",
-                "CVI",
-                "C",
-                "CSharp",
-                "NetCore",
-                "MySQL",
-                "Altium",
-                "EPLAN"
-            ],
-            "softskills": [
-                "Resolución de problemas",
-                "Trabajo en Equipo",
-                "Aprendizaje autodidacta",
-                "Pensamiento analítico",
-                "Adaptabilidad",
-                "Aprendizaje Continuo"
-            ]
-        },
-        {
-            "id": 3,
-            "age_start": 2016,
-            "age_end": 2018,
-            "name": "Ingeniero de desarrollo FT (Pruebas Funcionales)",
-            "company": "Vectralis",
-            "status": "Anterior",
-            "text": "Mi responsabilidad principal consistía en asegurar el correcto funcionamiento de los aspectos eléctricos y electrónicos de los equipos funcionales. Esto involucraba el diseño detallado de esquemas eléctricos y la resolución de problemas, así como la creación de PCBs (Placas de Circuito Impreso).",
-            "position": "past",
-            "viewSkills": "Ver Skills",
-            "hideSkills": "Ocultar Skills",
-            "technologies": [
-                "altium",
-                "eplan",
-                "electronic",
-                "schematic"
-            ],
-            "name_technologies": [
-                "Altium",
-                "EPLAN",
-                "Electrónica",
-                "Lectura de Esquemas Electrónicos y Eléctricos"
-            ],
-            "softskills": [
-                "Resolución de problemas",
-                "Aprendizaje Continuo",
-                "Trabajo en Equipo"
-            ]
-        },
-        {
-            "id": 4,
-            "age_start": 2013,
-            "age_end": 2016,
-            "name": "Técnico de FT (Pruebas Funcionales)",
-            "company": "Vectralis",
-            "status": "Anterior",
-            "text": "Encargado del  ruteado y cableado de componentes eléctricos y electrónicos, incluyendo el cableado de tableros de control. Asi como ensamble mecánico de equipos de prueba y automatización.",
-            "position": "past",
-            "viewSkills": "Ver Skills",
-            "hideSkills": "Ocultar Skills",
-            "technologies": [
-                "electronic",
-                "schematic",
-                "assembly"
-            ],
-            "name_technologies": [
-                "Electrónica",
-                "Ensamble Mecánico",
-                "Cableado y Conexión Eléctrica",
-                "Uso de Herramientas Mecánicas",
-                "Soldadura estaño"
-            ],
-            "softskills": [
-                "Trabajo en Equipo",
-                "Resolución de problemas",
-                "Aprendizaje Continuo"
-            ]
-        }
-    ]},
+            {
+                "id": 0,
+                "age_start": 2021,
+                "age_end": 2026,
+                "name": "Desarrollador de Software",
+                "company": "Freelance",
+                "status": "Actual",
+                "text": "Como desarrollador independiente he trabajado directamente con clientes para transformar procesos manuales en soluciones digitales que optimizan la operación de sus negocios. Analizo necesidades, propongo arquitecturas, diseño interfaces intuitivas y desarrollo aplicaciones completas, priorizando siempre la experiencia del usuario, la escalabilidad y la facilidad de mantenimiento. Mi enfoque combina pensamiento analítico, aprendizaje continuo y una fuerte orientación a resolver problemas reales mediante software.",
+                "position": "last",
+                "viewSkills": "Ver Skills",
+                "hideSkills": "Ocultar Skills",
+                "technologies": [
+                    "javascript",
+                    "typescript",
+                    "react",
+                    "next",
+                    "csharp",
+                    ".net",
+                    "html",
+                    "css",
+                    "sql",
+                    "mysql",
+                    "node",
+                    "express"
+                ],
+                "name_technologies": [
+                    "JavaScript",
+                    "TypeScript",
+                    "React",
+                    "Next",
+                    "CSharp",
+                    ".NET",
+                    "HTML",
+                    "CSS",
+                    "SQL",
+                    "MySQL",
+                    "Node",
+                    "Express"
+                ],
+                "softskills": [
+                    "Resolución de problemas",
+                    "Creatividad",
+                    "Pensamiento analítico",
+                    "Aprendizaje autodidacta",
+                    "Aprendizaje Continuo",
+                    "Gestión del Tiempo",
+                    "Negociación"
+                ]
+            },
+            {
+                "id": 2,
+                "age_start": 2018,
+                "age_end": 2021,
+                "name": "Ingeniero de desarrollo FT-Automatización",
+                "company": "Vectralis",
+                "status": "Anterior",
+                "text": "Participé en el desarrollo e integración de sistemas automatizados de prueba para la industria electrónica y automotriz, combinando software, electrónica y automatización industrial. Desarrollé secuencias de prueba, participé en la depuración eléctrica y de software, elaboré documentación técnica y colaboré en instalaciones y soporte a clientes. Mi trabajo contribuyó a mejorar la confiabilidad de los equipos, optimizar procesos de validación y fortalecer los estándares de calidad dentro de la empresa.",
+                "position": "past",
+                "viewSkills": "Ver Skills",
+                "hideSkills": "Ocultar Skills",
+                "technologies": [
+                    "labview",
+                    "teststand",
+                    "cvi",
+                    "c",
+                    "csharp",
+                    "netcore",
+                    "mysql",
+                    "altium",
+                    "eplan"
+                ],
+                "name_technologies": [
+                    "LabVIEW",
+                    "Teststand",
+                    "CVI",
+                    "C",
+                    "CSharp",
+                    "NetCore",
+                    "MySQL",
+                    "Altium",
+                    "EPLAN"
+                ],
+                "softskills": [
+                    "Resolución de problemas",
+                    "Trabajo en Equipo",
+                    "Aprendizaje autodidacta",
+                    "Pensamiento analítico",
+                    "Adaptabilidad",
+                    "Aprendizaje Continuo"
+                ]
+            },
+            {
+                "id": 3,
+                "age_start": 2016,
+                "age_end": 2018,
+                "name": "Ingeniero de desarrollo FT (Pruebas Funcionales)",
+                "company": "Vectralis",
+                "status": "Anterior",
+                "text": "Diseñé soluciones eléctricas y electrónicas para equipos de prueba funcional, desarrollando diagramas eléctricos, PCBs y estándares de cableado que mejoraron la organización, redujeron tiempos de ensamblaje y facilitaron el mantenimiento de los equipos. Además colaboré con diferentes áreas para documentar procesos, capacitar personal y garantizar la correcta implementación de cada proyecto.",
+                "position": "past",
+                "viewSkills": "Ver Skills",
+                "hideSkills": "Ocultar Skills",
+                "technologies": [
+                    "altium",
+                    "eplan",
+                    "electronic",
+                    "schematic"
+                ],
+                "name_technologies": [
+                    "Altium",
+                    "EPLAN",
+                    "Electrónica",
+                    "Lectura de Esquemas Electrónicos y Eléctricos"
+                ],
+                "softskills": [
+                    "Resolución de problemas",
+                    "Aprendizaje Continuo",
+                    "Trabajo en Equipo"
+                ]
+            },
+            {
+                "id": 4,
+                "age_start": 2013,
+                "age_end": 2016,
+                "name": "Técnico de FT (Pruebas Funcionales)",
+                "company": "Vectralis",
+                "status": "Anterior",
+                "text": "Participé en el ensamblaje mecánico, eléctrico y neumático de equipos de prueba funcional utilizados en procesos industriales. Realicé el cableado de tableros de control, integración de componentes eléctricos y verificación de conexiones conforme a diagramas técnicos, asegurando calidad, orden y facilidad de mantenimiento. Esta etapa fortaleció mi conocimiento práctico en electrónica, interpretación de planos y resolución de problemas en campo.",
+                "position": "past",
+                "viewSkills": "Ver Skills",
+                "hideSkills": "Ocultar Skills",
+                "technologies": [
+                    "electronic",
+                    "schematic",
+                    "assembly"
+                ],
+                "name_technologies": [
+                    "Electrónica",
+                    "Ensamble Mecánico",
+                    "Cableado y Conexión Eléctrica",
+                    "Uso de Herramientas Mecánicas",
+                    "Soldadura estaño"
+                ],
+                "softskills": [
+                    "Trabajo en Equipo",
+                    "Resolución de problemas",
+                    "Aprendizaje Continuo"
+                ]
+            }
+        ]
+    },
     "contactSection": {
         "title": "Construyamos algo juntos",
         "message": [
