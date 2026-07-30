@@ -1,0 +1,1288 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { getI18n } from "../i18n/index";
+import { ArrowLeft, ExternalLink, Code2, Layers, Clock, Cpu, ChevronLeft, ChevronRight, X } from "@lucide/astro";
+
+interface Props {
+    work: any;
+    locale: "es" | "en";
+}
+
+const { work, locale } = Astro.props;
+
+// Manejo flexible de datos:
+// 1. Resumen corto para el Hero
+const heroSummary = work.summary || (Array.isArray(work.description) ? work.description[0] : work.description);
+
+// 2. Detalle extendido para la sección Overview
+// Prioriza work.overview. Si no existe, usa los párrafos restantes de work.description sin repetir el primero.
+const rawOverview = work.overview ?? (
+    Array.isArray(work.description)
+        ? (work.summary ? work.description : work.description.slice(1))
+        : []
+);
+const overviewParagraphs = Array.isArray(rawOverview) ? rawOverview : [rawOverview];
+
+const labels = {
+    es: {
+        back: "Volver al Portfolio",
+        caseStudy: "Caso de Estudio",
+        status: "ESTADO",
+        category: "CATEGORÍA",
+        stack: "STACK",
+        role: "ROL",
+        client: "CLIENTE",
+        duration: "DURACIÓN",
+        preview: "VISTA PREVIA",
+        overview: "RESUMEN",
+        challenge: "EL RETO",
+        solution: "LA SOLUCIÓN",
+        architecture: "ARQUITECTURA Y DISEÑO",
+        keyFeatures: "CARACTERÍSTICAS CLAVE",
+        results: "IMPACTO Y RESULTADOS",
+        gallery: "GALERÍA",
+        highlights: "DATOS CLAVE",
+        techStack: "Stack Tecnológico",
+        links: "Enlaces",
+        sourceCode: "Código Fuente",
+        viewRepo: "Ver Repositorio",
+        githubRepo: "Repositorio GitHub",
+        moreScreenshots: "capturas de pantalla más",
+        typeLabel: "Aplicación",
+        toolsUsed: "Herramientas Usadas",
+        screenshots: "Capturas",
+        backToAll: "Volver a todos los trabajos",
+    },
+    en: {
+        back: "Back to Portfolio",
+        caseStudy: "Case Study",
+        status: "STATUS",
+        category: "CATEGORY",
+        stack: "STACK",
+        role: "ROLE",
+        client: "CLIENT",
+        duration: "DURATION",
+        preview: "PREVIEW",
+        overview: "OVERVIEW",
+        challenge: "THE CHALLENGE",
+        solution: "THE SOLUTION",
+        architecture: "ARCHITECTURE & DESIGN",
+        keyFeatures: "KEY FEATURES",
+        results: "IMPACT & RESULTS",
+        gallery: "GALLERY",
+        highlights: "HIGHLIGHTS",
+        techStack: "Technology Stack",
+        links: "Links",
+        sourceCode: "Source Code",
+        viewRepo: "View Repository",
+        githubRepo: "GitHub Repository",
+        moreScreenshots: "more screenshots",
+        typeLabel: "Application",
+        toolsUsed: "Tools Used",
+        screenshots: "Screenshots",
+        backToAll: "Back to all works",
+    },
+};
+
+const t = labels[locale] || labels.es;
+const backHomeUrl = locale === "en" ? "/en" : "/";
+---
+
+<Layout>
+    <div class="cs-page scrollbar">
+        <!-- Top navigation bar -->
+        <nav class="cs-nav">
+            <a href={backHomeUrl} class="back-link">
+                <ArrowLeft size={15} />
+                <span>{t.back}</span>
+            </a>
+            <div class="nav-meta">
+                <span class="nav-type">{work.type}</span>
+                <span class="nav-divider">/</span>
+                <span class="nav-label">{t.caseStudy}</span>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="cs-hero">
+            <div class="hero-content">
+                <div class="hero-label">
+                    <span class="label-dot"></span>
+                    <span>{t.caseStudy.toUpperCase()}</span>
+                </div>
+                <h1 class="hero-title">{work.name}</h1>
+                
+                <!-- Descripción corta (Summary) -->
+                {heroSummary && <p class="hero-description">{heroSummary}</p>}
+
+                <div class="hero-meta">
+                    <div class="hero-meta-item">
+                        <span class="meta-key">{t.status}</span>
+                        <span class="meta-val status-active">
+                            <span class="status-dot"></span>
+                            {work.status}
+                        </span>
+                    </div>
+                    {work.role && (
+                        <div class="hero-meta-item">
+                            <span class="meta-key">{t.role}</span>
+                            <span class="meta-val">{work.role}</span>
+                        </div>
+                    )}
+                    {work.client && (
+                        <div class="hero-meta-item">
+                            <span class="meta-key">{t.client}</span>
+                            <span class="meta-val">{work.client}</span>
+                        </div>
+                    )}
+                    {work.duration && (
+                        <div class="hero-meta-item">
+                            <span class="meta-key">{t.duration}</span>
+                            <span class="meta-val">{work.duration}</span>
+                        </div>
+                    )}
+                    <div class="hero-meta-item">
+                        <span class="meta-key">{t.stack}</span>
+                        <span class="meta-val">{work.technologies_names.slice(0, 3).join(", ")}</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="hero-image-frame">
+                    <img src={work.image} alt={work.name} loading="eager" />
+                    <div class="frame-overlay"></div>
+                    <span class="frame-corner fc-tl"></span>
+                    <span class="frame-corner fc-tr"></span>
+                    <span class="frame-corner fc-bl"></span>
+                    <span class="frame-corner fc-br"></span>
+                    <div class="frame-label">
+                        <span class="frame-label-text">{t.preview} / {work.type.toUpperCase()}</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Divider -->
+        <div class="section-divider">
+            <span class="divider-line"></span>
+            <span class="divider-marker">01</span>
+            <span class="divider-text">{t.overview}</span>
+            <span class="divider-line"></span>
+        </div>
+
+        <!-- Overview / Narrative Description -->
+        <section class="cs-section cs-overview">
+            <div class="overview-cols">
+                <div class="overview-main">
+                    <!-- Resumen / Overview en detalle -->
+                    {overviewParagraphs.length > 0 && overviewParagraphs[0] !== "" && (
+                        <div class="overview-block">
+                            {overviewParagraphs.map((para: string) => (
+                                <p class="overview-para">{para}</p>
+                            ))}
+                        </div>
+                    )}
+
+                    <!-- El Reto -->
+                    {work.challenge && (
+                        <div class="overview-block">
+                            <h3 class="narrative-heading">
+                                <span class="narrative-num">01.</span>
+                                {t.challenge}
+                            </h3>
+                            <p class="overview-para">{work.challenge}</p>
+                        </div>
+                    )}
+
+                    <!-- La Solución -->
+                    {work.solution && (
+                        <div class="overview-block">
+                            <h3 class="narrative-heading">
+                                <span class="narrative-num">02.</span>
+                                {t.solution}
+                            </h3>
+                            <p class="overview-para">{work.solution}</p>
+                        </div>
+                    )}
+
+                    <!-- Arquitectura y Diseño -->
+                    {work.architecture && work.architecture.length > 0 && (
+                        <div class="overview-block">
+                            <h3 class="narrative-heading">
+                                <span class="narrative-num">03.</span>
+                                {t.architecture}
+                            </h3>
+                            <ul class="results-list">
+                                {work.architecture.map((arch: string) => (
+                                    <li class="results-item">
+                                        <span class="results-bullet">▹</span>
+                                        <span>{arch}</span>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    )}
+
+                    <!-- Características Clave -->
+                    {work.key_features && work.key_features.length > 0 && (
+                        <div class="overview-block">
+                            <h3 class="narrative-heading">
+                                <span class="narrative-num">04.</span>
+                                {t.keyFeatures}
+                            </h3>
+                            <ul class="results-list">
+                                {work.key_features.map((feature: string) => (
+                                    <li class="results-item">
+                                        <span class="results-bullet">⚡</span>
+                                        <span>{feature}</span>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    )}
+
+                    <!-- Impacto y Resultados -->
+                    {work.results && work.results.length > 0 && (
+                        <div class="overview-block">
+                            <h3 class="narrative-heading">
+                                <span class="narrative-num">05.</span>
+                                {t.results}
+                            </h3>
+                            <ul class="results-list">
+                                {work.results.map((result: string) => (
+                                    <li class="results-item">
+                                        <span class="results-bullet">✦</span>
+                                        <span>{result}</span>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    )}
+                </div>
+
+                <div class="overview-aside">
+                    <div class="aside-block">
+                        <h3 class="aside-heading">
+                            <Cpu size={14} />
+                            {t.techStack}
+                        </h3>
+                        <ul class="aside-tech-list">
+                            {work.technologies_names.map((tech: string) => (
+                                <li class="aside-tech-item">
+                                    <span class="tech-bullet"></span>
+                                    {tech}
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+
+                    {work.demo && work.demo.link && (
+                        <div class="aside-block">
+                            <h3 class="aside-heading">
+                                <ExternalLink size={14} />
+                                {t.links}
+                            </h3>
+                            <a href={work.demo.link} target="_blank" class="aside-link">
+                                <span>{work.demo.text}</span>
+                                <ExternalLink size={11} />
+                            </a>
+                        </div>
+                    )}
+
+                    {(work.github || (work.code && work.code.link)) && (
+                        <div class="aside-block">
+                            <h3 class="aside-heading">
+                                <Code2 size={14} />
+                                {t.sourceCode}
+                            </h3>
+                            <a href={work.github || work.code.link} target="_blank" class="aside-link">
+                                <span>{t.githubRepo || t.viewRepo}</span>
+                                <ExternalLink size={11} />
+                            </a>
+                        </div>
+                    )}
+                </div>
+            </div>
+        </section>
+
+        <!-- Divider -->
+        {work.slides && work.slides.length > 1 && work.slides[0] !== "" && (
+            <>
+                <div class="section-divider">
+                    <span class="divider-line"></span>
+                    <span class="divider-marker">02</span>
+                    <span class="divider-text">{t.gallery}</span>
+                    <span class="divider-line"></span>
+                </div>
+
+                <!-- Gallery / Slides -->
+                <section class="cs-section cs-gallery">
+                    <div class="gallery-grid" id="galleryGrid">
+                        {work.slides.slice(0, 8).map((slide: string, i: number) => (
+                            <div class="gallery-item" data-slide-index={i} role="button" tabindex="0" title="Ver captura en pantalla completa">
+                                <img src={slide} alt={`${work.name} ${i + 1}`} loading="lazy" />
+                                <div class="gallery-overlay">
+                                    <span class="gallery-seq">{String(i + 1).padStart(2, "0")} / {String(work.slides.length).padStart(2, "0")}</span>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                    {work.slides.length > 8 && (
+                        <button class="gallery-more" id="openMoreBtn" data-slide-index="8" type="button">
+                            +{work.slides.length - 8} {t.moreScreenshots}
+                        </button>
+                    )}
+                </section>
+            </>
+        )}
+
+        <!-- Divider -->
+        <div class="section-divider">
+            <span class="divider-line"></span>
+            <span class="divider-marker">03</span>
+            <span class="divider-text">{t.highlights}</span>
+            <span class="divider-line"></span>
+        </div>
+
+        <!-- Key highlights / metrics -->
+        <section class="cs-section cs-highlights">
+            <div class="highlights-grid">
+                <div class="highlight-card">
+                    <div class="hl-icon"><Layers size={22} /></div>
+                    <div class="hl-body">
+                        <span class="hl-label">{t.category}</span>
+                        <span class="hl-value">{t.typeLabel} {work.type}</span>
+                    </div>
+                </div>
+                <div class="highlight-card">
+                    <div class="hl-icon"><Cpu size={22} /></div>
+                    <div class="hl-body">
+                        <span class="hl-label">{t.stack}</span>
+                        <span class="hl-value">{work.technologies_names.length} {t.toolsUsed}</span>
+                    </div>
+                </div>
+                <div class="highlight-card">
+                    <div class="hl-icon"><Clock size={22} /></div>
+                    <div class="hl-body">
+                        <span class="hl-label">{t.status}</span>
+                        <span class="hl-value">{work.status}</span>
+                    </div>
+                </div>
+                {work.slides && work.slides[0] !== "" && (
+                    <div class="highlight-card highlight-card-interactive" data-slide-index="0" role="button" tabindex="0" title="Ver todas las capturas">
+                        <div class="hl-icon"><ExternalLink size={22} /></div>
+                        <div class="hl-body">
+                            <span class="hl-label">{t.gallery}</span>
+                            <span class="hl-value">{work.slides.length} {t.screenshots}</span>
+                        </div>
+                    </div>
+                )}
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="cs-footer">
+            <a href={backHomeUrl} class="footer-back">
+                <ArrowLeft size={14} />
+                <span>{t.backToAll}</span>
+            </a>
+            <span class="footer-label">Portfolio — {work.name}</span>
+        </footer>
+    </div>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox-modal" id="lightboxModal" aria-hidden="true" role="dialog" aria-label="Visor de capturas">
+        <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+        <div class="lightbox-content">
+            <header class="lightbox-header">
+                <span class="lightbox-title">{work.name}</span>
+                <span class="lightbox-counter" id="lightboxCounter">01 / {String(work.slides ? work.slides.length : 0).padStart(2, "0")}</span>
+                <button class="lightbox-close-btn" id="lightboxCloseBtn" type="button" aria-label="Cerrar visor">
+                    <X size={20} />
+                </button>
+            </header>
+
+            <div class="lightbox-stage">
+                <button class="lightbox-nav-btn nav-prev" id="lightboxPrevBtn" type="button" aria-label="Captura anterior">
+                    <ChevronLeft size={28} />
+                </button>
+
+                <div class="lightbox-image-wrapper">
+                    <img id="lightboxImage" src="" alt="Vista ampliada de la captura" />
+                    <div class="lightbox-spinner" id="lightboxSpinner"></div>
+                </div>
+
+                <button class="lightbox-nav-btn nav-next" id="lightboxNextBtn" type="button" aria-label="Captura siguiente">
+                    <ChevronRight size={28} />
+                </button>
+            </div>
+        </div>
+    </div>
+</Layout>
+
+<script is:inline define:vars={{ slides: work.slides }}>
+    document.addEventListener("DOMContentLoaded", () => {
+        const modal = document.getElementById("lightboxModal");
+        const backdrop = document.getElementById("lightboxBackdrop");
+        const closeBtn = document.getElementById("lightboxCloseBtn");
+        const prevBtn = document.getElementById("lightboxPrevBtn");
+        const nextBtn = document.getElementById("lightboxNextBtn");
+        const image = document.getElementById("lightboxImage");
+        const counter = document.getElementById("lightboxCounter");
+        const spinner = document.getElementById("lightboxSpinner");
+
+        if (!modal || !image || !slides || slides.length === 0) return;
+
+        let currentIndex = 0;
+
+        function updateSlide(index) {
+            if (index < 0) index = slides.length - 1;
+            if (index >= slides.length) index = 0;
+
+            currentIndex = index;
+
+            if (spinner) spinner.style.display = "block";
+            image.style.opacity = "0.3";
+
+            const nextImg = new Image();
+            nextImg.src = slides[currentIndex];
+            nextImg.onload = () => {
+                image.src = slides[currentIndex];
+                image.style.opacity = "1";
+                if (spinner) spinner.style.display = "none";
+            };
+
+            if (counter) {
+                const currentStr = String(currentIndex + 1).padStart(2, "0");
+                const totalStr = String(slides.length).padStart(2, "0");
+                counter.textContent = `${currentStr} / ${totalStr}`;
+            }
+        }
+
+        function openLightbox(index = 0) {
+            updateSlide(index);
+            modal.classList.add("is-active");
+            modal.setAttribute("aria-hidden", "false");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeLightbox() {
+            modal.classList.remove("is-active");
+            modal.setAttribute("aria-hidden", "true");
+            document.body.style.overflow = "";
+        }
+
+        // Event listeners for items
+        document.querySelectorAll("[data-slide-index]").forEach((el) => {
+            el.addEventListener("click", (e) => {
+                e.preventDefault();
+                const idx = parseInt(el.getAttribute("data-slide-index") || "0", 10);
+                openLightbox(idx);
+            });
+            el.addEventListener("keydown", (e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    const idx = parseInt(el.getAttribute("data-slide-index") || "0", 10);
+                    openLightbox(idx);
+                }
+            });
+        });
+
+        if (closeBtn) closeBtn.addEventListener("click", closeLightbox);
+        if (backdrop) backdrop.addEventListener("click", closeLightbox);
+
+        if (prevBtn) {
+            prevBtn.addEventListener("click", (e) => {
+                e.stopPropagation();
+                updateSlide(currentIndex - 1);
+            });
+        }
+
+        if (nextBtn) {
+            nextBtn.addEventListener("click", (e) => {
+                e.stopPropagation();
+                updateSlide(currentIndex + 1);
+            });
+        }
+
+        document.addEventListener("keydown", (e) => {
+            if (!modal.classList.contains("is-active")) return;
+
+            if (e.key === "Escape") closeLightbox();
+            if (e.key === "ArrowLeft") updateSlide(currentIndex - 1);
+            if (e.key === "ArrowRight") updateSlide(currentIndex + 1);
+        });
+    });
+</script>
+
+<style>
+    .cs-page {
+        height: 100svh;
+        overflow-y: auto;
+        overflow-x: hidden;
+        background-color: var(--surface_background);
+        color: var(--text_color);
+        font-family: var(--font-read);
+    }
+
+    /* ── NAV ── */
+    .cs-nav {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.85rem 3rem;
+        background: rgb(from var(--surface_background) r g b / 0.88);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgb(from var(--border_secondary) r g b / 0.7);
+    }
+
+    .back-link {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-family: var(--font-text);
+        font-size: 0.72rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--text_dim);
+        text-decoration: none;
+        transition: color 0.2s ease;
+    }
+
+    .back-link:hover {
+        color: var(--primary_accent);
+    }
+
+    .nav-meta {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        font-family: var(--font-text);
+        font-size: 0.65rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--text_dim);
+    }
+
+    .nav-type { color: var(--primary_accent); font-weight: 600; }
+    .nav-divider { opacity: 0.3; }
+    .nav-label { color: var(--text_dim); }
+
+    /* ── HERO ── */
+    .cs-hero {
+        display: grid;
+        grid-template-columns: 1fr 1.1fr;
+        gap: 4rem;
+        padding: 5rem 3rem 4rem;
+        max-width: 1200px;
+        margin: 0 auto;
+        align-items: center;
+    }
+
+    @media (width < 900px) {
+        .cs-hero {
+            grid-template-columns: 1fr;
+            padding: 3rem 1.5rem 2rem;
+            gap: 2.5rem;
+        }
+        .cs-nav { padding: 0.85rem 1.5rem; }
+    }
+
+    .hero-label {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-family: var(--font-text);
+        font-size: 0.65rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--primary_accent);
+        margin-bottom: 1.25rem;
+    }
+
+    .label-dot {
+        width: 5px;
+        height: 5px;
+        background: var(--primary_accent);
+        border-radius: 50%;
+        animation: pulseDot 2s infinite ease-in-out;
+    }
+
+    @keyframes pulseDot {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.35; transform: scale(0.65); }
+    }
+
+    .hero-title {
+        font-family: var(--font-title);
+        font-size: clamp(2rem, 4vw, 3.5rem);
+        font-weight: 600;
+        line-height: 1.08;
+        letter-spacing: -0.03em;
+        color: var(--text_color);
+        margin: 0 0 1.5rem 0;
+    }
+
+    .hero-description {
+        font-family: var(--font-read);
+        font-size: 1rem;
+        line-height: 1.75;
+        color: var(--text_dim);
+        max-width: 52ch;
+        margin: 0 0 2.5rem 0;
+    }
+
+    .hero-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0;
+        border: 1px solid rgb(from var(--border_secondary) r g b / 0.6);
+    }
+
+    .hero-meta-item {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+        padding: 0.85rem 1.25rem;
+        border-right: 1px solid rgb(from var(--border_secondary) r g b / 0.6);
+    }
+
+    .hero-meta-item:nth-child(1) {  
+        width: 35%; 
+        border-bottom: 1px solid rgb(from var(--border_secondary) r g b / 0.6);
+    }
+
+     .hero-meta-item:nth-child(2) { 
+        border-right: none; 
+        width: 65%;
+        border-bottom: 1px solid rgb(from var(--border_secondary) r g b / 0.6);
+    }
+
+    .hero-meta-item:nth-child(3) {  
+        width: 65%; 
+        border-bottom: 1px solid rgb(from var(--border_secondary) r g b / 0.6);
+    }
+
+     .hero-meta-item:nth-child(4) { 
+        border-right: none; 
+        width: 35%;
+        border-bottom: 1px solid rgb(from var(--border_secondary) r g b / 0.6);
+    }
+
+    .hero-meta-item:nth-child(5) { border-right: none; }
+
+    .meta-key {
+        font-family: var(--font-text);
+        font-size: 0.58rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--text_dim);
+    }
+
+    .meta-val {
+        font-family: var(--font-text);
+        font-size: 0.78rem;
+        letter-spacing: 0.04em;
+        color: var(--text_color);
+        font-weight: 500;
+    }
+
+    .status-active {
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+        color: var(--primary_accent);
+    }
+
+    .status-dot {
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: var(--primary_accent);
+        animation: pulseDot 2s infinite ease-in-out;
+    }
+
+    /* Hero Image */
+    .hero-visual { position: relative; }
+
+    .hero-image-frame {
+        position: relative;
+        aspect-ratio: 16 / 10;
+        overflow: hidden;
+        border: 1px solid rgb(from var(--border_secondary) r g b / 0.5);
+        background: var(--surface_base);
+    }
+
+    .hero-image-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top;
+        display: block;
+        filter: grayscale(0.15) contrast(1.05);
+        transition: filter 0.5s ease, transform 0.6s ease;
+    }
+
+    .hero-image-frame:hover img {
+        filter: grayscale(0) contrast(1);
+        transform: scale(1.03);
+    }
+
+    .frame-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+            to bottom,
+            transparent 55%,
+            rgb(from var(--surface_background) r g b / 0.65)
+        );
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    .frame-corner {
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        z-index: 2;
+        pointer-events: none;
+    }
+    .fc-tl { top: 8px; left: 8px; border-top: 1px solid var(--primary_accent); border-left: 1px solid var(--primary_accent); }
+    .fc-tr { top: 8px; right: 8px; border-top: 1px solid var(--primary_accent); border-right: 1px solid var(--primary_accent); }
+    .fc-bl { bottom: 8px; left: 8px; border-bottom: 1px solid var(--primary_accent); border-left: 1px solid var(--primary_accent); }
+    .fc-br { bottom: 8px; right: 8px; border-bottom: 1px solid var(--primary_accent); border-right: 1px solid var(--primary_accent); }
+
+    .frame-label {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        padding: 0.65rem 1rem;
+        z-index: 3;
+    }
+
+    .frame-label-text {
+        font-family: var(--font-text);
+        font-size: 0.58rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: rgb(from var(--text_dim) r g b / 0.6);
+    }
+
+    /* ── DIVIDERS ── */
+    .section-divider {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 0 3rem;
+        margin: 1rem 0;
+    }
+
+    @media (width < 900px) {
+        .section-divider { padding: 0 1.5rem; }
+    }
+
+    .divider-line {
+        flex: 1;
+        height: 1px;
+        background: rgb(from var(--border_secondary) r g b / 0.55);
+    }
+
+    .divider-marker {
+        font-family: var(--font-text);
+        font-size: 0.6rem;
+        color: var(--primary_accent);
+        font-weight: 700;
+        letter-spacing: 0.1em;
+    }
+
+    .divider-text {
+        font-family: var(--font-text);
+        font-size: 0.6rem;
+        letter-spacing: 0.25em;
+        text-transform: uppercase;
+        color: var(--text_dim);
+    }
+
+    /* ── SECTIONS ── */
+    .cs-section {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 3rem 3rem;
+    }
+
+    @media (width < 900px) {
+        .cs-section { padding: 2rem 1.5rem; }
+    }
+
+    /* Overview */
+    .overview-cols {
+        display: grid;
+        grid-template-columns: 1fr 280px;
+        gap: 4rem;
+        align-items: start;
+    }
+
+    @media (width < 900px) {
+        .overview-cols {
+            grid-template-columns: 1fr;
+            gap: 2.5rem;
+        }
+    }
+
+    .overview-block {
+        margin-bottom: 2.5rem;
+    }
+    .overview-block:last-child {
+        margin-bottom: 0;
+    }
+
+    .overview-para {
+        font-size: 1rem;
+        line-height: 1.85;
+        color: var(--text_dim);
+        margin-bottom: 1.25rem;
+    }
+
+    .overview-para:last-child { margin-bottom: 0; }
+
+    .narrative-heading {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-family: var(--font-text);
+        font-size: 0.85rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--text_color);
+        font-weight: 600;
+        margin-bottom: 0.85rem;
+    }
+
+    .narrative-num {
+        color: var(--primary_accent);
+        font-size: 0.75rem;
+    }
+
+    .results-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        padding: 0;
+        margin: 0;
+    }
+
+    .results-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.75rem;
+        font-size: 0.95rem;
+        line-height: 1.7;
+        color: var(--text_dim);
+    }
+
+    .results-bullet {
+        color: var(--primary_accent);
+        font-size: 0.8rem;
+        margin-top: 0.2rem;
+        flex-shrink: 0;
+    }
+
+    /* Aside */
+    .aside-block {
+        margin-bottom: 2rem;
+        padding-bottom: 2rem;
+        border-bottom: 1px solid rgb(from var(--border_secondary) r g b / 0.5);
+    }
+    .aside-block:last-child {
+        margin-bottom: 0;
+        padding-bottom: 0;
+        border-bottom: none;
+    }
+
+    .aside-heading {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-family: var(--font-text);
+        font-size: 0.65rem;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: var(--text_dim);
+        font-weight: 400;
+        margin-bottom: 1rem;
+    }
+
+    .aside-tech-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .aside-tech-item {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        font-family: var(--font-text);
+        font-size: 0.78rem;
+        color: var(--text_color);
+        letter-spacing: 0.03em;
+    }
+
+    .tech-bullet {
+        width: 3px;
+        height: 3px;
+        background: var(--primary_accent);
+        flex-shrink: 0;
+    }
+
+    .aside-link {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-family: var(--font-text);
+        font-size: 0.72rem;
+        letter-spacing: 0.05em;
+        color: var(--primary_accent);
+        text-decoration: none;
+        transition: opacity 0.2s ease;
+        text-transform: uppercase;
+    }
+
+    .aside-link:hover { opacity: 0.7; }
+
+    /* Gallery */
+    .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 1px;
+        background: rgb(from var(--border_secondary) r g b / 0.4);
+        border: 1px solid rgb(from var(--border_secondary) r g b / 0.4);
+    }
+
+    .gallery-item {
+        position: relative;
+        aspect-ratio: 16 / 10;
+        overflow: hidden;
+        background: var(--surface_base);
+        cursor: zoom-in;
+    }
+
+    .gallery-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top;
+        display: block;
+        filter: grayscale(0.5) contrast(1.05);
+        transition: filter 0.4s ease, transform 0.5s ease;
+    }
+
+    .gallery-item:hover img {
+        filter: grayscale(0) contrast(1);
+        transform: scale(1.06);
+    }
+
+    .gallery-overlay {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: flex-end;
+        justify-content: flex-start;
+        padding: 0.6rem 0.8rem;
+        background: linear-gradient(to top, rgb(from var(--surface_background) r g b / 0.7) 0%, transparent 50%);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+    .gallery-seq {
+        font-family: var(--font-text);
+        font-size: 0.6rem;
+        letter-spacing: 0.15em;
+        color: var(--primary_accent);
+    }
+
+    .gallery-more {
+        margin-top: 1.5rem;
+        font-family: var(--font-text);
+        font-size: 0.7rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--text_dim);
+        text-align: center;
+    }
+
+    /* Highlights */
+    .highlights-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 0;
+        border: 1px solid rgb(from var(--border_secondary) r g b / 0.6);
+    }
+
+    .highlight-card {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1.5rem 1.75rem;
+        border-right: 1px solid rgb(from var(--border_secondary) r g b / 0.6);
+        transition: background 0.25s ease;
+    }
+
+    .highlight-card:last-child { border-right: none; }
+
+    .highlight-card:hover {
+        background: rgb(from var(--primary_accent) r g b / 0.04);
+    }
+
+    .highlight-card-interactive {
+        cursor: pointer;
+    }
+    .highlight-card-interactive:hover {
+        background: rgb(from var(--primary_accent) r g b / 0.1);
+        border-color: var(--primary_accent);
+    }
+
+    @media (width < 900px) {
+        .highlights-grid { grid-template-columns: 1fr 1fr; }
+        .highlight-card { border-bottom: 1px solid rgb(from var(--border_secondary) r g b / 0.6); }
+    }
+
+    .hl-icon {
+        color: var(--primary_accent);
+        flex-shrink: 0;
+        opacity: 0.7;
+    }
+
+    .hl-body {
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
+    }
+
+    .hl-label {
+        font-family: var(--font-text);
+        font-size: 0.55rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--text_dim);
+    }
+
+    .hl-value {
+        font-family: var(--font-text);
+        font-size: 0.82rem;
+        color: var(--text_color);
+        font-weight: 500;
+        letter-spacing: 0.02em;
+    }
+ 
+    .cs-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 2rem 3rem;
+        margin-top: 4rem;
+        border-top: 1px solid rgb(from var(--border_secondary) r g b / 0.5);
+    }
+
+    @media (width < 900px) {
+        .cs-footer { padding: 2rem 1.5rem; flex-direction: column; gap: 1rem; align-items: flex-start; }
+    }
+
+    .footer-back {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-family: var(--font-text);
+        font-size: 0.7rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--text_dim);
+        text-decoration: none;
+        transition: color 0.2s ease;
+    }
+
+    .footer-back:hover { color: var(--primary_accent); }
+
+    .footer-label {
+        font-family: var(--font-text);
+        font-size: 0.65rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: rgb(from var(--text_dim) r g b / 0.4);
+    }
+
+    /* ── GALLERY MORE BUTTON STYLING ── */
+    .gallery-more {
+        display: block;
+        width: 100%;
+        margin-top: 1.25rem;
+        padding: 0.85rem 1.5rem;
+        background: rgb(from var(--surface_base) r g b / 0.6);
+        border: 1px solid rgb(from var(--border_secondary) r g b / 0.6);
+        color: var(--primary_accent);
+        font-family: var(--font-text);
+        font-size: 0.72rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: all 0.25s ease;
+        text-align: center;
+    }
+
+    .gallery-more:hover {
+        background: rgb(from var(--primary_accent) r g b / 0.08);
+        border-color: var(--primary_accent);
+    }
+
+    /* ── LIGHTBOX MODAL STYLING ── */
+    .lightbox-modal {
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s ease;
+    }
+
+    .lightbox-modal.is-active {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .lightbox-backdrop {
+        position: absolute;
+        inset: 0;
+        background: rgba(10, 10, 12, 0.94);
+        backdrop-filter: blur(16px);
+    }
+
+    .lightbox-content {
+        position: relative;
+        z-index: 1001;
+        display: flex;
+        flex-direction: column;
+        width: 94vw;
+        height: 92vh;
+        max-width: 1500px;
+    }
+
+    .lightbox-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.75rem 1rem;
+        border-bottom: 1px solid rgb(from var(--border_secondary) r g b / 0.6);
+    }
+
+    .lightbox-title {
+        font-family: var(--font-title);
+        font-size: 0.9rem;
+        color: var(--text_color);
+        letter-spacing: 0.04em;
+    }
+
+    .lightbox-counter {
+        font-family: var(--font-text);
+        font-size: 0.75rem;
+        letter-spacing: 0.15em;
+        color: var(--primary_accent);
+        font-weight: 600;
+    }
+
+    .lightbox-close-btn {
+        background: transparent;
+        border: none;
+        color: var(--text_dim);
+        cursor: pointer;
+        padding: 0.4rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: color 0.2s ease;
+    }
+
+    .lightbox-close-btn:hover {
+        color: var(--primary_accent);
+    }
+
+    .lightbox-stage {
+        position: relative;
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1rem;
+        overflow: hidden;
+    }
+
+    .lightbox-image-wrapper {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+    }
+
+    .lightbox-image-wrapper img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+        border: 1px solid rgb(from var(--border_secondary) r g b / 0.5);
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+        transition: opacity 0.25s ease;
+    }
+
+    .lightbox-spinner {
+        position: absolute;
+        width: 32px;
+        height: 32px;
+        border: 2px solid rgb(from var(--border_secondary) r g b / 0.4);
+        border-top-color: var(--primary_accent);
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+        display: none;
+    }
+
+    @keyframes spin {
+        to { transform: rotate(360deg); }
+    }
+
+    .lightbox-nav-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 10;
+        background: rgb(from var(--surface_background) r g b / 0.7);
+        border: 1px solid rgb(from var(--border_secondary) r g b / 0.7);
+        color: var(--text_color);
+        padding: 0.85rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s ease;
+        backdrop-filter: blur(8px);
+    }
+
+    .lightbox-nav-btn:hover {
+        background: var(--primary_accent);
+        color: #000;
+        border-color: var(--primary_accent);
+    }
+
+    .nav-prev { left: 1rem; }
+    .nav-next { right: 1rem; }
+</style>

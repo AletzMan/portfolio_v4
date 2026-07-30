@@ -1,0 +1,29 @@
+---
+import CaseStudyApp from "../../CaseStudyApp.astro";
+import { getI18n } from "../../../i18n/index";
+
+export async function getStaticPaths() {
+    const i18n = getI18n({ currentLocale: "es" });
+    const works = i18n.worksSection.works;
+
+    const slugMap = new Map<string, any>();
+    works
+        .filter((w) => w.case_study)
+        .forEach((work) => {
+            const linkParts = work.case_study!.link.split("/").filter(Boolean);
+            const slug = linkParts[linkParts.length - 1];
+            if (slug && !slugMap.has(slug)) {
+                slugMap.set(slug, work);
+            }
+        });
+
+    return Array.from(slugMap.entries()).map(([slug, work]) => ({
+        params: { slug },
+        props: { work },
+    }));
+}
+
+const { work } = Astro.props;
+---
+
+<CaseStudyApp work={work} locale="es" />
