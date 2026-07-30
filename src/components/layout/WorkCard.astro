@@ -1,6 +1,6 @@
 ---
 import Button from "@Components/ui/Button.astro";
-import { Code, Play } from "@lucide/astro";
+import { Code, Play, FileText } from "@lucide/astro";
 
 interface Props {
     number: number;
@@ -13,8 +13,9 @@ interface Props {
         slides: string[];
         technologies: string[];
         technologies_names: string[];
-        demo: { text: string; title: string; link: string };
+        demo?: { text: string; title: string; link: string };
         code?: { text: string; title: string; link: string };
+        case_study?: { text: string; title: string; link: string };
     };
 }
 
@@ -23,9 +24,8 @@ const seqId = String(number + 1).padStart(2, "0");
 
 const isReversed = number % 2 !== 0;
 
-// Desfase escalonado y z-index asegurado
 const stickyTop = `${number * 1.2 + 5}rem`;
-const zIndex = number + 1; // 💡 Garantiza que la siguiente tarjeta siempre pase por encima
+const zIndex = number + 1;
 ---
 
 <article
@@ -81,15 +81,35 @@ const zIndex = number + 1; // 💡 Garantiza que la siguiente tarjeta siempre pa
     </div>
 
     <footer class="actions-area">
-        <Button
-            component="link"
-            variant="solid"
-            href={work.demo.link}
-            title={work.demo.title}
-        >
-            <Play size={14} />
-            <span>{work.demo.text}</span>
-        </Button>
+        {
+            work.case_study && (
+                <Button
+                    component="link"
+                    variant="solid"
+                    href={work.case_study.link}
+                    title={work.case_study.title}
+                    external={false}
+                >
+                    <FileText size={14} />
+                    <span>{work.case_study.text}</span>
+                </Button>
+            )
+        }
+
+        {
+            work.demo && (
+                <Button
+                    component="link"
+                    variant={work.case_study ? "basic" : "solid"}
+                    href={work.demo.link}
+                    title={work.demo.title}
+                    disabled
+                >
+                    <Play size={14} />
+                    <span>{work.demo.text}</span>
+                </Button>
+            )
+        }
 
         {
             work.code && (
@@ -98,6 +118,7 @@ const zIndex = number + 1; // 💡 Garantiza que la siguiente tarjeta siempre pa
                     variant="basic"
                     href={work.code.link}
                     title={work.code.title}
+                    disabled
                 >
                     <Code size={14} />
                     <span>{work.code.text}</span>
@@ -130,7 +151,6 @@ const zIndex = number + 1; // 💡 Garantiza que la siguiente tarjeta siempre pa
             var(--surface_base) 50%
         );
 
-        /* 💡 Optimización para transiciones más fluidas */
         transition:
             filter 0.5s ease-in-out,
             opacity 0.5s ease-in-out;
@@ -138,14 +158,8 @@ const zIndex = number + 1; // 💡 Garantiza que la siguiente tarjeta siempre pa
 
         @media (width < 768px) {
             margin: 0;
+            position: relative;
         }
-    }
-
-    /* ESTADO DESENFOCADO */
-    .project-showcase.is-blurred {
-        filter: blur(8px);
-        opacity: 0.25;
-        pointer-events: none; /* Evita que el usuario haga click en algo de la tarjeta de atrás por accidente */
     }
 
     .project-showcase.is-reversed {
@@ -165,6 +179,7 @@ const zIndex = number + 1; // 💡 Garantiza que la siguiente tarjeta siempre pa
     }
     .visual-area {
         grid-area: visual;
+        width: 100%;
     }
     .content-area {
         grid-area: content;
@@ -172,6 +187,10 @@ const zIndex = number + 1; // 💡 Garantiza que la siguiente tarjeta siempre pa
         position: relative;
         padding-left: 1.5rem;
         border-left: 1px solid rgb(from var(--border_secondary) r g b / 0.6);
+
+        @media (width < 768px) {
+            width: calc(100% - 2.25rem);
+        }
 
         &.is-reversed {
             padding-left: 0;
@@ -225,7 +244,7 @@ const zIndex = number + 1; // 💡 Garantiza que la siguiente tarjeta siempre pa
                 "actions"
                 "content";
             gap: 2rem;
-            padding: 3.5rem 0;
+            padding: 1.5rem 0.5rem;
         }
     }
 
@@ -233,18 +252,20 @@ const zIndex = number + 1; // 💡 Garantiza que la siguiente tarjeta siempre pa
         display: flex;
         justify-content: space-between;
         align-items: center;
-        font-family: monospace;
+        font-family: var(--font-text);
+        width: 100%;
         font-size: 0.75rem;
         color: var(--text_dim);
         text-transform: uppercase;
         letter-spacing: 0.15em;
         padding-bottom: 1.25rem;
-        border-bottom: 1px solid rgb(from var(--border_secondary) r g b / 0.6);
+        border-bottom: 1px dashed rgb(from var(--border_secondary) r g b / 0.6);
     }
 
     .meta-sequence {
         display: flex;
         gap: 0.5rem;
+        width: 100%;
         align-items: center;
     }
 
@@ -256,6 +277,8 @@ const zIndex = number + 1; // 💡 Garantiza que la siguiente tarjeta siempre pa
     .meta-right {
         display: flex;
         align-items: center;
+        justify-content: flex-end;
+        width: 100%;
         gap: 1.5rem;
     }
 
@@ -278,6 +301,7 @@ const zIndex = number + 1; // 💡 Garantiza que la siguiente tarjeta siempre pa
     @media (width < 900px) {
         .meta-right {
             gap: 1rem;
+            justify-content: flex-start;
         }
         .meta-status {
             padding-left: 1rem;
@@ -306,6 +330,7 @@ const zIndex = number + 1; // 💡 Garantiza que la siguiente tarjeta siempre pa
         position: relative;
         overflow: hidden;
         aspect-ratio: 16 / 10;
+        width: 100%;
         background-color: var(--surface_base);
         border: 1px solid rgb(from var(--border_secondary) r g b / 0.4);
     }
@@ -462,7 +487,8 @@ const zIndex = number + 1; // 💡 Garantiza que la siguiente tarjeta siempre pa
     }
 
     .actions-area {
-        display: flex;
+        display: grid;
+        grid-template-columns: 1fr auto auto;
         gap: 1rem;
         width: 100%;
     }
