@@ -131,8 +131,8 @@ const technologies = [
         position: relative;
         display: flex;
         flex-direction: column;
-        margin: 4rem auto 0 auto;
-        padding: 6rem 1.5rem 2rem 1.5rem;
+        margin: 2rem auto 0 auto;
+        padding: 3rem 1.5rem 2rem 1.5rem;
         max-width: 1100px;
         min-height: calc(100svh - 3.5rem);
         overflow: clip;
@@ -140,14 +140,14 @@ const technologies = [
         @media (width < 780px) {
             padding: 0rem 0.75rem 1rem 0.75rem;
         }
-        background-color: var(--surface_base);
+        background-color: var(--surface_background);
         background-image:
             repeating-linear-gradient(
                 to right,
                 transparent 0,
                 transparent 1.6666666666666667px,
-                var(--surface_base) 1.6666666666666667px,
-                var(--surface_base) 5px,
+                var(--surface_background) 1.6666666666666667px,
+                var(--surface_background) 5px,
                 transparent 5px,
                 transparent 6.666666666666667px
             ),
@@ -155,19 +155,19 @@ const technologies = [
                 to bottom,
                 transparent 0,
                 transparent 1.6666666666666667px,
-                var(--surface_base) 1.6666666666666667px,
-                var(--surface_base) 5px,
+                var(--surface_background) 1.6666666666666667px,
+                var(--surface_background) 5px,
                 transparent 5px,
                 transparent 6.666666666666667px
             ),
             linear-gradient(
                 to bottom,
-                var(--surface_container) 0.6px,
+                rgb(from var(--border_secondary) r g b / 0.45) 0.6px,
                 transparent 0.6px
             ),
             linear-gradient(
                 to right,
-                var(--surface_container) 0.6px,
+                rgb(from var(--border_secondary) r g b / 0.45) 0.6px,
                 transparent 0.6px
             );
         background-size:
@@ -458,7 +458,7 @@ const technologies = [
         left: 0;
         background: linear-gradient(
             to right,
-            var(--surface_base, #080a0c),
+            var(--surface_background),
             transparent
         );
     }
@@ -467,7 +467,7 @@ const technologies = [
         right: 0;
         background: linear-gradient(
             to left,
-            var(--surface_base, #080a0c),
+            var(--surface_background),
             transparent
         );
     }
