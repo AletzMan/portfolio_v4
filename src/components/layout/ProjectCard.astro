@@ -22,7 +22,7 @@ const { number, work } = Astro.props;
 const seqId = String(number + 1).padStart(2, "0");
 ---
 
-<article class="project-card">
+<article class="project-card" data-seq={seqId}>
     <div class="card-inner">
         <!-- Frame header: Magazine / Publication feel -->
         <header class="card-header">
@@ -37,7 +37,7 @@ const seqId = String(number + 1).padStart(2, "0");
             </div>
         </header>
 
-        <!-- Image Container with Frame & subtle reveal -->
+        <!-- Image Container with corner marks -->
         <div class="media-frame">
             <div class="image-box">
                 <img
@@ -46,6 +46,10 @@ const seqId = String(number + 1).padStart(2, "0");
                     loading="lazy"
                 />
             </div>
+            <span class="corner corner-tl"></span>
+            <span class="corner corner-tr"></span>
+            <span class="corner corner-bl"></span>
+            <span class="corner corner-br"></span>
         </div>
 
         <!-- Editorial Content Block -->
@@ -98,14 +102,32 @@ const seqId = String(number + 1).padStart(2, "0");
         width: 100%;
         display: flex;
         flex-direction: column;
-        background-color: rgb(from var(--surface_base) r g b / 0.9);
-        border: 1px solid rgb(from var(--border_secondary) r g b / 0.7);
+        background-color: var(--surface_base);
+        border: 1px solid rgb(from var(--border_primary) r g b / 0.45);
         transition:
             border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-            box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+            transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .project-card::before {
+        content: attr(data-seq);
+        position: absolute;
+        bottom: -0.5rem;
+        right: 0.6rem;
+        font-family: var(--font-title);
+        font-size: 7rem;
+        font-weight: 700;
+        line-height: 1;
+        color: rgb(from var(--primary_accent) r g b / 0.05);
+        pointer-events: none;
+        user-select: none;
+        z-index: 0;
+        letter-spacing: -0.04em;
     }
 
     .card-inner {
+        position: relative;
+        z-index: 1;
         display: flex;
         flex-direction: column;
         height: 100%;
@@ -113,13 +135,12 @@ const seqId = String(number + 1).padStart(2, "0");
         gap: 1rem;
     }
 
-    /* Magazine Header */
     .card-header {
         display: flex;
         align-items: center;
         justify-content: space-between;
         padding-bottom: 0.8rem;
-        border-bottom: 1px dashed rgb(from var(--border_secondary) r g b / 0.8);
+        border-bottom: 1px dashed rgb(from var(--border_primary) r g b / 0.5);
     }
 
     .header-main {
@@ -160,51 +181,123 @@ const seqId = String(number + 1).padStart(2, "0");
     }
 
     .status-indicator {
-        width: 4px;
-        height: 4px;
+        width: 5px;
+        height: 5px;
         border-radius: 50%;
         background-color: var(--primary_accent);
+        box-shadow: 0 0 6px rgb(from var(--primary_accent) r g b / 0.8);
+        animation: pulseDot 2.5s infinite ease-in-out;
     }
 
-    /* Media Frame */
+    @keyframes pulseDot {
+        0%,
+        100% {
+            opacity: 1;
+            transform: scale(1);
+        }
+        50% {
+            opacity: 0.4;
+            transform: scale(0.7);
+        }
+    }
+
     .media-frame {
         position: relative;
         width: 100%;
         overflow: hidden;
-        border: 1px solid rgb(from var(--border_secondary) r g b / 0.5);
+    }
+
+    .media-frame::before,
+    .media-frame::after {
+        content: "";
+        position: absolute;
+        width: 12px;
+        height: 12px;
+        z-index: 3;
+        pointer-events: none;
+        transition:
+            width 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+            height 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .media-frame::before {
+        top: 0;
+        left: 0;
+        border-top: 1px solid rgb(from var(--primary_accent) r g b / 0.7);
+        border-left: 1px solid rgb(from var(--primary_accent) r g b / 0.7);
+    }
+
+    .media-frame::after {
+        bottom: 0;
+        right: 0;
+        border-bottom: 1px solid rgb(from var(--primary_accent) r g b / 0.7);
+        border-right: 1px solid rgb(from var(--primary_accent) r g b / 0.7);
     }
 
     .image-box {
         position: relative;
-        aspect-ratio: 16 / 9.5;
+        aspect-ratio: 16 / 10;
         overflow: hidden;
-        background-color: var(--surface_container);
+        background-color: var(--surface_base);
+    }
+
+    .image-box::before,
+    .image-box::after {
+        content: "";
+        position: absolute;
+        width: 12px;
+        height: 12px;
+        z-index: 3;
+        pointer-events: none;
+        transition:
+            width 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+            height 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .image-box::before {
+        top: 0;
+        right: 0;
+        border-top: 1px solid rgb(from var(--primary_accent) r g b / 0.7);
+        border-right: 1px solid rgb(from var(--primary_accent) r g b / 0.7);
+    }
+
+    .image-box::after {
+        bottom: 0;
+        left: 0;
+        border-bottom: 1px solid rgb(from var(--primary_accent) r g b / 0.7);
+        border-left: 1px solid rgb(from var(--primary_accent) r g b / 0.7);
     }
 
     .image-box img {
         width: 100%;
         height: 100%;
-        object-fit: fill;
+        object-fit: cover;
         object-position: top;
         display: block;
-        filter: grayscale(0.5) contrast(1.05) brightness(0.95);
+        filter: grayscale(0.55) contrast(1.05) brightness(0.87);
         transition:
             filter 0.5s cubic-bezier(0.16, 1, 0.3, 1),
             transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    /* Minimalist Elegant Hover on Card */
     .project-card:hover {
         border-color: rgb(from var(--primary_accent) r g b / 0.5);
-        box-shadow: 0 10px 30px -12px rgb(0 0 0 / 0.6);
+        transform: translateY(-4px);
+    }
+
+    .project-card:hover .media-frame::before,
+    .project-card:hover .media-frame::after,
+    .project-card:hover .image-box::before,
+    .project-card:hover .image-box::after {
+        width: 18px;
+        height: 18px;
     }
 
     .project-card:hover .image-box img {
         filter: grayscale(0) contrast(1.02) brightness(1);
-        transform: scale(1.02);
+        transform: scale(1.03);
     }
 
-    /* Body */
     .card-body {
         display: flex;
         flex-direction: column;
@@ -239,7 +332,6 @@ const seqId = String(number + 1).padStart(2, "0");
         overflow: hidden;
     }
 
-    /* Tech Stack matching WorkCard */
     .technologies {
         display: flex;
         flex-wrap: wrap;
@@ -257,7 +349,8 @@ const seqId = String(number + 1).padStart(2, "0");
         text-transform: uppercase;
         letter-spacing: 0.05em;
         padding: 0.35rem 0.6rem;
-        border: 1px solid rgb(from var(--border_secondary) r g b / 0.4);
+        border: 1px solid rgb(from var(--border_primary) r g b / 0.5);
+        background: rgb(from var(--surface_base) r g b / 0.7);
         transition: all 0.2s ease;
     }
 
@@ -275,7 +368,7 @@ const seqId = String(number + 1).padStart(2, "0");
     .tech-tag:hover {
         color: var(--text_color);
         border-color: rgb(from var(--primary_accent) r g b / 0.6);
-        background: rgb(from var(--primary_accent) r g b / 0.05);
+        background: rgb(from var(--primary_accent) r g b / 0.08);
     }
 
     .tech-tag:hover::before {
@@ -283,12 +376,11 @@ const seqId = String(number + 1).padStart(2, "0");
         opacity: 1;
     }
 
-    /* Footer Buttons */
     .card-footer {
         display: flex;
         gap: 0.6rem;
         padding-top: 0.5rem;
-        border-top: 1px solid rgb(from var(--border_secondary) r g b / 0.5);
+        border-top: 1px solid rgb(from var(--border_primary) r g b / 0.4);
     }
 
     .card-footer :global(a),

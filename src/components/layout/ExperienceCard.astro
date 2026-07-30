@@ -42,6 +42,11 @@ const isCurrent =
     </div>
 
     <div class="exp-card">
+        <span class="corner corner-tl"></span>
+        <span class="corner corner-tr"></span>
+        <span class="corner corner-bl"></span>
+        <span class="corner corner-br"></span>
+
         <header class="exp-header">
             <div class="exp-meta">
                 <span class="company-name">{work.company}</span>
@@ -247,6 +252,26 @@ const isCurrent =
 
     .exp-node.is-current .exp-card {
         border-color: rgb(from var(--primary_accent) r g b / 0.35);
+    }
+
+    .corner {
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        opacity: 0.35;
+        transition: opacity 0.35s ease, transform 0.35s ease, border-color 0.35s ease;
+        z-index: 3;
+        pointer-events: none;
+    }
+    .corner-tl { top: -1px; left: -1px; border-top: 1px solid var(--primary_accent); border-left: 1px solid var(--primary_accent); }
+    .corner-tr { top: -1px; right: -1px; border-top: 1px solid var(--primary_accent); border-right: 1px solid var(--primary_accent); }
+    .corner-bl { bottom: -1px; left: -1px; border-bottom: 1px solid var(--primary_accent); border-left: 1px solid var(--primary_accent); }
+    .corner-br { bottom: -1px; right: -1px; border-bottom: 1px solid var(--primary_accent); border-right: 1px solid var(--primary_accent); }
+
+    .exp-node:hover .corner {
+        opacity: 1;
+        width: 14px;
+        height: 14px;
     }
 
     .exp-header {
