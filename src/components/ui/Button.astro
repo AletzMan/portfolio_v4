@@ -5,19 +5,28 @@ interface Props extends HTMLAttributes<"button"> {
     variant: "solid" | "ghost" | "outline" | "basic";
     component: "button" | "link";
     href?: string;
+    external?: boolean;
 }
-const { variant, component, href, ...attrs } = Astro.props;
+const { variant, component, href, external = true, ...attrs } = Astro.props;
 ---
 
 {
     component === "button" ? (
-        <button class={variant} {...attrs}>
+        <button
+            class:list={[variant, { disabled: attrs.disabled as boolean }]}
+            {...attrs}
+        >
             <div>
                 <slot />
             </div>
         </button>
     ) : (
-        <a href={href} class={variant} {...attrs}>
+        <a
+            href={href}
+            class:list={[variant, { disabled: attrs.disabled }]}
+            {...attrs}
+            target={external ? "_blank" : "_self"}
+        >
             <div>
                 <slot />
             </div>
@@ -93,6 +102,13 @@ const { variant, component, href, ...attrs } = Astro.props;
         &:focus-visible {
             outline: 2px solid var(--primary_accent);
             outline-offset: 3px;
+        }
+
+        &:disabled,
+        &.disabled {
+            cursor: not-allowed;
+            opacity: 0.35;
+            pointer-events: none;
         }
     }
 
