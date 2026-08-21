@@ -275,7 +275,7 @@
                 "demo": {
                     "text": "Demo",
                     "title": "Accede a la demo o documentación del proyecto",
-                    "link": ""
+                    "link": "https://lambda-ui-components.netlify.app/"
                 },
                 "code": {
                     "text": "Codigo",
@@ -416,7 +416,7 @@
                 "demo": {
                     "text": "Demo",
                     "title": "Accede a la demo del proyecto",
-                    "link": ""
+                    "link": "https://stepwisegame.netlify.app/"
                 },
                 "code": {
                     "text": "Codigo",
@@ -447,7 +447,7 @@
                 "demo": {
                     "text": "Demo",
                     "title": "Accede a la demo del proyecto",
-                    "link": ""
+                    "link": "https://bitlabcircuit.netlify.app/"
                 },
                 "code": {
                     "text": "Codigo",
@@ -496,7 +496,7 @@
                 ],
                 "type": "web",
                 "status": "DEPLOYED",
-                "image": "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/film_data_hub/gitimage.png",
+                "image": "https://raw.githubusercontent.com/AletzMan/ImagesStorage/refs/heads/main/film_data_hub/reference_image.webp",
                 "slides": [
                     ""
                 ],
@@ -511,7 +511,7 @@
                 "demo": {
                     "text": "Demo",
                     "title": "Accede a la demo del proyecto",
-                    "link": "https://tvmoviehub.vercel.app/"
+                    "link": "https://tvmoviehub.netlify.app"
                 },
                 "code": {
                     "text": "Code",

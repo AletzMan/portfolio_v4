@@ -12,13 +12,13 @@ const { work, locale } = Astro.props;
 
 // Manejo flexible de datos:
 // 1. Resumen corto para el Hero
-const heroSummary = work.summary || (Array.isArray(work.description) ? work.description[0] : work.description);
+const heroSummary = work?.summary || (Array.isArray(work?.description) ? work?.description[0] : work?.description);
 
 // 2. Detalle extendido para la sección Overview
-// Prioriza work.overview. Si no existe, usa los párrafos restantes de work.description sin repetir el primero.
-const rawOverview = work.overview ?? (
-    Array.isArray(work.description)
-        ? (work.summary ? work.description : work.description.slice(1))
+// Prioriza work?.overview. Si no existe, usa los párrafos restantes de work.description sin repetir el primero.
+const rawOverview = work?.overview ?? (
+    Array.isArray(work?.description)
+        ? (work?.summary ? work?.description : work?.description.slice(1))
         : []
 );
 const overviewParagraphs = Array.isArray(rawOverview) ? rawOverview : [rawOverview];
@@ -97,9 +97,9 @@ const backHomeUrl = locale === "en" ? "/en" : "/";
                 <span>{t.back}</span>
             </a>
             <div class="nav-meta">
-                <span class="nav-type">{work.type}</span>
+                <span class="nav-type">{work?.type}</span>
                 <span class="nav-divider">/</span>
-                <span class="nav-label">{t.caseStudy}</span>
+                <span class="nav-label">{t?.caseStudy}</span>
             </div>
         </nav>
 
@@ -108,56 +108,56 @@ const backHomeUrl = locale === "en" ? "/en" : "/";
             <div class="hero-content">
                 <div class="hero-label">
                     <span class="label-dot"></span>
-                    <span>{t.caseStudy.toUpperCase()}</span>
+                    <span>{t?.caseStudy.toUpperCase()}</span>
                 </div>
-                <h1 class="hero-title">{work.name}</h1>
+                <h1 class="hero-title">{work?.name}</h1>
                 
                 <!-- Descripción corta (Summary) -->
                 {heroSummary && <p class="hero-description">{heroSummary}</p>}
 
                 <div class="hero-meta">
                     <div class="hero-meta-item">
-                        <span class="meta-key">{t.status}</span>
+                        <span class="meta-key">{t?.status}</span>
                         <span class="meta-val status-active">
                             <span class="status-dot"></span>
-                            {work.status}
+                            {work?.status}
                         </span>
                     </div>
-                    {work.role && (
+                    {work?.role && (
                         <div class="hero-meta-item">
-                            <span class="meta-key">{t.role}</span>
-                            <span class="meta-val">{work.role}</span>
+                            <span class="meta-key">{t?.role}</span>
+                            <span class="meta-val">{work?.role}</span>
                         </div>
                     )}
-                    {work.client && (
+                    {work?.client && (
                         <div class="hero-meta-item">
-                            <span class="meta-key">{t.client}</span>
-                            <span class="meta-val">{work.client}</span>
+                            <span class="meta-key">{t?.client}</span>
+                            <span class="meta-val">{work?.client}</span>
                         </div>
                     )}
-                    {work.duration && (
+                    {work?.duration && (
                         <div class="hero-meta-item">
-                            <span class="meta-key">{t.duration}</span>
-                            <span class="meta-val">{work.duration}</span>
+                            <span class="meta-key">{t?.duration}</span>
+                            <span class="meta-val">{work?.duration}</span>
                         </div>
                     )}
                     <div class="hero-meta-item">
-                        <span class="meta-key">{t.stack}</span>
-                        <span class="meta-val">{work.technologies_names.slice(0, 3).join(", ")}</span>
+                        <span class="meta-key">{t?.stack}</span>
+                        <span class="meta-val">{work?.technologies_names.slice(0, 3).join(", ")}</span>
                     </div>
                 </div>
             </div>
 
             <div class="hero-visual">
                 <div class="hero-image-frame">
-                    <img src={work.image} alt={work.name} loading="eager" />
+                    <img src={work?.image} alt={work?.name} loading="eager" />
                     <div class="frame-overlay"></div>
                     <span class="frame-corner fc-tl"></span>
                     <span class="frame-corner fc-tr"></span>
                     <span class="frame-corner fc-bl"></span>
                     <span class="frame-corner fc-br"></span>
                     <div class="frame-label">
-                        <span class="frame-label-text">{t.preview} / {work.type.toUpperCase()}</span>
+                        <span class="frame-label-text">{t.preview} / {work?.type.toUpperCase()}</span>
                     </div>
                 </div>
             </div>
@@ -167,7 +167,7 @@ const backHomeUrl = locale === "en" ? "/en" : "/";
         <div class="section-divider">
             <span class="divider-line"></span>
             <span class="divider-marker">01</span>
-            <span class="divider-text">{t.overview}</span>
+            <span class="divider-text">{t?.overview}</span>
             <span class="divider-line"></span>
         </div>
 
@@ -185,36 +185,36 @@ const backHomeUrl = locale === "en" ? "/en" : "/";
                     )}
 
                     <!-- El Reto -->
-                    {work.challenge && (
+                    {work?.challenge && (
                         <div class="overview-block">
                             <h3 class="narrative-heading">
                                 <span class="narrative-num">01.</span>
-                                {t.challenge}
+                                {t?.challenge}
                             </h3>
-                            <p class="overview-para">{work.challenge}</p>
+                            <p class="overview-para">{work?.challenge}</p>
                         </div>
                     )}
 
                     <!-- La Solución -->
-                    {work.solution && (
+                    {work?.solution && (
                         <div class="overview-block">
                             <h3 class="narrative-heading">
                                 <span class="narrative-num">02.</span>
-                                {t.solution}
+                                {t?.solution}
                             </h3>
-                            <p class="overview-para">{work.solution}</p>
+                            <p class="overview-para">{work?.solution}</p>
                         </div>
                     )}
 
                     <!-- Arquitectura y Diseño -->
-                    {work.architecture && work.architecture.length > 0 && (
+                    {work?.architecture && work?.architecture.length > 0 && (
                         <div class="overview-block">
                             <h3 class="narrative-heading">
                                 <span class="narrative-num">03.</span>
-                                {t.architecture}
+                                {t?.architecture}
                             </h3>
                             <ul class="results-list">
-                                {work.architecture.map((arch: string) => (
+                                {work?.architecture.map((arch: string) => (
                                     <li class="results-item">
                                         <span class="results-bullet">▹</span>
                                         <span>{arch}</span>
@@ -225,14 +225,14 @@ const backHomeUrl = locale === "en" ? "/en" : "/";
                     )}
 
                     <!-- Características Clave -->
-                    {work.key_features && work.key_features.length > 0 && (
+                    {work?.key_features && work?.key_features.length > 0 && (
                         <div class="overview-block">
                             <h3 class="narrative-heading">
                                 <span class="narrative-num">04.</span>
                                 {t.keyFeatures}
                             </h3>
                             <ul class="results-list">
-                                {work.key_features.map((feature: string) => (
+                                {work?.key_features.map((feature: string) => (
                                     <li class="results-item">
                                         <span class="results-bullet">⚡</span>
                                         <span>{feature}</span>
@@ -243,14 +243,14 @@ const backHomeUrl = locale === "en" ? "/en" : "/";
                     )}
 
                     <!-- Impacto y Resultados -->
-                    {work.results && work.results.length > 0 && (
+                    {work?.results && work?.results.length > 0 && (
                         <div class="overview-block">
                             <h3 class="narrative-heading">
                                 <span class="narrative-num">05.</span>
-                                {t.results}
+                                {t?.results}
                             </h3>
                             <ul class="results-list">
-                                {work.results.map((result: string) => (
+                                {work?.results.map((result: string) => (
                                     <li class="results-item">
                                         <span class="results-bullet">✦</span>
                                         <span>{result}</span>
@@ -265,10 +265,10 @@ const backHomeUrl = locale === "en" ? "/en" : "/";
                     <div class="aside-block">
                         <h3 class="aside-heading">
                             <Cpu size={14} />
-                            {t.techStack}
+                            {t?.techStack}
                         </h3>
                         <ul class="aside-tech-list">
-                            {work.technologies_names.map((tech: string) => (
+                            {work?.technologies_names.map((tech: string) => (
                                 <li class="aside-tech-item">
                                     <span class="tech-bullet"></span>
                                     {tech}
@@ -277,27 +277,27 @@ const backHomeUrl = locale === "en" ? "/en" : "/";
                         </ul>
                     </div>
 
-                    {work.demo && work.demo.link && (
+                    {work?.demo && work?.demo.link && (
                         <div class="aside-block">
                             <h3 class="aside-heading">
                                 <ExternalLink size={14} />
                                 {t.links}
                             </h3>
-                            <a href={work.demo.link} target="_blank" class="aside-link">
-                                <span>{work.demo.text}</span>
+                            <a href={work?.demo.link} target="_blank" class="aside-link">
+                                <span>{work?.demo.text}</span>
                                 <ExternalLink size={11} />
                             </a>
                         </div>
                     )}
 
-                    {(work.github || (work.code && work.code.link)) && (
+                    {(work?.github || (work?.code && work?.code.link)) && (
                         <div class="aside-block">
                             <h3 class="aside-heading">
                                 <Code2 size={14} />
                                 {t.sourceCode}
                             </h3>
-                            <a href={work.github || work.code.link} target="_blank" class="aside-link">
-                                <span>{t.githubRepo || t.viewRepo}</span>
+                            <a href={work?.github || work?.code.link} target="_blank" class="aside-link">
+                                <span>{t?.githubRepo || t.viewRepo}</span>
                                 <ExternalLink size={11} />
                             </a>
                         </div>
@@ -307,7 +307,7 @@ const backHomeUrl = locale === "en" ? "/en" : "/";
         </section>
 
         <!-- Divider -->
-        {work.slides && work.slides.length > 1 && work.slides[0] !== "" && (
+        {work?.slides && work?.slides.length > 1 && work?.slides[0] !== "" && (
             <>
                 <div class="section-divider">
                     <span class="divider-line"></span>
@@ -319,18 +319,18 @@ const backHomeUrl = locale === "en" ? "/en" : "/";
                 <!-- Gallery / Slides -->
                 <section class="cs-section cs-gallery">
                     <div class="gallery-grid" id="galleryGrid">
-                        {work.slides.slice(0, 8).map((slide: string, i: number) => (
+                        {work?.slides.slice(0, 8).map((slide: string, i: number) => (
                             <div class="gallery-item" data-slide-index={i} role="button" tabindex="0" title="Ver captura en pantalla completa">
-                                <img src={slide} alt={`${work.name} ${i + 1}`} loading="lazy" />
+                                <img src={slide} alt={`${work?.name} ${i + 1}`} loading="lazy" />
                                 <div class="gallery-overlay">
-                                    <span class="gallery-seq">{String(i + 1).padStart(2, "0")} / {String(work.slides.length).padStart(2, "0")}</span>
+                                    <span class="gallery-seq">{String(i + 1).padStart(2, "0")} / {String(work?.slides.length).padStart(2, "0")}</span>
                                 </div>
                             </div>
                         ))}
                     </div>
-                    {work.slides.length > 8 && (
+                    {work?.slides.length > 8 && (
                         <button class="gallery-more" id="openMoreBtn" data-slide-index="8" type="button">
-                            +{work.slides.length - 8} {t.moreScreenshots}
+                            +{work?.slides.length - 8} {t.moreScreenshots}
                         </button>
                     )}
                 </section>
@@ -352,29 +352,29 @@ const backHomeUrl = locale === "en" ? "/en" : "/";
                     <div class="hl-icon"><Layers size={22} /></div>
                     <div class="hl-body">
                         <span class="hl-label">{t.category}</span>
-                        <span class="hl-value">{t.typeLabel} {work.type}</span>
+                        <span class="hl-value">{t?.typeLabel} {work?.type}</span>
                     </div>
                 </div>
                 <div class="highlight-card">
                     <div class="hl-icon"><Cpu size={22} /></div>
                     <div class="hl-body">
-                        <span class="hl-label">{t.stack}</span>
-                        <span class="hl-value">{work.technologies_names.length} {t.toolsUsed}</span>
+                        <span class="hl-label">{t?.stack}</span>
+                        <span class="hl-value">{work?.technologies_names.length} {t.toolsUsed}</span>
                     </div>
                 </div>
                 <div class="highlight-card">
                     <div class="hl-icon"><Clock size={22} /></div>
                     <div class="hl-body">
-                        <span class="hl-label">{t.status}</span>
-                        <span class="hl-value">{work.status}</span>
+                        <span class="hl-label">{t?.status}</span>
+                        <span class="hl-value">{work?.status}</span>
                     </div>
                 </div>
-                {work.slides && work.slides[0] !== "" && (
+                {work?.slides && work?.slides[0] !== "" && (
                     <div class="highlight-card highlight-card-interactive" data-slide-index="0" role="button" tabindex="0" title="Ver todas las capturas">
                         <div class="hl-icon"><ExternalLink size={22} /></div>
                         <div class="hl-body">
                             <span class="hl-label">{t.gallery}</span>
-                            <span class="hl-value">{work.slides.length} {t.screenshots}</span>
+                            <span class="hl-value">{work?.slides.length} {t.screenshots}</span>
                         </div>
                     </div>
                 )}
@@ -387,7 +387,7 @@ const backHomeUrl = locale === "en" ? "/en" : "/";
                 <ArrowLeft size={14} />
                 <span>{t.backToAll}</span>
             </a>
-            <span class="footer-label">Portfolio — {work.name}</span>
+            <span class="footer-label">Portfolio — {work?.name}</span>
         </footer>
     </div>
 
@@ -396,8 +396,8 @@ const backHomeUrl = locale === "en" ? "/en" : "/";
         <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
         <div class="lightbox-content">
             <header class="lightbox-header">
-                <span class="lightbox-title">{work.name}</span>
-                <span class="lightbox-counter" id="lightboxCounter">01 / {String(work.slides ? work.slides.length : 0).padStart(2, "0")}</span>
+                <span class="lightbox-title">{work?.name}</span>
+                <span class="lightbox-counter" id="lightboxCounter">01 / {String(work?.slides ? work?.slides.length : 0).padStart(2, "0")}</span>
                 <button class="lightbox-close-btn" id="lightboxCloseBtn" type="button" aria-label="Cerrar visor">
                     <X size={20} />
                 </button>
@@ -421,7 +421,7 @@ const backHomeUrl = locale === "en" ? "/en" : "/";
     </div>
 </Layout>
 
-<script is:inline define:vars={{ slides: work.slides }}>
+<script is:inline define:vars={{ slides: work?.slides }}>
     document.addEventListener("DOMContentLoaded", () => {
         const modal = document.getElementById("lightboxModal");
         const backdrop = document.getElementById("lightboxBackdrop");
@@ -848,7 +848,7 @@ const backHomeUrl = locale === "en" ? "/en" : "/";
         margin-bottom: 1.25rem;
     }
 
-    .overview-para:last-child { margin-bottom: 0; }
+   .overview-para:last-child { margin-bottom: 0; }
 
     .narrative-heading {
         display: flex;
